@@ -1,0 +1,116 @@
+# Kintsugi — evaluation
+
+Two benchmarks decide every phase: the **doc benchmark** (docs versus code, P1–P4) and the **model benchmark** (AI answers versus code, P10–P17). Both use the code as the answer key, and no model judges anything. Part 3 states the mathematics as measurable claims (P18).
+
+## Part 1 — Doc benchmark
+
+The doc benchmark decides P1–P4. It runs on real open-source repositories pinned to exact commits, so a fresh machine reproduces the same numbers.
+
+## Corpus
+
+- `bench/corpus.txt`: 18 repositories (JavaScript/TypeScript, Python, Go), chosen because their docs state defaults, limits and versions.
+- `bench/corpus.lock`: the commit each one is pinned to.
+- `bench/corpus-extended.txt`: 24 more, appended in P2.
+- Clones live in `../corpus`, outside the repository: `bash bench/fetch-corpus.sh ../corpus`.
+
+## Measurements (`node bench/run.mjs ../corpus --max-commits 400`)
+
+| Metric | Definition |
+|---|---|
+| Flags | Errors and warnings at HEAD (info is not counted) |
+| Precision | Labelled true flags ÷ labelled flags, from `bench/labels.json` |
+| Coverage | Checked sentences ÷ sentences containing a figure, enum value or runtime version |
+| Raw-number baseline | Doc figures with no identical literal anywhere in code or config (what number auditors flag) |
+| Mutation recall | For each code/config value that is the sole support of at least one doc sentence (up to 40 per repo), change it, re-run, and count the dependent sentences that get flagged. Compared with the raw-number baseline on the same mutations |
+| Collateral flags | New flags on sentences that did not depend on the mutated value |
+| Doc repairs | Commits that change only prose and change only the figures of a sentence (same text otherwise). Whether Kintsugi flagged the sentence before the fix, and how many days earlier |
+| Truth half-life | Kaplan–Meier over all prose claims in history: birth when first seen true; death when it turns false with its own figures unchanged; censored when edited, deleted, or still true at HEAD. Pooled across repositories, with a Greenwood 95% band at one year |
+| Competing risks | Aalen–Johansen cumulative incidence with "edited or removed" as a competing event to "drifted", and losing the binding as plain censoring. Reported at 90, 365 and 730 days beside naive 1 − KM. Part of the `--exact` gate |
+| P(wrong) | Exact posterior that a flagged claim is the wrong source, from log-odds competence weights (`core/reliability.mjs`) |
+
+## Labelling protocol (P2 and later)
+
+For every error or warning without a label, the labeller (the agent; the owner may spot-check):
+
+1. opens the flagged file at the line, at the pinned commit;
+2. opens every source the message cites;
+3. labels **tp** if the sentence states something that is false for that commit's code and config, as a reader would understand it. Otherwise **fp**: the sentence is about a different quantity, a conditional, an example, history, or a correct derived value;
+4. writes `"path:line:code": "tp" | "fp"` under the repository's name in `bench/labels.json`;
+5. for each **fp**, adds a test in `tests/precision.test.mjs` with the smallest text that reproduces it, fixes the rule, and keeps every earlier test passing.
+
+Never delete a label. If a rule change makes a labelled flag disappear, the label stays and simply stops counting.
+
+## Gates
+
+```bash
+node bench/compare.mjs bench/results/results.json --exact                       # P1: reproduce the seed
+node bench/compare.mjs bench/results/results.json --min-labeled 30 --min-precision 0.9 --min-mutation-recall 0.9   # P2
+node bench/compare.mjs bench/results/results.json --min-labeled 40 --min-precision 0.9 --min-checkable <C> --min-mutations 40 --min-mutation-recall 0.9   # P3
+```
+
+`<C>` is `max(0.06, 2 × coverage recorded at the end of P2)`, written into this file at the end of P2.
+
+## Seed baseline (measured before this plan was written)
+
+| | |
+|---|---|
+| Repositories | 18 |
+| Errors/warnings | 3 (3 tp, 0 fp) |
+| Raw-number baseline alarms | 113 |
+| Coverage | 40 / 1,604 = 2.5% |
+| Mutations | 6, recall 100% (baseline 0%), 1 collateral |
+| Doc-only numeric fixes | 16 (4 bound, 2 flagged beforehand: 76 and 204 days early) |
+| Truth half-life | 97 claims, 3 deaths, median not reached in 3,614 days, S(365) = 0.98 |
+| Competing risks | 62 edited before drifting, 3 drifted; drift incidence 1.32% (1 y), 5.03% (2 y); naive 1.96%, 9.80% |
+
+The three true positives:
+
+- httpx `README.md:104` and `docs/index.md:148`: "HTTPX requires Python 3.9+", while `pyproject.toml` says `requires-python = ">=3.10"`.
+- gunicorn `docs/content/install.md:3`: "Gunicorn requires Python 3.12 or newer", while `pyproject.toml` says `>=3.10`.
+
+## Part 2 — Model benchmark (`bench/models.mjs`)
+
+| Metric | Definition |
+|---|---|
+| Questions | Generated from each corpus repository: quantities with exactly one public code/config definition and a clear name. The prompt names the identifier and asks for the value with its unit |
+| Raw accuracy | The answer states the true value in any unit, and no contradicting `=` figure. Graded by unit-aware matching, independent of Kintsugi's binding; struck text is ignored |
+| Healed accuracy | The same grading applied to the answer after `mend` (offline) or after the proxy (P11) |
+| Heal rate | Wrong answers that became correct ÷ wrong answers |
+| Anatomy | Fossil / confusion / fabrication counts. Checked by hand on 30 seams in P10 (agreement ≥ 0.90) |
+| Effective date | Per model and repository: `from`, `to`, explained ÷ considered. `predicts` / `cutoffPredicts`: accuracy of "wrong iff the fact changed after this date" |
+| Phantoms, debt | Invented names ranked across models; quantities where models are wrong and agree on the wrong value |
+| Tokens | Prompt and completion tokens reported by the endpoint; injected tokens reported by the proxy |
+
+## Kill tests (each ends in pass or a published negative result)
+
+| Kill test | Phase | Pass condition | Seed preview |
+|---|---|---|---|
+| Crack anatomy is right | P10 | agreement ≥ 0.90 on 30 labelled seams | scripted models: 2 fossils, 1 fabrication, all correct |
+| Healing helps on real models | P11 | healed ≥ raw on every tested repository; p50 overhead < 50 ms | mock upstreams: splice removes the snowball |
+| Knowledge date beats published cutoff | P12 | ≥ 2/3 of qualifying (model, repository) pairs | scripted stale model: measured date ≥ cutoff accuracy |
+| World-speed memory | P13 | fewest stale facts at 5%, 10% and 20% budgets | 10%: 209 stale (world) vs 237 (decay) vs 237 (TTL) over 4,798 lookups |
+| Reverse repair | P14 | ≥ 5 candidates at precision ≥ 0.8 | 0 candidates on 18 repositories |
+| The odds are honest | P18 | |mean P(wrong) − precision| ≤ 0.10 on ≥ 40 labelled flags, after refitting competences | 3 labelled flags at HEAD, all true: P(wrong) 0.98 (gunicorn) and 0.67, 0.67 (httpx, where README and docs repeat one figure and count as two independent witnesses). Mean 0.77 vs precision 1.00, so under-confident on correlated copies. P18 may fix this by counting identical claims from one project once (a tested rule), never by tuning to pass |
+| Splicing arrests snowballing | P18 | ρ > 0 with p₀, p₁ intervals disjoint, and arrest > 0 with p_H's interval below p₁'s | synthetic: planted ρ 0.47 recovered within 0.04, arrest within 0.08 |
+
+## Part 3 — The mathematics, as measurable claims (P18)
+
+Every closed form is tested against an independent brute-force answer in `tests/math.test.mjs`. Exact numbers below were measured on the pinned corpus. A fresh clone must reproduce them (`--exact`).
+
+| Claim | Method | Check | Seed result |
+|---|---|---|---|
+| P(wrong) is the exact Bayes posterior | Log-odds weights; posterior over elementary cells; MAP = maximum-weight stab | 300 random instances vs enumeration of hypotheses | max error < 1e-9 |
+| Naive survival double-counts maintenance | Aalen–Johansen vs 1 − KM | `compare.mjs --exact` rows; AJ ≤ naive, CIFs + S = 1 (tested) | 2-year rot 5.0% vs 9.8% |
+| Posterior re-checks are optimal and best | Beta-binomial P(stale), greedy top-B | `memory.mjs --budget b --exact`, b ∈ {0.05, 0.1, 0.2} | stale served 259 / 191 / 108 (posterior) vs 269 / 209 / 123 (world) vs 284 / 237 / 156 (decay, TTL); Brier 0.0618 vs 0.0708 base rate |
+| Rules are decided, not guessed | Dimension types, interval arithmetic, Moore's theorem, bisection | unit tests incl. the dependency problem and the tangent case | 0 of 18 repositories state arithmetic rules in docs, so they ship as `.kintsugi/rules.md` |
+| The knowledge date has an error bar | Profile likelihood, support at ℓ_max − 1.92 | synthetic snapshots | contains the truth; widens with noise |
+| Snowballing is a number | Galton–Watson ρ = p₁ − p₀; arrest | simulation; live proxy stats; `bench/models.mjs` probe | real models: P18 |
+
+Memory-replay protocol: per repository, 400 random (fact, t₀, t₁) lookups from Chronofold's value history (seed 7). Every policy gets the same budget B = round(budget × lookups). The posterior policy may only use history before each t₀ plus the count of commits touching the fact's file in (t₀, t₁]. The oracle re-checks exactly the stale ones.
+
+## Recorded after each phase
+
+One line per phase: date, phase, totals, gate command and result.
+
+- 2026-12-20 · P0 · 87 seed files verified; 70 tests pass, 0 skipped; self-check clean; planted phrase and co-author trailer refused · `npm test` passed
+- 2026-12-20 · P1 · 18 repositories, 3 flags (3 tp, 0 fp), coverage 40/1,604, 6 mutations, 97 claims, 3 deaths · `compare.mjs --exact` passed

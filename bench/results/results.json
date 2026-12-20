@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T03:35:41.363Z",
+  "generatedAt": "2026-12-20T13:43:51.925Z",
   "maxCommits": 400,
   "totals": {
     "repos": 18,
@@ -72,7 +72,7 @@
   "results": [
     {
       "repo": "MQTT.js",
-      "seconds": 4.558,
+      "seconds": 6.556,
       "files": 63,
       "facts": 52,
       "quantitative": 67,
@@ -105,7 +105,7 @@
     },
     {
       "repo": "axios",
-      "seconds": 9.434,
+      "seconds": 12.422,
       "files": 152,
       "facts": 65,
       "quantitative": 96,
@@ -138,7 +138,7 @@
     },
     {
       "repo": "body-parser",
-      "seconds": 0.852,
+      "seconds": 0.892,
       "files": 15,
       "facts": 17,
       "quantitative": 44,
@@ -171,7 +171,7 @@
     },
     {
       "repo": "engine.io",
-      "seconds": 1.814,
+      "seconds": 2.457,
       "files": 1,
       "facts": 0,
       "quantitative": 0,
@@ -204,7 +204,7 @@
     },
     {
       "repo": "go-redis",
-      "seconds": 43.02,
+      "seconds": 62.562,
       "files": 216,
       "facts": 236,
       "quantitative": 440,
@@ -237,7 +237,7 @@
     },
     {
       "repo": "gunicorn",
-      "seconds": 9.261,
+      "seconds": 13.047,
       "files": 116,
       "facts": 175,
       "quantitative": 320,
@@ -305,7 +305,7 @@
     },
     {
       "repo": "httpx",
-      "seconds": 2.872,
+      "seconds": 3.973,
       "files": 52,
       "facts": 50,
       "quantitative": 63,
@@ -338,7 +338,7 @@
     },
     {
       "repo": "ioredis",
-      "seconds": 15.027,
+      "seconds": 20.675,
       "files": 99,
       "facts": 71,
       "quantitative": 76,
@@ -371,7 +371,7 @@
     },
     {
       "repo": "multer",
-      "seconds": 1.1,
+      "seconds": 1.221,
       "files": 17,
       "facts": 23,
       "quantitative": 13,
@@ -404,7 +404,7 @@
     },
     {
       "repo": "node-fetch",
-      "seconds": 2.022,
+      "seconds": 2.32,
       "files": 28,
       "facts": 20,
       "quantitative": 47,
@@ -437,7 +437,7 @@
     },
     {
       "repo": "nodemailer",
-      "seconds": 7.652,
+      "seconds": 11.297,
       "files": 54,
       "facts": 166,
       "quantitative": 119,
@@ -470,7 +470,7 @@
     },
     {
       "repo": "pino",
-      "seconds": 3.725,
+      "seconds": 4.558,
       "files": 44,
       "facts": 16,
       "quantitative": 84,
@@ -503,7 +503,7 @@
     },
     {
       "repo": "requests",
-      "seconds": 3.276,
+      "seconds": 4.103,
       "files": 52,
       "facts": 51,
       "quantitative": 78,
@@ -538,7 +538,7 @@
     },
     {
       "repo": "session",
-      "seconds": 1.587,
+      "seconds": 1.802,
       "files": 14,
       "facts": 43,
       "quantitative": 14,
@@ -571,7 +571,7 @@
     },
     {
       "repo": "uvicorn",
-      "seconds": 2.496,
+      "seconds": 3.343,
       "files": 69,
       "facts": 110,
       "quantitative": 71,
@@ -604,7 +604,7 @@
     },
     {
       "repo": "viper",
-      "seconds": 2.905,
+      "seconds": 3.889,
       "files": 36,
       "facts": 102,
       "quantitative": 10,
@@ -637,7 +637,7 @@
     },
     {
       "repo": "ws",
-      "seconds": 3.06,
+      "seconds": 4.087,
       "files": 23,
       "facts": 18,
       "quantitative": 51,
