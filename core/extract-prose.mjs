@@ -14,7 +14,10 @@ const NUMBER_WORDS = {
 
 const SKIP_SENTENCE = [
   /\b(used to|previously|formerly|was changed|were changed|changed from|no longer|deprecated|legacy|prior to|old default|in older versions|until v?\d|before v?\d)/i,
-  /\b(e\.g\.|for example|for instance|such as|example:|you (?:can|may|could|might)|can be (?:set|configured|changed|increased|decreased|adjusted|overridden)|set (?:it|this|that|them) to|if you|consider|we recommend|is recommended|try setting)/i,
+  /\b(e\.g\.|for example|for instance|such as|example:|you (?:can|may|could|might)|can be (?:set|configured|changed|increased|decreased|adjusted|overridden)|set (?:it|this|that|them) to|if you|consider|we (?:\w+ )?recommend|is recommended|try setting)/i,
+  /^\s*(?:set|use|run|increase|decrease|raise|lower|reduce|change|scale|pass|specify|choose|pick|try)\b/i, // an instruction, not a statement
+  /\bboth\b[^.]*\bdefaults?\b/i,
+  /\b(?:benchmarks?|benchmarked|in (?:this|the (?:above|following)) (?:case|example)|the (?:above|following) (?:command|query|configuration|example|code)|in our experience)\b/i,
 ];
 const NOT_QUANTITY_BEFORE = /\b(versions?|tls|ssl|v|step|chapter|section|figure|fig|table|line|lines|issue|issues|pr|rfc|iso|http|status|phase|part|item|tier|page|rule|error|code|exit|utf|sha|md|ipv|es|ecmascript|windows|macos|ubuntu|debian|android|ios|iphone|python|node|nodejs|node\.js|go|golang|java|jdk|ruby|php|rust|rustc|deno|bun|top|number|no|chrome|firefox|safari|edge|vue|react|angular|svelte|next|nuxt|django|rails|laravel|spring|dotnet|net|c|v\d)\s*[#:]?\s*$/i;
 
@@ -32,6 +35,15 @@ const AFTER_GE = /^\s*(?:or (?:more|greater|higher|above|longer|later|newer|larg
 const RUNTIME_RE = /\b(Node(?:\.js|JS)?|nodejs|Python|Go|Golang|Rust|rustc|Ruby|Java|JDK|Deno|Bun)\s+(?:v(?:ersion)?\s*)?(\d{1,3}(?:\.\d{1,3}){0,2})(\+|\.x|\s+or\s+(?:later|newer|higher|above|greater)|\s+and\s+(?:up|above|later|newer))?/g;
 const RUNTIME_NAME = { node: "node", "node.js": "node", nodejs: "node", python: "python", go: "go", golang: "go", rust: "rust", rustc: "rust", ruby: "ruby", java: "java", jdk: "java", deno: "deno", bun: "bun" };
 const REQUIRE_WORDS = /\b(requires?|required|requirement|minimum|at least|or later|or newer|or higher|need(?:s|ed)?|supported|supports|compatible|prerequisites?|install(?:ed)?)\b/i;
+/** "Node.js 22.15 and later use their built-in zstd": what a version brings, not what the project needs. */
+const FEATURE_OF_VERSION = /^\s*(?:and (?:later|newer|above|up)|or (?:later|newer|higher|above))?\s*(?:uses?|ships?|has|have|includes?|provides?|adds?|added|introduced?|comes? with|bundles?)\b/i;
+/** "Echo v4 requires Go 1.26", "`@azure/identity` needs Node 22": another release or another package. */
+const OTHER_SUBJECT = /\bv\d+(?:\.[\dx]+)*\s+(?:requires?|needs?|supports?)\b|`[^`]*[@/][^`]*`[^.]*\b(?:requires?|needs?)\b/i;
+/** Text between a backticked name and the figure that states its value: " (default ", ": ", " defaults to ". */
+const STATES_VALUE = /^\s*(?:\((?:[^()`]{0,60}[\s:=,])?|[:—–-]\s+(?:[^.;:`()]{0,40}\s)?|,?\s*(?:which\s+)?(?:defaults?|is|are|has a default)\b(?:[^.;,`()]{0,40}\s)?)`?$/i;
+/** "`Streams` are replicated only when `mode` is `x`": a condition, not a statement of the value. */
+const CONDITION_BEFORE = /\b(?:when|whenever|if|unless|while|where|until|once|because|since)\b[^.;]*$/i;
+const HTTP_STATUS_BEFORE = /\b(?:HTTP|status(?:es| codes?)?|responses?|returns?|responds?|codes?)\b[^.;]{0,30}$/i;
 const EXPLANATORY = /\b(rfc|iso|ieee|posix|spec|specification|standard|than|below|above|beyond|unlike|whereas|rather|instead|compared|versus|vs\.?|e\.g\.)\b/i;
 
 const FM_SKIP = new Set(["name", "about", "labels", "assignees", "title", "tags", "tag", "aliases", "alias", "date", "created", "updated", "modified", "author", "authors", "cssclass", "cssclasses", "publish", "permalink", "layout", "description", "summary", "slug", "draft", "weight", "lang", "language", "categories", "category", "type", "status", "id", "uid", "sidebar_position", "nav_order", "order", "image", "cover", "template"]);
@@ -114,6 +126,8 @@ function inBackticks(sentence, idx) {
   return count % 2 === 1;
 }
 
+const num0IsRelease = (prefix, n) => /^\d+\.\d+$/.test(n) && /(?:^|\s)[A-Z][a-z]+\s+$/.test(prefix) && prefix.trim().split(/\s+/).length === 1;
+
 /** Find quantity mentions in one sentence. Offsets are relative to the sentence. */
 export function findMentions(s) {
   const out = [];
@@ -146,6 +160,11 @@ export function findMentions(s) {
     const prefix = s.slice(Math.max(0, a - 40), a);
     if (/[\w\])'"]\s*(?:=|:=|=>|==)\s*$/.test(prefix) || /\w\(\s*$/.test(prefix) || /(?:>>>|\$)\s[^.]*$/.test(prefix)) continue; // code, not prose
     if (NOT_QUANTITY_BEFORE.test(prefix)) continue;
+    if (/\b(?:versions?|steps?|rules?|sections?|chapters?|offsets?|issues?|invariants?|options?)\s+\d+(?:\s*,\s*\d+)*\s*(?:,|and|or|to|&)\s*$/i.test(prefix) || /\binvariant\s+$/i.test(prefix)) continue; // "version 1 and 2"
+    if (/\b(?:other than|instead of|rather than|multiples? of)\s+$/i.test(prefix)) continue;
+    if (/(?:[+×]\s*|\s\*\s+)$/.test(prefix) || /^\s*[A-Za-z]*\s*[+×]\s*(?:\d|`)/.test(after)) continue; // a term of a sum or product
+    if (/^\s*[A-Za-z]+\/[a-z]{2,}/.test(after) && !lookupUnit(/^\s*([A-Za-z]+\/[a-z]+)/.exec(after)[1])) continue; // "12 B/pair"
+    if (num0IsRelease(prefix, m[0])) continue; // "Loki 4.0 fails": a release
     if (/[a-z,;:(]\s+[A-Z][a-z]+\s*$/.test(prefix)) continue; // "on Redis 8", "with Python 3": a name and its version
     if (/\b[A-Z]{2,6}[- ]?$/.test(prefix) && !/\b(?:AT|TO|IN|OF|ON|IS|BE|BY|UP|OR)\s?$/.test(prefix)) continue; // MQTT 5, HTTP 2, IPv 6: names, not amounts
     const num = parseNumber(m[0]);
@@ -154,7 +173,7 @@ export function findMentions(s) {
     if (inTick) {
       const open = s.lastIndexOf("`", a - 1), close = s.indexOf("`", b);
       const code = s.slice(open + 1, close < 0 ? s.length : close);
-      if (/[:=(){}\[\],]/.test(code) && !parseQuantity(code.trim())) continue; // `httpVersion: 2` is code
+      if (/[:=(){}\[\],]|\S\s+\S/.test(code) && !parseQuantity(code.trim())) continue; // `httpVersion: 2` is code
     }
     let unit = null, uEnd = b;
     const glued = /^([A-Za-zµμ°º%][A-Za-z/]*)/.exec(after);
@@ -175,8 +194,10 @@ export function findMentions(s) {
       }
     }
     if (!unit && num.decimals === 0 && num.value >= 1900 && num.value <= 2100) continue; // a year
+    if (!unit && num.decimals === 0 && num.value >= 100 && num.value <= 599 && HTTP_STATUS_BEFORE.test(prefix) && (inTick || /(?:,|\bor|\band)\s+$/.test(prefix))) continue; // "HTTP 401 or 403", "returns `202`"
     const rel0 = relationBefore(prefix);
     const tail = s.slice(uEnd);
+    if (/^\s*[A-Za-z]{0,6}\s*(?:per|for (?:each|every))\s+(?!(?:milli|micro)?(?:second|minute|hour|day|week|month|year)s?\b|connection|client|host|request|user)/i.test(tail)) continue; // "24 B per pair": the cost of one, not the amount
     let rel = rel0;
     if (rel === "=" && AFTER_LE.test(tail)) rel = "<=";
     if (rel === "=" && AFTER_GE.test(tail)) rel = ">=";
@@ -268,7 +289,7 @@ function backtickIdents(sentence) {
   for (const m of sentence.matchAll(/`([^`]{1,80})`/g)) {
     const name = m[1].trim().split(/\s+/)[0].replace(/^--?/, "").replace(/[=:].*$/, "");
     if (!/^[A-Za-z_][\w.-]*$/.test(name)) continue;
-    out.push({ name, start: m.index, end: m.index + m[0].length, tokens: keyTokens(name).tokens });
+    out.push({ name, start: m.index, end: m.index + m[0].length, tokens: keyTokens(name).tokens, role: keyTokens(name).role });
   }
   // identifiers written in plain text: camelCase, PascalCase with an inner capital, UPPER_SNAKE
   const masked = sentence.replace(/`[^`]*`/g, (x) => " ".repeat(x.length));
@@ -303,7 +324,8 @@ export function claimsFromSegment(seg, file, ctx = {}) {
       mentions = mentions.filter((m) => m.unit || m.value > 1);
       if (mentions.length >= 2) mentions = []; // several figures in one comment sentence: an explanation, not a restatement
     }
-    const cat = /(?:\bdefaults?\s+to|\bdefault(?:\s+value)?\s+is|\bdefault:|\bis\s+set\s+to|\bis|=)\s+`([^`\s]{1,40})`/i.exec(s);
+    let cat = /(?:\bdefaults?\s+to|\bdefault(?:\s+value)?\s+is|\bdefault:|\bis\s+set\s+to|\bis|=)\s+`([^`\s]{1,40})`/i.exec(s);
+    if (cat && !/^\W*(?:by )?default/i.test(cat[0]) && CONDITION_BEFORE.test(s.slice(0, cat.index))) cat = null;
     const versions = [...s.matchAll(RUNTIME_RE)];
     if (mentions.length || cat || versions.length) stats.quantitative++;
     if (s.trim().endsWith("?")) continue;
@@ -321,6 +343,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
     const projectLevel = cls === "answer" || /(^|\/)(readme|install|installation|getting[-_]?started|quick[-_]?start|requirements?|setup|prerequisites|index|introduction|overview)[^/]*$/i.test(file.path) || /\bthis (library|package|project|module|tool|app|application|plugin|sdk|cli|crate|gem)\b/i.test(s);
     for (const v of (cls === "comment" || !projectLevel) ? [] : versions) {
       const rt = RUNTIME_NAME[v[1].toLowerCase()];
+      if (FEATURE_OF_VERSION.test(s.slice(v.index + v[0].length)) || OTHER_SUBJECT.test(s)) continue;
       if (!rt || (v[1] === "go" || (/^go$/i.test(v[1]) && v[1] !== "Go"))) continue;
       if (!REQUIRE_WORDS.test(s.replace(/`[^`]*`/g, " ")) && !(v[3] && s.length < 90)) continue;
       const span = versionSpan(v[2]);
@@ -334,18 +357,20 @@ export function claimsFromSegment(seg, file, ctx = {}) {
       const pos = toks.findIndex((t) => t.start >= m.end);
       const before = toks.filter((t) => t.end <= m.start).length;
       const nextTok = !m.unit && pos >= 0 ? toks[pos] : null;
+      const named = ticks.filter((t) => !t.plain && t.end <= m.start).pop();
+      const subject = named && STATES_VALUE.test(s.slice(named.end, m.start)) ? about(ownerOf(ticks, named, s, m)) : forName(ticks, s, m);
       claims.push({
         ...common, nounAfter: nextTok && nextTok.start - m.end <= 2 ? nextTok.tok : null,
         id: `${file.path}:${sen.start + m.numStart}`, kind: m.kind, rel: m.rel, ...applyRel(m), claimLo: m.lo, claimHi: m.hi,
         raw: m.raw, unit: m.unit, value: m.value, numStart: sen.start + m.numStart, numEnd: sen.start + m.numEnd,
-        mentionPos: before, mentionNext: pos, inTick: !!m.inTick,
+        mentionPos: before, mentionNext: pos, inTick: !!m.inTick, figures: mentions.length, word: !!m.word, ...subject,
       });
     }
     const rel = cls === "doc" || cls === "note" ? RELATION_RE.exec(s) : null;
     const arith = rel && rel[1].trim() && rel[4].trim() ? arithmeticRule(rel) : null;
     if (arith) {
       relations.push({ id: `${file.path}:${sen.start}:rule`, path: file.path, line: common.line, start: sen.start, end: sen.end, sentence: s, cls, weight, ...arith });
-    } else if (rel && rel[1].trim() && rel[4].trim()) {
+    } else if (rel && rel[1].trim() && rel[4].trim() && !/\b(?:plus|minus|times|sum of|twice|half|double)\b|\d\s*[x×]/i.test(s)) {
       const opWord = rel[2].toLowerCase();
       let op = /^(less|shorter|smaller|lower|fewer|below|under|exceed)/.test(opWord) ? "<" : ">";
       if (/not exceed|never exceed|does not exceed/i.test(rel[0])) op = "<=";
@@ -374,6 +399,21 @@ export function claimsFromSegment(seg, file, ctx = {}) {
   return { claims, relations, stats };
 }
 
+/** The figure states the value of one named option; the rest of the sentence is about something else. */
+function about(tick) { return { ticks: [tick], toks: [...tick.tokens], subject: tick, mentionPos: tick.tokens.length }; }
+
+/** "`size-max` is the upper bound on `size` (default `20`)": a closing default belongs to the sentence's subject. */
+function ownerOf(ticks, named, s, m) {
+  const first = ticks.find((t) => !t.plain);
+  return first && first !== named && /^\W*$/.test(s.slice(0, first.start)) && /^\s+is\b/.test(s.slice(first.end)) && /\(\s*defaults?\b[^()]*$/i.test(s.slice(0, m.start)) && /^`?\s*\)\s*\.?$/.test(s.slice(m.end)) ? first : named;
+}
+
+/** "`3MB` for `per_stream_rate_limit` and `15MB` for `per_stream_rate_limit_burst`" */
+function forName(ticks, s, m) {
+  const next = ticks.find((t) => !t.plain && t.start >= m.end);
+  return next && /^`?\s+(?:for|as)\s+(?:the\s+)?$/.test(s.slice(m.end, next.start)) ? about(next) : null;
+}
+
 /** Claims from Markdown option tables: | `timeout` | `30s` | ... with a Default/Value column. */
 export function tableClaims(table, file, cls) {
   const claims = [];
@@ -388,26 +428,28 @@ export function tableClaims(table, file, cls) {
   if (nIdx === vIdx) return claims;
   const uIdx = header.findIndex((h) => /^units?$/.test(h));
   const isDefault = /default/.test(header[vIdx]);
-  let offset = table.start;
+  const starts = []; // rows come from masked text of the same length, so positions add up exactly
+  let at = table.start;
+  for (const line of table.text.split("\n")) { if (line.trim()) starts.push(at); at += line.length + 1; }
   for (let r = 0; r < rows.length; r++) {
     const rowText = rows[r];
-    const rowStart = file.text.indexOf(rowText, offset);
-    offset = rowStart + rowText.length;
+    const rowStart = starts[r];
     if (r < 2) continue;
     const cs = cells(rowText);
     if (cs.length <= Math.max(nIdx, vIdx)) continue;
     const nameCell = cs[nIdx], valueCell = cs[vIdx];
-    const nm = /`([^`]+)`/.exec(nameCell) || /^\s*([A-Za-z_][\w.-]*)\s*$/.exec(nameCell);
+    const dotted = /^\s*((?:`[^`]+\.`\s*)+`[^`]+`)\s*$/.exec(nameCell); // `http2.` `maxConcurrentStreams`
+    const nm = (dotted && [null, dotted[1].replace(/[`\s]/g, "")]) || /`([^`]+)`/.exec(nameCell) || /^\s*([A-Za-z_][\w.-]*)\s*$/.exec(nameCell);
     if (!nm) continue;
     const name = nm[1].replace(/^--?/, "").replace(/[=\s].*$/, "");
     const kt = keyTokens(name);
     if (!kt.tokens.length) continue;
-    const vm = /`([^`]+)`/.exec(valueCell) || /^\s*([^\s|][^|]*?)\s*$/.exec(valueCell);
+    const vm = /^\s*`([^`]+)`(?=\s*(?:\([^)]*\))?\s*$)/.exec(valueCell) || /^\s*([^\s|][^|]*?)\s*$/.exec(valueCell);
     if (!vm) continue;
     let vtext = vm[1].trim().replace(/^["']|["']$/g, "");
     const unitCell = uIdx >= 0 ? (cs[uIdx] || "").trim() : "";
     if (unitCell && /^\d/.test(vtext) && !/[A-Za-z]/.test(vtext)) vtext = `${vtext} ${unitCell}`;
-    const hint = kindHint(kt.tokens);
+    const hint = kindHint(kt.tokens, kt.raw);
     const q = parseQuantity(vtext, { hint }) || parseQuantity(vtext.replace(/\s*\(.*\)$/, ""), { hint });
     const cellStart = rowStart + rowText.indexOf(valueCell, rowText.indexOf("|", rowText.indexOf(nameCell) + nameCell.length - 1));
     const a = cellStart + valueCell.indexOf(vm[1]);
@@ -416,17 +458,18 @@ export function tableClaims(table, file, cls) {
       sentence: rowText.trim(), masked: maskSentence(rowText), cls: cls === "answer" ? "answer" : "table", weight: cls === "answer" ? WEIGHT.answer : WEIGHT.table, mentionsDefault: isDefault,
       toks: [], ticks: [], explicitKey: name, rel: "=", raw: vm[1], numStart: a, numEnd: a + vm[1].length,
     };
+    if (q && (q.value === 0 || q.value === -1)) continue; // off, auto or unlimited
     if (q) {
       let { kind, lo, hi } = q;
       const desc = cs.filter((_, i) => i !== nIdx && i !== vIdx).join(" ");
       if (kind === "number") {
-        const u = (/\b(?:in\s+)?(milliseconds|seconds|minutes|bytes|ms)\b/i.exec(desc) || [])[1] || kt.unitHint;
+        const u = (/\b(?:in\s+)?(milliseconds|seconds|minutes|bytes|megabytes|ms)\b/i.exec(desc) || /\(?\bin (KB|MB|GB|KiB|MiB|GiB)\b/.exec(desc) || [])[1] || kt.unitHint;
         const unit = u && lookupUnit(u, { compact: true });
         if (unit) { kind = unit.kind; lo *= unit.factor; hi *= unit.factor; }
         else if (hint === "time" || hint === "data") { kind = hint; base.scales = hint === "time" ? [1, 1e-3, 60] : [1]; }
       }
       claims.push({ ...base, kind, lo, hi, claimLo: lo, claimHi: hi, unit: q.unit, value: q.value });
-    } else if (/^[A-Za-z][\w.:/@+-]{0,39}$/.test(vtext) && !/^(none|null|n\/a|-|undefined|required|yes|no|true|false)$/i.test(vtext)) {
+    } else if (isDefault && /^[A-Za-z][\w.:/@+-]{0,39}$/.test(vtext) && !/^(none|nil|null|n\/a|-|undefined|required|yes|no|true|false)$/i.test(vtext)) {
       claims.push({ ...base, kind: "enum", value: vtext });
     }
   }
@@ -434,7 +477,7 @@ export function tableClaims(table, file, cls) {
 }
 
 /** Frontmatter and inline fields (key:: value) become explicitly keyed claims. */
-export function fieldClaims(file, fm) {
+export function fieldClaims(file, fm, { page = false } = {}) {
   const claims = [];
   const make = (key, raw, start, end, cls) => {
     const kt = keyTokens(key);
@@ -442,7 +485,7 @@ export function fieldClaims(file, fm) {
     if (!kt.tokens.length || segs.some((x) => FM_SKIP.has(x)) || /^(menu|params|sidebar|nav|seo|og|cascade|build|outputs|resources|meta|social)$/.test(segs[0])) return;
     const hint = kindHint(kt.tokens);
     const q = parseQuantity(raw, { hint });
-    const base = { id: `${file.path}:${start}`, path: file.path, line: lineAt(file.text, start), start, end, sentence: `${key}: ${raw}`, masked: maskSentence(`${key}: ${raw}`), cls, weight: WEIGHT[cls], mentionsDefault: false, toks: [], ticks: [], explicitKey: key, rel: "=", raw, numStart: start, numEnd: end };
+    const base = { id: `${file.path}:${start}`, path: file.path, line: lineAt(file.text, start), start, end, sentence: `${key}: ${raw}`, masked: maskSentence(`${key}: ${raw}`), cls, weight: WEIGHT[cls], mentionsDefault: false, toks: [], ticks: [], explicitKey: key, rel: "=", raw, numStart: start, numEnd: end, pageMeta: page && cls === "frontmatter" };
     if (q) {
       let { kind, lo, hi } = q;
       if (kind === "number" && kt.unitHint) { const u = lookupUnit(kt.unitHint, { compact: true }); if (u) { kind = u.kind; lo *= u.factor; hi *= u.factor; } }
@@ -455,11 +498,11 @@ export function fieldClaims(file, fm) {
       make(e.path.join("."), String(e.raw), fm.start + e.start, fm.start + e.end, "frontmatter");
     }
   }
-  for (const m of file.text.matchAll(/^[ \t]*(?:[-*][ \t]+)?([A-Za-z][\w -]{0,40}?)::[ \t]*([^\n]+?)[ \t]*$/gm)) {
+  for (const m of file.text.matchAll(/^[ \t]*(?:[-*][ \t]+)?([A-Za-z][\w -]{0,40}?)::[ \t]+([^\n]+?)[ \t]*$/gm)) { // "key:: value"; `StatusCode::OK` is a path
     const s = m.index + m[0].lastIndexOf(m[2]);
     make(m[1].trim(), m[2], s, s + m[2].length, "field");
   }
-  for (const m of file.text.matchAll(/\[([A-Za-z][\w -]{0,40}?)::\s*([^\]\n]+?)\s*\]/g)) {
+  for (const m of file.text.matchAll(/\[([A-Za-z][\w -]{0,40}?)::\s+([^\]\n]+?)\s*\]/g)) {
     const s = m.index + m[0].lastIndexOf(m[2]);
     make(m[1].trim(), m[2], s, s + m[2].length, "field");
   }

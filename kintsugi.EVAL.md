@@ -110,7 +110,4 @@ Memory-replay protocol: per repository, 400 random (fact, t₀, t₁) lookups fr
 
 ## Recorded after each phase
 
-One line per phase: date, phase, totals, gate command and result.
-
-- 2026-12-20 · P0 · 87 seed files verified; 70 tests pass, 0 skipped; self-check clean; planted phrase and co-author trailer refused · `npm test` passed
-- 2026-12-20 · P1 · 18 repositories, 3 flags (3 tp, 0 fp), coverage 40/1,604, 6 mutations, 97 claims, 3 deaths · `compare.mjs --exact` passed
+_(The agent appends one line per phase: date, phase, totals, gate command and result.)_

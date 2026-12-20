@@ -1,9 +1,9 @@
 // Facts from source code: constants, environment defaults, defaults in signatures.
 // Comments are returned as prose segments, linked to the definition they annotate. Pure.
 
-import { keyTokens, kindHint } from "./text.mjs";
+import { keyTokens, kindHint, splitIdentifier } from "./text.mjs";
 import { parseQuantity, lookupUnit } from "./units.mjs";
-import { lineAt, NULLISH, selfNamed } from "./extract-config.mjs";
+import { lineAt, NULLISH, selfNamed, LABEL_KEY, namesNothing } from "./extract-config.mjs";
 import { weightOf } from "./reliability.mjs";
 
 export const CODE_EXT = {
@@ -158,10 +158,10 @@ function defPatterns(lang) {
 }
 
 const ENV_DEFAULTS = [
-  /process\.env\.([A-Z_][A-Z0-9_]*)\s*(?:\|\||\?\?)\s*([^\s);,]+)/g,
-  /process\.env\[\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\]\s*(?:\|\||\?\?)\s*([^\s);,]+)/g,
+  /process\.env\.([A-Z_][A-Z0-9_]*)\s*(?:\|\||\?\?)\s*([^\s);,]+(?:\s*\*\s*\d[\d_]*)*)/g,
+  /process\.env\[\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\]\s*(?:\|\||\?\?)\s*([^\s);,]+(?:\s*\*\s*\d[\d_]*)*)/g,
   /os\.(?:environ\.get|getenv)\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*,\s*(?:default\s*=\s*)?([^\s),]+)\s*\)/g,
-  /Deno\.env\.get\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\)\s*(?:\|\||\?\?)\s*([^\s);,]+)/g,
+  /Deno\.env\.get\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\)\s*(?:\|\||\?\?)\s*([^\s);,]+(?:\s*\*\s*\d[\d_]*)*)/g,
   /ENV\.fetch\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*,\s*([^\s),]+)\s*\)/g,
 ];
 
@@ -275,8 +275,11 @@ export function extractCode(file, lang) {
   return { facts, segments: commentSegments(text, lang, lineOffsets, defLines, facts) };
 }
 
+/** Go flag sets: f.DurationVar(&cfg.MaxChunkAge, "ingester.max-chunk-age", 2*time.Hour, "…"). */
+const GO_FLAG = /\b(?:f|fs|flags?|flagSet|cmd\.(?:Persistent)?Flags\(\))\.(?:Int|Int64|Uint|Uint64|Duration|Float64)(?:Var)?P?\(\s*(?:&([\w.]+)\s*,\s*)?(\w+(?:\([^()]*\))?\s*\+\s*)?"([\w.-]+)"\s*,\s*(?:"\w?"\s*,\s*)?((?:[^,()]|\([^()]*\))+?)\s*,/g;
+
 const OPTION_FALLBACK = [
-  /\b(?:options|opts|option|config|cfg|conf|settings|params|args|props|init|defaults)\??\.([A-Za-z_$][\w$]*)\s*(?:\|\||\?\?)\s*([^\s);,]+)/g,
+  /\b(?:options|opts|option|config|cfg|conf|settings|params|args|props|init|defaults)\??\.([A-Za-z_$][\w$]*)\s*(?:\|\||\?\?)\s*([^\s);,]+(?:\s*\*\s*\d[\d_]*)*)/g,
   /\b(?:options|opts|config|cfg|settings|params|kwargs|kw|self\.\w+)\.get\(\s*["']([A-Za-z_][\w-]*)["']\s*,\s*([^\s),]+)\s*\)/g,
   /add_argument\(\s*["']--?([\w-]+)["'][^)\n]*?\bdefault\s*=\s*([^,)\s]+)/g,
   /(?:click|typer)\.[Oo]ption\(\s*["']--?([\w-]+)["'][^)\n]*?\bdefault\s*=\s*([^,)\s]+)/g,
@@ -295,7 +298,8 @@ function extractBlocks(lines, lineOffsets, lang, path, symbols, facts, defLines,
   let fn = ""; // name of the function we are in (approximate)
   const DEFAULTISH = /default|preset|fallback/i;
   const seen = new Set(facts.map((f) => `${f.line}:${f.key}`));
-  const add = (name, rhs, ln, col, pub, prefix) => {
+  const add = (name, rhsRaw, ln, col, pub, prefix) => {
+    const rhs = rhsRaw.replace(/[,\s]+$/, "");
     if (!QUANTITY_WORDS.test(name) && !/^[A-Z][A-Z0-9_]+$/.test(name)) return;
     const ev = evalExpr(rhs.replace(/\s*(?:\/\/|#).*$/, ""), symbols);
     if (!ev) return;
@@ -339,6 +343,11 @@ function extractBlocks(lines, lineOffsets, lang, path, symbols, facts, defLines,
       re.lastIndex = 0;
       for (const m of code.matchAll(re)) add(m[1].replace(/-/g, "_"), m[2], ln, raw.indexOf(m[2], m.index), true, null);
     }
+    if (lang === "go") for (const m of code.matchAll(GO_FLAG)) {
+      // under a prefix known only at run time, the struct field says more than the flag's tail
+      const name = m[2] && m[1] ? m[1].split(".").pop() : m[3].replace(/^[.-]+/, "");
+      add(name.replace(/-/g, "_"), m[4], ln, raw.indexOf(m[4], m.index + m[0].indexOf(`"${m[3]}"`)), true, null);
+    }
     // track block nesting
     const opens = (code.match(/[{(\[]/g) || []).length, closes = (code.match(/[})\]]/g) || []).length;
     const opener = /(?:(?:export\s+)?(?:const|let|var|static|val|final|public|private)?\s*([A-Za-z_$][\w$]*)\s*(?::\s*[\w<>\[\].?|]+)?\s*(?:=|:)\s*|([A-Za-z_$][\w$]*)\s*=\s*&?[A-Za-z_.]*|return\s+&?[A-Za-z_.]*)\s*[{(\[]\s*$/.exec(code);
@@ -380,14 +389,14 @@ function isPublic(lang, name, line) {
 
 function buildFact(name, ev, raw, at, timeScales, extra = {}) {
   const kt = keyTokens(name);
-  if (!kt.tokens.length) return null;
+  if (!kt.tokens.length || namesNothing(kt.tokens)) return null;
   if (ev.kind === "number" && !kt.unitHint && kt.tokens.some((t) => CODE_NAME.test(t))) return null;
   if ((ev.kind === "number" && (ev.value === 0 || ev.value === -1)) || (ev.kind === "time" && ev.seconds <= 0)) return null; // 0 and -1 mean "off", "auto" or "unlimited"
   const base = { key: name, tokens: kt.tokens, role: kt.role, raw, ...at, cls: "code", weight: weightOf("code"), isDefault: true, public: extra.public !== false };
   if (ev.kind === "time") return { ...base, kind: "time", lo: ev.seconds, hi: ev.seconds };
   if (ev.kind === "quantity") return { ...base, kind: ev.q.kind, lo: ev.q.lo, hi: ev.q.hi, unit: ev.q.unit };
   if (ev.kind === "string") {
-    if (ev.value.length > 40 || !/^[A-Za-z][\w.:/@+-]*$/.test(ev.value) || /^https?:/.test(ev.value) || NULLISH.test(ev.value) || selfNamed(name, ev.value)) return null;
+    if (ev.value.length > 40 || !/^[A-Za-z][\w.:/@+-]*$/.test(ev.value) || /^https?:/.test(ev.value) || NULLISH.test(ev.value) || selfNamed(name, ev.value) || LABEL_KEY.test(splitIdentifier(name).join("_"))) return null;
     return { ...base, kind: "enum", value: ev.value };
   }
   const v = ev.value;
@@ -395,7 +404,7 @@ function buildFact(name, ev, raw, at, timeScales, extra = {}) {
     const u = lookupUnit(kt.unitHint, { compact: true });
     if (u) return { ...base, kind: u.kind, lo: v * u.factor, hi: v * u.factor, unit: u };
   }
-  const hint = kindHint(kt.tokens);
+  const hint = kindHint(kt.tokens, kt.raw);
   if (hint === "time") return { ...base, kind: "time", lo: v, hi: v, scales: timeScales };
   if (hint === "data") return { ...base, kind: "data", lo: v, hi: v, scales: [1] };
   return { ...base, kind: "number", lo: v, hi: v };

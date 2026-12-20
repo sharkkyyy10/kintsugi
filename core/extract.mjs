@@ -7,8 +7,15 @@ import { maskMarkdown, maskTex, maskRst, claimsFromSegment, tableClaims, fieldCl
 export const MAX_BYTES = 512 * 1024;
 
 const SKIP_DIRS = /(^|\/)(node_modules|\.git|dist|build|out|vendor|target|coverage|\.next|\.nuxt|\.svelte-kit|__pycache__|\.venv|venv|env|\.tox|\.mypy_cache|\.pytest_cache|\.idea|\.vscode|bower_components|third_party|Pods|DerivedData|\.gradle|\.cache|\.turbo|\.obsidian|\.trash|\.kintsugi)(\/|$)/;
-const TEST_PATH = /(^|\/)(tests?|__tests__|__mocks__|mocks?|stubs?|specs?|testdata|test-data|testutils?|fixtures?|fuzz|e2e|examples?|samples?|benchmarks?|bench|demo|playground)(\/|$)|\.(test|spec)\.[a-z]+$|_test\.(go|py)$|(^|\/)test_[^/]+\.py$|(^|\/)conftest\.py$/i;
+const TEST_PATH = /(^|\/)(tests?|__tests__|__mocks__|mocks?|stubs?|specs?|testdata|test-data|testutils?|fixtures?|fuzz|e2e|examples?|samples?|benchmarks?|bench|demo|playground|integration(?:[-_]tests?)?|client-dist|[\w-]*conformance[\w-]*|(?!latest\/|contest\/|attest\/|protest\/)[a-z]{3,}tests?)(\/|$)|\.(test|spec)\.[a-z]+$|_test\.(go|py)$|(^|\/)test_[^/]+\.py$|(^|\/)conftest\.py$/i;
 const HISTORY_DOC = /(^|\/)[^/]*(CHANGELOG|CHANGES|HISTORY|RELEASE[-_ ]?NOTES|MIGRATION|UPGRADING|UPGRADE[-_]GUIDE|NEWS|ANNOUNCE)[^/]*$|(^|\/)(NEWS|RELEASES?|AUTHORS|CONTRIBUTORS|LICENSE|LICENCE|COPYING|NOTICE|CODE_OF_CONDUCT|SECURITY)([.-][^/]*)?$/i;
+const HISTORY_DIR = /(^|\/)(release[-_]?notes?|changelogs?|whats[-_]?new|upgrad(?:e|ing))\//i;
+/** Parser tables, protocol stubs and bindings: their constants are nobody's settings. */
+const MACHINE_PATH = /(\.pb(\.\w+)?\.go|\.y\.go|_pb2(_grpc)?\.py|\.gen\.\w+|_gen\.go|_generated\.\w+|(^|\/)zz_generated[^/]*|bindata\.go)$|(^|\/)[^/]*(api|code)?-?generated\//i;
+const MACHINE_HEADER = /\bCode generated\b[^\n]*DO NOT EDIT|@generated\b/;
+/** Configs that show one setup (a scenario, a CI job, a dashboard, a sample inside the docs), not the defaults. */
+const INSTANCE_DIR = /(^|\/)(ci|scenarios?|dev|local|hack|sandbox|dashboards?|testing|contrib|quick[-_]?starts?|tutorials?|[\w-]*[-_]fixtures?|docs?|documentation)\//i;
+const CONFIG_EXT = new Set(["json", "jsonc", "yml", "yaml", "toml", "ini", "cfg", "properties"]);
 const TRANSLATION = /(^|\/)(docs?|documentation|website|site|content|i18n|locales?)\/(?:[^/]+\/)*?(zh|zh-cn|zh-tw|zh-hans|zh-hant|cn|es|fr|ja|jp|ko|kr|de|pt|pt-br|ru|it|tr|uk|pl|id|vi|ar|fa|he|hi|th|nl|cs|sv|da|fi|no|nb|el|hu|ro|bg|sr|hr|sk|sl|ms|bn|ta|ur)(\/|$)/i;
 const TEMPLATES = /(^|\/)\.github\/(ISSUE_TEMPLATE|PULL_REQUEST_TEMPLATE|DISCUSSION_TEMPLATE)(\/|\.md$)|(^|\/)\.github\/(pull_request_template|PULL_REQUEST_TEMPLATE)\.md$|(^|\/)\.github\/FUNDING\.yml$/i;
 const LOCKFILE = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|Cargo\.lock|poetry\.lock|Pipfile\.lock|composer\.lock|Gemfile\.lock|go\.sum|uv\.lock|flake\.lock|deno\.lock|packages\.lock\.json)$/;
@@ -22,7 +29,8 @@ export function classify(path) {
   if (SKIP_DIRS.test(path)) return { type: "skip", reason: "dir" };
   if (LOCKFILE.test(path)) return { type: "skip", reason: "lockfile" };
   if (SECRET.test(path) && !ENV_TEMPLATE.test(path)) return { type: "skip", reason: "secret" };
-  if (HISTORY_DOC.test(path)) return { type: "skip", reason: "history" };
+  if (HISTORY_DOC.test(path) || HISTORY_DIR.test(path)) return { type: "skip", reason: "history" };
+  if (MACHINE_PATH.test(path)) return { type: "skip", reason: "generated" };
   if (TRANSLATION.test(path)) return { type: "skip", reason: "translation" };
   if (TEMPLATES.test(path)) return { type: "skip", reason: "template" };
   if (/\.min\.(js|css)$/.test(path) || /\.(map|snap)$/.test(path)) return { type: "skip", reason: "generated" };
@@ -38,6 +46,7 @@ export function classify(path) {
   if (isTest) return { type: "skip", reason: "test" };
   if (MANIFEST.test(path) || /^\.github\/workflows\/.+\.ya?ml$/.test(path)) return { type: "manifest", sub: ext, isTest };
   if (CODE_EXT[ext]) return { type: "code", lang: CODE_EXT[ext] };
+  if (CONFIG_EXT.has(ext) && INSTANCE_DIR.test(path)) return { type: "skip", reason: "example" };
   if (ENV_TEMPLATE.test(path)) return { type: "env" };
   if (ext === "json" || ext === "jsonc") return { type: "json", data: /(^|\/)(results?|metrics|outputs?|evals?|reports?)\//i.test(path) };
   if (ext === "yml" || ext === "yaml") return { type: "yaml" };
@@ -47,7 +56,9 @@ export function classify(path) {
 }
 
 const configLike = (path) => /(^|\/)(config|configs|conf|settings|deploy|deployment|k8s|kubernetes|helm|charts?|\.github)\//i.test(path) || /(config|settings|defaults?|values|application|appsettings|compose)[^/]*\.(json|ya?ml|toml|ini|properties)$/i.test(path) || !path.includes("/");
-const defaultsLike = (path) => /default/i.test(path) || /\.env\.(example|sample|template|dist|defaults)$/i.test(path);
+/** One deployment among many: deep in the tree, or named as a local or multi-tenant variant. */
+const instanceLike = (path) => !defaultsLike(path) && (path.split("/").length > 3 || /(local|multi|sample|example)[^/]*$/i.test(path));
+const defaultsLike = (path) => /default/i.test(path) || /(^|\/)values\.ya?ml$/.test(path) || /\.env\.(example|sample|template|dist|defaults)$/i.test(path);
 
 /**
  * Extract everything from one file.
@@ -57,6 +68,7 @@ export function extractFile(file) {
   const c = file.as === "answer" ? { type: "markdown", cls: "answer" } : classify(file.path);
   const empty = { path: file.path, type: c.type, facts: [], claims: [], relations: [], stats: { sentences: 0, quantitative: 0 } };
   if (c.type === "skip" || file.text.length > MAX_BYTES || file.text.includes("\u0000")) return empty;
+  if (c.type === "code" && MACHINE_HEADER.test(file.text.slice(0, 2000))) return empty;
   const out = { ...empty, facts: [], claims: [], relations: [] };
   const addSeg = (seg, ctx) => {
     const r = claimsFromSegment(seg, file, ctx);
@@ -71,7 +83,7 @@ export function extractFile(file) {
         const mm = maskMarkdown(file.text);
         const ctx = directiveContext(mm.directives, file.text);
         if (ctx.ignoreFile) return empty;
-        out.claims.push(...fieldClaims(file, mm.frontmatter));
+        out.claims.push(...fieldClaims(file, mm.frontmatter, { page: c.cls === "doc" }));
         for (const t of mm.tables) out.claims.push(...tableClaims(t, file, c.cls));
         addSeg({ text: mm.masked, start: 0, cls: c.cls }, ctx);
         break;
@@ -106,6 +118,9 @@ export function extractFile(file) {
   } catch (err) {
     out.error = String(err && err.message || err);
   }
-  for (const f of out.facts) f.id = `${f.path}:${f.start}`;
+  for (const f of out.facts) {
+    f.id = `${f.path}:${f.start}`;
+    if (f.cls === "config" && !f.qkey && instanceLike(f.path)) f.instance = true;
+  }
   return out;
 }

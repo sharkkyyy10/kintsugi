@@ -2,7 +2,7 @@
 // Each parser returns entries {path: string[], raw, start, end, line, type}
 // where start/end are character offsets of the value in the file text.
 
-import { keyTokens, kindHint } from "./text.mjs";
+import { keyTokens, kindHint, isStop } from "./text.mjs";
 import { parseQuantity, lowestVersion, versionSpan, VERSION_INF, lookupUnit } from "./units.mjs";
 import { weightOf } from "./reliability.mjs";
 
@@ -239,6 +239,11 @@ export function versionFact(runtime, role, span, at, raw, cls = "manifest") {
   };
 }
 
+/** "name: web" and "type: s3" label a thing; they are not settings a sentence could get wrong. */
+export const LABEL_KEY = /(^|[._-])(name|id|type|kind|title|label|description|component|app|author|schema|imageid)$/i;
+/** AND, OR, BY: names made only of function words identify nothing. */
+export const namesNothing = (tokens) => tokens.every(isStop);
+
 function entryLine(text, e) { return e.line ?? lineAt(text, e.start); }
 
 /** Turn generic entries into quantity facts (numbers with units, versions) and enum facts. */
@@ -253,11 +258,11 @@ export function entriesToFacts(entries, file, cls, { enums = true, isDefault = f
     const name = e.path.filter((p) => p !== "[]" && p !== "[]+").join(".");
     if (!name) continue;
     const kt = keyTokens(name);
-    if (!kt.tokens.length) continue;
+    if (!kt.tokens.length || namesNothing(kt.tokens)) continue;
     const at = { path: file.path, line: entryLine(file.text, e), start: e.start, end: e.end };
     const raw = String(e.raw);
     if (e.flow) continue;
-    const hint = kindHint(kt.tokens);
+    const hint = kindHint(kt.tokens, kt.raw);
     const q = parseQuantity(raw, { hint });
     if (q) {
       let { kind, lo, hi } = q;
@@ -273,7 +278,7 @@ export function entriesToFacts(entries, file, cls, { enums = true, isDefault = f
       facts.push({ key: name, tokens: kt.tokens, role: kt.role, kind, lo, hi, raw, scales, unit: q.unit, ...at, cls, weight: weightOf(cls), isDefault, public: true });
       continue;
     }
-    if (enums && e.type === "string" && !NULLISH.test(raw) && !selfNamed(name, raw) && raw.length <= 40 && /^[A-Za-z][\w.:/@+-]*$/.test(raw) && !/^(https?|ftp):/.test(raw)) {
+    if (enums && e.type === "string" && !LABEL_KEY.test(name) && !NULLISH.test(raw) && !selfNamed(name, raw) && raw.length <= 40 && /^[A-Za-z][\w.:/@+-]*$/.test(raw) && !/^(https?|ftp):/.test(raw)) {
       facts.push({ key: name, tokens: kt.tokens, role: kt.role, kind: "enum", value: raw, raw, ...at, cls, weight: weightOf(cls), isDefault, public: true });
     }
   }
@@ -326,13 +331,13 @@ export function manifestFacts(file) {
       if (rt && span) facts.push(versionFact(rt, "used", span, at(s, s + m[2].length), m[2], "config"));
     }
   }
-  if (/^\.github\/workflows\/.+\.ya?ml$/.test(path)) {
+  if (/^\.github\/workflows\/.+\.ya?ml$/.test(path) && !/legacy|\beol\b|unsupported/i.test(base)) { // a legacy job tests old versions on purpose
     for (const e of parseYamlEntries(text)) {
       const last = e.path[e.path.length - 1];
       const m = /^(node|python|go|ruby|java)-version$/.exec(last || "");
       if (!m) continue;
       const rt = m[1];
-      const values = e.flow ? [...e.raw.matchAll(/v?(\d+(?:\.\d+){0,2}(?:\.x)?)/g)].map((x) => ({ v: x[1], off: e.start + x.index + x[0].indexOf(x[1]) })) : [{ v: e.raw, off: e.start }];
+      const values = e.flow ? [...e.raw.matchAll(/(?<![\w/-])v?(\d+(?:\.\d+){0,2}(?:\.x)?)/g)].map((x) => ({ v: x[1], off: e.start + x.index + x[0].indexOf(x[1]) })) : [{ v: e.raw, off: e.start }];
       for (const { v, off } of values) {
         const span = versionSpan(String(v).replace(/^v/, ""));
         if (span) facts.push(versionFact(rt, "used", span, at(off, off + String(v).length), v, "config"));

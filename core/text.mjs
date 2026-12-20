@@ -111,7 +111,9 @@ export function keyTokens(name) {
 }
 
 /** What kind of quantity a key name suggests (used to read unitless numbers). */
-export function kindHint(tokens) {
+const COUNTED = /^(pairs|entries|items|streams|series|labels|backups|requests|retries|attempts|connections|workers|count)$/;
+export function kindHint(tokens, raw = []) {
+  if (COUNTED.test(raw[raw.length - 1] || "")) return "number"; // bufferPairs counts pairs, whatever a buffer weighs
   const t = new Set(tokens);
   for (const w of ["pool", "batch", "page", "queue", "worker", "connection", "thread", "backlog"]) if (t.has(w) && !t.has("byte") && !t.has("memory")) return "number";
   for (const w of ["ttl", "timeout", "interval", "delay", "duration", "backoff", "age", "window", "deadline", "latency", "grace", "cooldown", "debounce", "throttle", "keepalive", "idle"]) if (t.has(w)) return "time";
