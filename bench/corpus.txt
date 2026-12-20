@@ -1,0 +1,19 @@
+# owner/repo, one per line. Pinned by bench/fetch-corpus.sh to the commit recorded in bench/corpus.lock when present.
+helmetjs/helmet
+expressjs/session
+expressjs/body-parser
+axios/axios
+psf/requests
+encode/httpx
+socketio/engine.io
+nodemailer/nodemailer
+redis/ioredis
+mqttjs/MQTT.js
+websockets/ws
+node-fetch/node-fetch
+expressjs/multer
+encode/uvicorn
+benoitc/gunicorn
+redis/go-redis
+spf13/viper
+pinojs/pino

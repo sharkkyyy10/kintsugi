@@ -1,0 +1,94 @@
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import worker, { badge, badgeSvg } from "../worker/index.js";
+import { seams, summary, crackItems, benchTable, benchLede } from "../site/src/view.mjs";
+import { DEMO } from "../site/src/demo.mjs";
+import { extractFile, analyze } from "../core/index.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+test("the demo project shows seven cracks, all repairable but the broken rule", () => {
+  const r = analyze(Object.entries(DEMO).map(([path, text]) => extractFile({ path, text })));
+  assert.equal(r.diagnostics.length, 7);
+  assert.equal(r.diagnostics.filter((d) => d.fix).length, 6);
+  assert.ok(r.diagnostics.some((d) => d.code === "invariant-violated"));
+  assert.match(summary(r), /7 cracks/);
+  assert.match(crackItems(r), /Repair: “15 minutes”/);
+});
+
+test("seams escape HTML and mark only the false spans", () => {
+  const html = seams("a <b> 30 minutes", [{ start: 6, end: 16 }]);
+  assert.equal(html, 'a &lt;b&gt; <mark class="crack">30 minutes</mark>\n');
+});
+
+test("benchmark rendering", () => {
+  const data = { totals: { repos: 2, tp: 3, fp: 0, precision: 1, baselineHeadFlags: 40, checked: 5, quantitative: 50 }, results: [{ repo: "x", facts: 3, checked: 2, quantitative: 9, flags: 1, baselineHeadFlags: 4 }] };
+  assert.match(benchTable(data), /<td>x<\/td>/);
+  assert.match(benchLede(data), /3 of 3 cracks were real/);
+});
+
+test("worker: health, badges, security headers, SPA fallback", async () => {
+  const assets = { fetch: async (req) => (new URL(req.url).pathname === "/index.html" ? new Response("<title>Kintsugi</title>", { headers: { "content-type": "text/html" } }) : new Response("nf", { status: 404 })) };
+  const h = await worker.fetch(new Request("https://k.test/healthz"), { ASSETS: assets });
+  assert.equal(await h.text(), "ok");
+  const page = await worker.fetch(new Request("https://k.test/some/route", { headers: { accept: "text/html" } }), { ASSETS: assets });
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get("content-security-policy"), /connect-src 'self' https:\/\/api\.github\.com/);
+  const fake = async (url) => (url.includes("good/repo") ? new Response(JSON.stringify({ cracks: 0 })) : url.includes("bad/repo") ? new Response(JSON.stringify({ cracks: 3 })) : new Response("nf", { status: 404 }));
+  assert.equal((await badge("good/repo", fake)).value, "no cracks");
+  assert.equal((await badge("bad/repo", fake)).value, "3 cracks");
+  assert.equal((await badge("none/repo", fake)).value, "no report");
+  assert.equal((await badge("../../etc", fake)).value, "bad repo");
+  assert.match(badgeSvg("kintsugi", "<x>", "#000"), /&lt;x&gt;/);
+});
+
+test("site builds with the engine and benchmark inside", () => {
+  execFileSync(process.execPath, [join(ROOT, "scripts", "build-site.mjs")]);
+  for (const f of ["index.html", "app.mjs", "view.mjs", "demo.mjs", "style.css", "favicon.svg", "core/index.mjs", "core/engine.mjs"]) assert.ok(existsSync(join(ROOT, "site", "dist", f)), f);
+});
+
+// End-to-end in a real browser when one is available (CHROME_PATH or /usr/bin/google-chrome).
+const chrome = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) => existsSync(p));
+let puppeteer = null;
+try { puppeteer = (await import("puppeteer-core")).default; } catch { /* optional */ }
+test("browser: playground finds, repairs and clears the cracks", { skip: !chrome || !puppeteer ? "no browser or puppeteer-core" : false }, async () => {
+  const { serve } = await import("../scripts/dev-site.mjs");
+  const server = await serve(0 || 8798);
+  const browser = await puppeteer.launch({ executablePath: chrome, args: ["--no-sandbox", "--disable-gpu"] });
+  try {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.goto("http://127.0.0.1:8798/", { waitUntil: "networkidle0" });
+    assert.match(await page.$eval("#summary", (e) => e.textContent), /7 cracks/);
+    assert.equal(await page.$$eval("#mirror mark.crack", (m) => m.length) > 0, true);
+    await page.click("#repair");
+    await page.waitForFunction(() => /^1 crack/.test(document.getElementById("summary").textContent));
+    await page.click("#reset");
+    await page.waitForFunction(() => /7 cracks/.test(document.getElementById("summary").textContent));
+    await page.click("#mend");
+    await page.waitForSelector("#mended ins");
+    assert.match(await page.$eval("#mended", (e) => e.textContent), /3 cracks mended/);
+    await page.click('button[data-path="src/config.ts"]');
+    assert.match(await page.$eval("#text", (e) => e.value), /SESSION_TTL_MS/);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); server.close(); }
+});
+
+test("mend section: gold HTML with sources and phantom names", async () => {
+  const { mend, knownIdentifiersOf } = await import("../core/index.mjs");
+  const { mendHtml } = await import("../site/src/view.mjs");
+  const list = Object.entries(DEMO).map(([path, text]) => ({ path, text }));
+  const answer = "Ferry keeps you signed in: a session lasts 30 minutes, uploads can be up to 10 MB, and the server runs on port 3000. The request timeout is 5 seconds. You can raise it with `uploadBurstLimit`.";
+  const r = mend(list.map((f) => extractFile(f)), answer, { known: knownIdentifiersOf(list) });
+  const html = mendHtml(answer, r);
+  assert.match(html, /<del>30 minutes<\/del> <ins>15 minutes<\/ins>/);
+  assert.match(html, /<del>5 seconds<\/del> <ins>20 minutes<\/ins>/);
+  assert.match(html, /3 cracks mended in 4 checked claims/);
+  assert.match(html, /<code>uploadBurstLimit<\/code>/);
+  assert.match(html, /from src\/config\.ts:2/);
+});

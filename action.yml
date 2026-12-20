@@ -1,0 +1,25 @@
+name: Kintsugi
+description: Fail a pull request when docs, comments or notes contradict the code and config.
+author: sharkkyyy10
+branding:
+  icon: check-circle
+  color: yellow
+inputs:
+  path:
+    description: Folder to check
+    default: "."
+  fail-on:
+    description: "error, warning or never"
+    default: error
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Check for cracks
+      shell: bash
+      env:
+        KINTSUGI_PATH: ${{ inputs.path }}
+        KINTSUGI_FAIL_ON: ${{ inputs.fail-on }}
+      run: node "$GITHUB_ACTION_PATH/bin/kintsugi.mjs" check "$KINTSUGI_PATH" --format github --fail-on "$KINTSUGI_FAIL_ON"

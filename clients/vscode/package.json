@@ -1,0 +1,43 @@
+{
+  "name": "kintsugi",
+  "displayName": "Kintsugi",
+  "description": "Find sentences in docs, comments and notes that no longer match your code and config, see when they broke, and repair them.",
+  "version": "0.2.0",
+  "publisher": "sharkkyyy10",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sharkkyyy10/kintsugi.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Kintsugi",
+      "properties": {
+        "kintsugi.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check docs, comments and notes against code and config."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "kintsugi.restart",
+        "title": "Kintsugi: Restart"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

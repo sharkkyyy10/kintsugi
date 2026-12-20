@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kintsugi — find the cracks between your docs and your code</title>
+<meta name="description" content="Kintsugi finds sentences in your docs, comments and notes that no longer match your code and config, dates the commit that broke them, and writes the repair.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the live demo</a>
+<header class="hero">
+  <svg class="bowl" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 52 Q60 132 106 52 Z" fill="none" stroke="currentColor" stroke-width="2"/><path class="seam" d="M40 54 L50 72 L46 84 L58 99" fill="none" stroke-width="3" stroke-linecap="round"/><path class="seam" d="M78 54 L72 66 L80 78" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+  <h1>Kintsugi</h1>
+  <p class="lede">Your docs make promises about your code. Kintsugi finds the ones that broke, names the commit that broke them, and writes the repair.</p>
+</header>
+
+<main>
+<section id="play" aria-labelledby="play-h">
+  <h2 id="play-h">A small project, slightly broken</h2>
+  <p>This is a real run of the engine in your browser. Edit any file and the findings update. Nothing is sent anywhere.</p>
+  <div class="play">
+    <nav class="files" aria-label="Project files"><ul id="files"></ul></nav>
+    <div class="editor">
+      <label class="sr" for="text">File contents</label>
+      <div class="paper"><pre id="mirror" aria-hidden="true"></pre><textarea id="text" spellcheck="false"></textarea></div>
+    </div>
+    <aside class="findings" aria-live="polite">
+      <div class="summary" id="summary"></div>
+      <ol id="cracks"></ol>
+      <button id="repair" type="button">Repair every crack</button>
+      <button id="reset" type="button" class="quiet">Restore the broken project</button>
+    </aside>
+  </div>
+</section>
+
+<section aria-labelledby="mend-h">
+  <h2 id="mend-h">Mend an AI answer</h2>
+  <p>Paste what an assistant said about the project above. Kintsugi keeps what it said, strikes what is false, and writes the truth in gold, with the file it came from. Nothing is deleted and nothing is sent anywhere.</p>
+  <div class="mend">
+    <label for="answer">Answer to check</label>
+    <textarea id="answer" spellcheck="false" rows="5">Ferry keeps you signed in: a session lasts 30 minutes, uploads can be up to 10 MB, and the server runs on port 3000. The request timeout is 5 seconds. You can raise it with `uploadBurstLimit`.</textarea>
+    <button id="mend" type="button">Mend this answer</button>
+    <div id="mended" class="mended" aria-live="polite"></div>
+  </div>
+</section>
+
+<section aria-labelledby="repo-h">
+  <h2 id="repo-h">Check a public repository</h2>
+  <p>Kintsugi reads up to 200 files straight from GitHub into this page and checks them here.</p>
+  <form id="repo-form" class="repo">
+    <label for="repo">Repository</label>
+    <input id="repo" name="repo" placeholder="owner/name" autocomplete="off" spellcheck="false" required pattern="[\w.-]+/[\w.-]+">
+    <button type="submit">Check repository</button>
+  </form>
+  <div id="repo-out" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">What it understands</h2>
+  <dl class="defs">
+    <dt>Units, across files</dt>
+    <dd><code>SESSION_TTL_MS = 15 * 60 * 1000</code>, <code>ttl: 15m</code> in YAML and “sessions last 15 minutes” in a README are one quantity. So are <code>Duration::from_secs</code>, <code>timedelta(minutes=…)</code> and <code>30 * time.Second</code>.</dd>
+    <dt>Which source is wrong</dt>
+    <dd>Code outweighs config, config outweighs docs, many agreeing docs outweigh one. For one quantity the cheapest fix is found exactly, in one sweep, because intervals on a line always share a point when every pair overlaps.</dd>
+    <dt>When it broke</dt>
+    <dd>One pass over git history tells a stale sentence from one that was wrong the day it was written, and names the commit, the author and the value that moved.</dd>
+    <dt>Rules you wrote down</dt>
+    <dd>“The request timeout must be shorter than the session TTL” is checked against the real values. A broken rule comes back as the smallest set of facts that cannot all be true.</dd>
+    <dt>The repair</dt>
+    <dd>Fixes keep your wording and your units: “30 minutes” becomes “15 minutes”, never “900000 ms”.</dd>
+    <dt>Context an agent can trust</dt>
+    <dd>Over MCP, agents get only values that agree with the code, one per quantity, each with the git blob it came from, plus a list of doc sentences that are currently false.</dd>
+  </dl>
+</section>
+
+<section aria-labelledby="bench-h">
+  <h2 id="bench-h">Measured on real projects</h2>
+  <p id="bench-lede">Loading the latest benchmark…</p>
+  <div class="tablewrap"><table id="bench"><caption class="sr">Benchmark results per repository</caption></table></div>
+  <p class="note">Precision counts only errors and warnings, against hand labels in the repository. Coverage is the share of sentences with figures that Kintsugi could check; the rest are honestly unchecked.</p>
+</section>
+
+<section aria-labelledby="use-h">
+  <h2 id="use-h">Use it</h2>
+  <h3>From a terminal</h3>
+  <pre><code>npx github:sharkkyyy10/kintsugi check
+npx github:sharkkyyy10/kintsugi fix --write
+npx github:sharkkyyy10/kintsugi history</code></pre>
+  <h3>In your editor</h3>
+  <p>Any editor that speaks the language server protocol: run <code>kintsugi lsp</code>. VS Code and Obsidian packages are attached to each release.</p>
+  <h3>For agents</h3>
+  <pre><code>{ "mcpServers": { "kintsugi": { "command": "npx", "args": ["--yes", "github:sharkkyyy10/kintsugi", "mcp"] } } }</code></pre>
+  <h3>In pull requests</h3>
+  <pre><code>- uses: sharkkyyy10/kintsugi@v1</code></pre>
+</section>
+
+<section aria-labelledby="limits-h">
+  <h2 id="limits-h">What it will not do</h2>
+  <p>It checks figures, units, versions and named values. It does not judge prose it cannot pin to a quantity, and it says so: every report shows how much of your writing was checkable. It runs no model, sends no code anywhere, and needs nothing but Node.</p>
+</section>
+</main>
+
+<footer>
+  <p>Kintsugi is open source. <a href="https://github.com/sharkkyyy10/kintsugi">Source on GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "kintsugi",
+  "version": "0.2.0",
+  "description": "Find the cracks between your docs, configs and code, date them, and repair them.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "kintsugi": "bin/kintsugi.mjs"
+  },
+  "exports": {
+    ".": "./core/index.mjs",
+    "./node": "./node/workspace.mjs"
+  },
+  "files": [
+    "bin",
+    "core",
+    "node",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node bin/kintsugi.mjs check .",
+    "bench": "node bench/run.mjs",
+    "site": "node scripts/build-site.mjs",
+    "clients": "node scripts/build-clients.mjs",
+    "dev": "node scripts/build-site.mjs && node scripts/dev-site.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sharkkyyy10/kintsugi.git"
+  },
+  "keywords": [
+    "documentation",
+    "drift",
+    "consistency",
+    "lsp",
+    "mcp",
+    "units",
+    "linter"
+  ],
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

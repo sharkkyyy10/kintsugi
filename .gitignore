@@ -1,0 +1,11 @@
+node_modules/
+dist/
+site/dist/
+clients/vscode/server/
+clients/vscode/node_modules/
+clients/vscode/LICENSE
+bench/results/*.tmp
+corpus/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,25 @@
+# Added in phase P2 (append to bench/corpus.txt). Chosen for docs that state defaults, limits and versions.
+fastify/fastify
+sindresorhus/got
+expressjs/express
+koajs/koa
+socketio/socket.io
+pallets/flask
+pallets/click
+encode/starlette
+encode/django-rest-framework
+celery/kombu
+tokio-rs/axum
+hyperium/hyper
+gin-gonic/gin
+labstack/echo
+go-chi/chi
+nats-io/nats.go
+redis/node-redis
+brianc/node-postgres
+mongodb/node-mongodb-native
+moleculerjs/moleculer
+taskforcesh/bullmq
+caddyserver/caddy
+traefik/traefik
+grafana/loki

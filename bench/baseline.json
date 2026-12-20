@@ -1,0 +1,51 @@
+{
+  "repos": 18,
+  "flags": 3,
+  "tp": 3,
+  "fp": 0,
+  "unlabeled": 0,
+  "precision": 1,
+  "quantitative": 1604,
+  "checked": 40,
+  "checkable": 0.02493765586034913,
+  "baselineHeadFlags": 113,
+  "mutationRecall": 1,
+  "baselineMutationRecall": 0,
+  "mutationFalseAlarms": 1,
+  "mutations": 6,
+  "docRepairs": 16,
+  "repairsBound": 4,
+  "repairsFlaggedBefore": 2,
+  "claimsObserved": 97,
+  "deaths": 3,
+  "halfLife": {
+    "claims": 97,
+    "deaths": 3,
+    "medianDays": null,
+    "s365": 0.9803921568627451,
+    "ci365": {
+      "s": 0.9803921568627451,
+      "lo": 0.942339427760112,
+      "hi": 1
+    },
+    "maxFollowUpDays": 3614
+  },
+  "competingRisks": {
+    "edits": 62,
+    "drifts": 3,
+    "at": {
+      "90": {
+        "drift": 0,
+        "naiveDrift": 0
+      },
+      "365": {
+        "drift": 0.0132,
+        "naiveDrift": 0.0196
+      },
+      "730": {
+        "drift": 0.0503,
+        "naiveDrift": 0.098
+      }
+    }
+  }
+}
