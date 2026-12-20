@@ -8,13 +8,15 @@ export const MAX_BYTES = 512 * 1024;
 
 const SKIP_DIRS = /(^|\/)(node_modules|\.git|dist|build|out|vendor|target|coverage|\.next|\.nuxt|\.svelte-kit|__pycache__|\.venv|venv|env|\.tox|\.mypy_cache|\.pytest_cache|\.idea|\.vscode|bower_components|third_party|Pods|DerivedData|\.gradle|\.cache|\.turbo|\.obsidian|\.trash|\.kintsugi)(\/|$)/;
 const TEST_PATH = /(^|\/)(tests?|__tests__|__mocks__|mocks?|stubs?|specs?|testdata|test-data|testutils?|fixtures?|fuzz|e2e|examples?|samples?|benchmarks?|bench|demo|playground|integration(?:[-_]tests?)?|client-dist|[\w-]*conformance[\w-]*|(?!latest\/|contest\/|attest\/|protest\/)[a-z]{3,}tests?)(\/|$)|\.(test|spec)\.[a-z]+$|_test\.(go|py)$|(^|\/)test_[^/]+\.py$|(^|\/)conftest\.py$/i;
-const HISTORY_DOC = /(^|\/)[^/]*(CHANGELOG|CHANGES|HISTORY|RELEASE[-_ ]?NOTES|MIGRATION|UPGRADING|UPGRADE[-_]GUIDE|NEWS|ANNOUNCE)[^/]*$|(^|\/)(NEWS|RELEASES?|AUTHORS|CONTRIBUTORS|LICENSE|LICENCE|COPYING|NOTICE|CODE_OF_CONDUCT|SECURITY)([.-][^/]*)?$/i;
-const HISTORY_DIR = /(^|\/)(release[-_]?notes?|changelogs?|whats[-_]?new|upgrad(?:e|ing))\//i;
+const HISTORY_DOC = /(^|\/)[^/]*(CHANGELOG|CHANGES|HISTORY|RELEASE[-_ ]?NOTES|MIGRATION|UPGRADING|UPGRADE[-_]GUIDE|NEWS|ANNOUNCE|WHATS?[-_]?NEW|UPGRADE\.|MIGRATE[-_]TO)[^/]*$|(^|\/)(NEWS|RELEASES?|AUTHORS|CONTRIBUTORS|LICENSE|LICENCE|COPYING|NOTICE|CODE_OF_CONDUCT|SECURITY)([.-][^/]*)?$/i;
+const HISTORY_DIR = /(^|\/)(news|release[-_]?notes?|changelogs?|whats[-_]?new|upgrad(?:e|ing))\//i;
 /** Parser tables, protocol stubs and bindings: their constants are nobody's settings. */
 const MACHINE_PATH = /(\.pb(\.\w+)?\.go|\.y\.go|_pb2(_grpc)?\.py|\.gen\.\w+|_gen\.go|_generated\.\w+|(^|\/)zz_generated[^/]*|bindata\.go)$|(^|\/)[^/]*(api|code)?-?generated\//i;
 const MACHINE_HEADER = /\bCode generated\b[^\n]*DO NOT EDIT|@generated\b/;
 /** Configs that show one setup (a scenario, a CI job, a dashboard, a sample inside the docs), not the defaults. */
 const INSTANCE_DIR = /(^|\/)(ci|scenarios?|dev|local|hack|sandbox|dashboards?|testing|contrib|quick[-_]?starts?|tutorials?|[\w-]*[-_]fixtures?|docs?|documentation)\//i;
+/** Settings of linters, bundlers and coverage tools: nobody documents them as the project's own. */
+const TOOL_CONFIG = /(^|\/)(\.[\w-]+rc(\.\w+)?|\.(?!env|nvmrc|node-version|python-version|tool-versions)[\w-]+\.(json|ya?ml|toml|ini|cfg)|(tsconfig|jsconfig|renovate|codecov|mkdocs|netlify|vercel|turbo|lerna|nx|typedoc|jest\.config|biome|deno|manifest)[^/]*\.(json|ya?ml|toml)|(tox|setup|pytest|mypy)\.(ini|cfg))$/i;
 const CONFIG_EXT = new Set(["json", "jsonc", "yml", "yaml", "toml", "ini", "cfg", "properties"]);
 const TRANSLATION = /(^|\/)(docs?|documentation|website|site|content|i18n|locales?)\/(?:[^/]+\/)*?(zh|zh-cn|zh-tw|zh-hans|zh-hant|cn|es|fr|ja|jp|ko|kr|de|pt|pt-br|ru|it|tr|uk|pl|id|vi|ar|fa|he|hi|th|nl|cs|sv|da|fi|no|nb|el|hu|ro|bg|sr|hr|sk|sl|ms|bn|ta|ur)(\/|$)/i;
 const TEMPLATES = /(^|\/)\.github\/(ISSUE_TEMPLATE|PULL_REQUEST_TEMPLATE|DISCUSSION_TEMPLATE)(\/|\.md$)|(^|\/)\.github\/(pull_request_template|PULL_REQUEST_TEMPLATE)\.md$|(^|\/)\.github\/FUNDING\.yml$/i;
@@ -27,6 +29,8 @@ const MANIFEST = /(^|\/)(package\.json|go\.mod|pyproject\.toml|Cargo\.toml|\.nvm
 export function classify(path) {
   if (path === ".kintsugi/rules.md") return { type: "markdown", rules: true };
   if (SKIP_DIRS.test(path)) return { type: "skip", reason: "dir" };
+  if (/(^|\/)\.(?!github\/|kintsugi\/)[^/]+\//.test(path)) return { type: "skip", reason: "dir" }; // .changeset/, .claude/, .devcontainer/: tooling
+  if (TOOL_CONFIG.test(path)) return { type: "skip", reason: "tooling" };
   if (LOCKFILE.test(path)) return { type: "skip", reason: "lockfile" };
   if (SECRET.test(path) && !ENV_TEMPLATE.test(path)) return { type: "skip", reason: "secret" };
   if (HISTORY_DOC.test(path) || HISTORY_DIR.test(path)) return { type: "skip", reason: "history" };
@@ -84,7 +88,12 @@ export function extractFile(file) {
         const ctx = directiveContext(mm.directives, file.text);
         if (ctx.ignoreFile) return empty;
         out.claims.push(...fieldClaims(file, mm.frontmatter, { page: c.cls === "doc" }));
-        for (const t of mm.tables) out.claims.push(...tableClaims(t, file, c.cls));
+        for (const t of mm.tables) {
+          const rows = tableClaims(t, file, c.cls);
+          out.claims.push(...rows);
+          out.stats.quantitative += rows.length; // a table row that states a value counts like a sentence that does
+          out.stats.sentences += rows.length;
+        }
         addSeg({ text: mm.masked, start: 0, cls: c.cls }, ctx);
         break;
       }

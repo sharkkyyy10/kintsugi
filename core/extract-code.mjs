@@ -348,6 +348,11 @@ function extractBlocks(lines, lineOffsets, lang, path, symbols, facts, defLines,
       const name = m[2] && m[1] ? m[1].split(".").pop() : m[3].replace(/^[.-]+/, "");
       add(name.replace(/-/g, "_"), m[4], ln, raw.indexOf(m[4], m.index + m[0].indexOf(`"${m[3]}"`)), true, null);
     }
+    // Go defaults set on a config struct: func (c *Config) RegisterFlags(…) { c.MaxBlockBytes = 100 << 30 }
+    if (lang === "go" && /default|register|^new/i.test(fn)) {
+      const m = /^\s*(?:cfg|c|conf|config|o|opts|options)\.((?:[A-Z]\w*\.)*[A-Z]\w*)\s*=\s*([^=].*?)\s*$/.exec(code);
+      if (m) add(m[1], m[2], ln, raw.indexOf(m[2], raw.indexOf("=")), true, null);
+    }
     // track block nesting
     const opens = (code.match(/[{(\[]/g) || []).length, closes = (code.match(/[})\]]/g) || []).length;
     const opener = /(?:(?:export\s+)?(?:const|let|var|static|val|final|public|private)?\s*([A-Za-z_$][\w$]*)\s*(?::\s*[\w<>\[\].?|]+)?\s*(?:=|:)\s*|([A-Za-z_$][\w$]*)\s*=\s*&?[A-Za-z_.]*|return\s+&?[A-Za-z_.]*)\s*[{(\[]\s*$/.exec(code);
@@ -373,7 +378,7 @@ function extractBlocks(lines, lineOffsets, lang, path, symbols, facts, defLines,
 }
 
 /** Names that label codes and enumerations, not quantities a doc would state. */
-const CODE_NAME = /^(error|err|code|status|reason|opcode|flag|mask|bit|state|type|kind|id|index|offset|magic|signal|errno|exit|enum|mode|level|op|cmd|command|event|tag|header|field|version|major|minor|patch|revision)$/;
+const CODE_NAME = /^(er|error|err|code|status|reason|opcode|flag|mask|bit|state|type|kind|id|index|offset|magic|signal|errno|exit|enum|mode|level|op|cmd|command|event|tag|header|field|version|major|minor|patch|revision)$/;
 
 function isPublic(lang, name, line) {
   switch (lang) {

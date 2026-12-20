@@ -110,6 +110,19 @@ export function keyTokens(name) {
   return { tokens, role, unitHint, raw: parts };
 }
 
+const NAME_NOISE = new Set(["default", "defaults", "max", "min", "maximum", "minimum", "limit", "maximal", "minimal", "count", "num", "number", "of", "in"]);
+/** The words of a name that tell it from its neighbours: no "default", no bound, no unit. */
+export function coreName(name) {
+  const p = splitIdentifier(name);
+  return p.filter((w, i) => !NAME_NOISE.has(w) && !(i === p.length - 1 && p.length > 1 && NAME_UNITS[singularize(w)] !== undefined)).map(canon);
+}
+const sameList = (a, b) => a.length > 0 && a.length === b.length && a.every((x, i) => x === b[i]);
+const lastPart = (n) => String(n).split(".").pop();
+/** Is this the same setting by name? `ingester.max-chunk-age`, `max_chunk_age` and `MaxChunkAge` are; `ParamInHeader` and `Header` are not. */
+export function sameName(a, b) {
+  return sameList(coreName(a), coreName(b)) || sameList(coreName(lastPart(a)), coreName(lastPart(b)));
+}
+
 /** What kind of quantity a key name suggests (used to read unitless numbers). */
 const COUNTED = /^(pairs|entries|items|streams|series|labels|backups|requests|retries|attempts|connections|workers|count)$/;
 export function kindHint(tokens, raw = []) {

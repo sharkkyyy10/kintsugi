@@ -17,7 +17,8 @@ const SKIP_SENTENCE = [
   /\b(e\.g\.|for example|for instance|such as|example:|you (?:can|may|could|might)|can be (?:set|configured|changed|increased|decreased|adjusted|overridden)|set (?:it|this|that|them) to|if you|consider|we (?:\w+ )?recommend|is recommended|try setting)/i,
   /^\s*(?:set|use|run|increase|decrease|raise|lower|reduce|change|scale|pass|specify|choose|pick|try)\b/i, // an instruction, not a statement
   /\bboth\b[^.]*\bdefaults?\b/i,
-  /\b(?:benchmarks?|benchmarked|in (?:this|the (?:above|following)) (?:case|example)|the (?:above|following) (?:command|query|configuration|example|code)|in our experience)\b/i,
+  /\b(?:increas|rais|reduc|lower|decreas|chang|bump)\w*\b[^.]{0,60}\bfrom\b[^.]{0,30}\bto\b|\brenamed\b/i, // "increases from 16 to 100": a history
+  /\b(?:another example|might look like|screenshots?|benchmarks?|benchmarked|in (?:this|the (?:above|following)) (?:case|example)|the (?:above|following) (?:command|query|configuration|example|code)|in our experience)\b/i,
 ];
 const NOT_QUANTITY_BEFORE = /\b(versions?|tls|ssl|v|step|chapter|section|figure|fig|table|line|lines|issue|issues|pr|rfc|iso|http|status|phase|part|item|tier|page|rule|error|code|exit|utf|sha|md|ipv|es|ecmascript|windows|macos|ubuntu|debian|android|ios|iphone|python|node|nodejs|node\.js|go|golang|java|jdk|ruby|php|rust|rustc|deno|bun|top|number|no|chrome|firefox|safari|edge|vue|react|angular|svelte|next|nuxt|django|rails|laravel|spring|dotnet|net|c|v\d)\s*[#:]?\s*$/i;
 
@@ -159,7 +160,7 @@ export function findMentions(s) {
     if (/^-[A-Za-z]/.test(after) || /^\s*(\^|\*\*)\s*\d/.test(after) || /[\d)]\s*(\^|\*\*)\s*$/.test(s.slice(0, a))) continue; // 32-bit, 2^31, 2**31 (not **bold**)
     const prefix = s.slice(Math.max(0, a - 40), a);
     if (/[\w\])'"]\s*(?:=|:=|=>|==)\s*$/.test(prefix) || /\w\(\s*$/.test(prefix) || /(?:>>>|\$)\s[^.]*$/.test(prefix)) continue; // code, not prose
-    if (NOT_QUANTITY_BEFORE.test(prefix)) continue;
+    if (NOT_QUANTITY_BEFORE.test(prefix) || /\bQoS\s+$/.test(prefix)) continue;
     if (/\b(?:versions?|steps?|rules?|sections?|chapters?|offsets?|issues?|invariants?|options?)\s+\d+(?:\s*,\s*\d+)*\s*(?:,|and|or|to|&)\s*$/i.test(prefix) || /\binvariant\s+$/i.test(prefix)) continue; // "version 1 and 2"
     if (/\b(?:other than|instead of|rather than|multiples? of)\s+$/i.test(prefix)) continue;
     if (/(?:[+×]\s*|\s\*\s+)$/.test(prefix) || /^\s*[A-Za-z]*\s*[+×]\s*(?:\d|`)/.test(after)) continue; // a term of a sum or product
@@ -320,11 +321,13 @@ export function claimsFromSegment(seg, file, ctx = {}) {
     if (ctx.ignoreRanges && ctx.ignoreRanges.some(([a, b]) => sen.start >= a && sen.start <= b)) continue;
     let mentions = findMentions(s);
     mentions = mentions.filter((m) => !((m.value === 0 || m.value === -1) && (!m.unit || /\b(unlimited|no limit|disables?|disabled|infinite|forever|turn(?:s|ed)? off|never|auto)/i.test(s))));
+    if (/`[^`]*[\w`]\s*[*×]\s*[\w`][^`]*`/.test(s)) mentions = []; // the figure is the value of an expression, not of either name
     if (cls === "comment") {
+      if (/\(?\bin (?:nano|micro|milli)?seconds?\b|\bin (?:bytes|ms|ns)\b/i.test(s)) mentions = mentions.filter((m) => m.unitFromContext); // the code counts in another unit than the figure
       mentions = mentions.filter((m) => m.unit || m.value > 1);
       if (mentions.length >= 2) mentions = []; // several figures in one comment sentence: an explanation, not a restatement
     }
-    let cat = /(?:\bdefaults?\s+to|\bdefault(?:\s+value)?\s+is|\bdefault:|\bis\s+set\s+to|\bis|=)\s+`([^`\s]{1,40})`/i.exec(s);
+    let cat = /(?:\bdefaults?\s+to|\bdefault(?:\s+value)?\s+is|\bdefault:|\bis\s+set\s+to|\bis|=)\s+`(?=[^`]*[A-Za-z0-9])([^`\s]{1,40})`/i.exec(s);
     if (cat && !/^\W*(?:by )?default/i.test(cat[0]) && CONDITION_BEFORE.test(s.slice(0, cat.index))) cat = null;
     const versions = [...s.matchAll(RUNTIME_RE)];
     if (mentions.length || cat || versions.length) stats.quantitative++;
@@ -419,7 +422,8 @@ export function tableClaims(table, file, cls) {
   const claims = [];
   const rows = table.text.split("\n").filter((r) => r.trim());
   if (rows.length < 3) return claims;
-  const cells = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|");
+  // an escaped pipe is text: `'trailing'` \| `'leading'`
+  const cells = (r) => r.replace(/\\\|/g, "\u0001\u0001").trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.replace(/\u0001\u0001/g, "\\|"));
   const header = cells(rows[0]).map((c) => c.trim().toLowerCase());
   let vIdx = header.findIndex((h) => /\b(default|value)\b/.test(h));
   if (vIdx < 0) return claims;

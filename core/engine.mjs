@@ -1,6 +1,6 @@
 // The engine: bind claims to quantities, decide, explain, repair. Pure.
 
-import { keyTokens, canon, isStop } from "./text.mjs";
+import { keyTokens, canon, isStop, sameName, coreName } from "./text.mjs";
 import { formatQuantity, formatVersion, tidy, VERSION_INF } from "./units.mjs";
 import { overlaps, culprits, enumCulprits, negativeCycle, posterior } from "./solve.mjs";
 import { variables, dimension, decideRule, dimText } from "./interval.mjs";
@@ -37,6 +37,8 @@ function supports(fact, claim) {
   if (fact.kind === "enum" || claim.kind === "enum") return fact.kind === claim.kind && String(fact.value).toLowerCase() === String(claim.value).toLowerCase();
   for (const a of readings(fact)) for (const b of readings(claim)) if (overlaps(a, b)) return true;
   // the same bare number on both sides restates the setting, whatever unit either side was read in
+  // "5 Gb" beside 5e9 bytes: a lowercase b in prose rarely means bits
+  if (claim.unit && /^[KMG]b$/.test(claim.unit.alias || "") && readings(fact).some((a) => readings(claim).some((b) => overlaps(a, { lo: b.lo * 8, hi: b.hi * 8 * 1.074 })))) return true;
   if (claim.rel === "=" && claim.kind !== "version" && fact.unit == null && bare(fact) !== null && bare(fact) === bare(claim)) return true;
   return false;
 }
@@ -337,6 +339,10 @@ function relevantAnchors(q, claim) {
     anchors = anchors.filter((f) => f.public !== false || dirOf(f.path).split("/").length <= 3 || claim.path.startsWith(dirOf(f.path)));
     // words alone reach settings near the surface; deep in a large tree the sentence must also name the component
     if (claim.binding === "tokens") anchors = anchors.filter((f) => { const d = dirOf(f.path).split("/").filter(Boolean); return f.cls !== "code" || d.length < 3 || d.slice(-2).some((x) => text.includes(x.toLowerCase())); });
+    // docs/middleware/session.md describes middleware/session/, not its neighbours
+    const page = claim.path.split("/").pop().replace(/\.\w+$/, "").toLowerCase();
+    const own = page.length > 2 ? anchors.filter((f) => f.path.toLowerCase().split(/[/.]/).includes(page)) : [];
+    if (own.length) anchors = own;
     if (claim.unit && claim.unit.alias === "%") anchors = anchors.filter((f) => (f.unit && f.unit.alias === "%") || f.hi <= 1);
     // retention_period and MIN_RETENTION_PERIOD share their words but not their meaning
     const { role, keyed } = claimRole(claim, q);
@@ -383,7 +389,52 @@ function fixFor(claim, target) {
   return { path: claim.path, start: claim.numStart, end: claim.numEnd, newText: text };
 }
 
-function decide(q, diags) {
+const SURFACE = /(^|\/)(cli|main|server|serve|app|index|config|settings|constants?|defaults?|options?|__init__|__main__)\.\w+$/i;
+const STATES = /\b(is|are|was|be|of|to|listens?|runs?|serves?|starts?|binds?|lasts?|expires?|defaults?|limit(?:s|ed)?|within|after|up|most|least|retr\w+|times?|allows?|accepts?)\b|[:=(]/i;
+const wordsIn = (s) => (s.match(/\S+/g) || []).length;
+const lastSeg = (k) => coreName(String(k).split(".").pop()).join("_");
+
+/** Every anchor in the project filed under the last part of its name. */
+function indexNames(Q) {
+  const by = new Map();
+  for (const q of Q.values()) for (const f of q.facts) if (ANCHOR_CLASSES.has(f.cls) && f.kind !== "version") {
+    const k = lastSeg(f.key);
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push(f);
+  }
+  return by;
+}
+
+/**
+ * Is the evidence strong enough to say a sentence is wrong? Two things must hold: the sentence states
+ * the value of this very setting (by name, plainly, with one figure), and the setting has one value in
+ * the project. Anything weaker is reported as information.
+ */
+function strongEvidence(q, c, anchors, names) {
+  if (c.cls === "answer" || c.kind === "version") return true;
+  const key = c.explicitKey || (c.subject && c.subject.name);
+  const named = key ? anchors.filter((a) => sameName(a.key, key)) : anchors;
+  if (!named.length) return false;
+  // a dotted path given in full is unique, whatever its last word is
+  if (key && key.includes(".") && named.some((a) => a.key.includes(".") && coreName(a.key).join(".") === coreName(key).join("."))) return true;
+  // the same name elsewhere in the project with the stated value, or with several: which one is meant?
+  const twins = (names.get(lastSeg(named[0].key)) || []).filter((f) => !anchors.includes(f) && f.kind === named[0].kind && (f.role || null) === (named[0].role || null) && !f.instance && f.versionRole !== "used");
+  if (twins.some((f) => supports(f, c))) return false;
+  if (coreName(named[0].key.split(".").pop()).length < 2 && twins.some((f) => !sameValue(f, named[0]))) return false;
+  if (key || c.binding === "adjacent") return true;
+  if (c.cls === "comment") return true; // already reported as information unless adjacent
+  if (c.figures > 1 || wordsIn(c.sentence) > 25) return false;
+  const T = c.toks || [], at = c.mentionPos ?? 0;
+  const pos = q.tokens.map((t) => T.reduce((b, x, i) => (x === t && Math.abs(i - at + 0.5) < Math.abs(b - at + 0.5) ? i : b), Infinity)).filter(Number.isFinite);
+  if (c.kind !== "enum" && pos.some((i) => Math.abs(i - at + 0.5) > 6)) return false;
+  if (!STATES.test(c.sentence)) return false;
+  if (q.tokens.length === 1) return c.roleAdjusted || named.some((a) => dirOf(a.path).split("/").length <= 2 || SURFACE.test(a.path) || a.cls !== "code");
+  // every word of the setting's own name must be there: "client request send limit" is not max_send_bytes of the proxy
+  const tickWords = (c.ticks || []).flatMap((t) => t.tokens);
+  return named.some((a) => coreName(a.key.split(".").pop()).every((w) => T.includes(w) || tickWords.includes(w) || (OPTIONAL_BY_KIND[c.kind] || []).includes(w)));
+}
+
+function decide(q, diags, names = new Map()) {
   chooseScales(q);
   const kind = qKind(q);
   q.kind = kind;
@@ -421,7 +472,7 @@ function decide(q, diags) {
       diags.push({
         path: c.path, line: c.line, start: c.numStart, end: c.numEnd,
         // code that holds several values under one name cannot say which of them the sentence means
-        severity: c.cls === "answer" ? "error" : distinct.length > 1 && c.kind !== "version" ? "info" : c.cls === "comment" && c.binding !== "adjacent" ? "info" : contested ? "warning" : c.cls === "comment" || c.cls === "note" ? "warning" : "error",
+        severity: c.cls === "answer" ? "error" : (distinct.length > 1 && c.kind !== "version") || !strongEvidence(q, c, anchors, names) ? "info" : c.cls === "comment" && c.binding !== "adjacent" ? "info" : contested ? "warning" : c.cls === "comment" || c.cls === "note" ? "warning" : "error",
         code: contested ? "contested" : "contradicted", message: msg, claimId: c.id, qkey: q.qkey,
         fix: contested ? null : fixFor(c, target),
         related: anchors.slice(0, 5).map((a) => ({ path: a.path, line: a.line, start: a.start, end: a.end, message: `${a.key} = ${show(a)} (${CLASS_LABEL[a.cls]})` })),
@@ -471,7 +522,7 @@ function decide(q, diags) {
     const others = keepers.length ? keepers : q.claims.filter((o) => o.status === "ok");
     diags.push({
       path: c.path, line: c.line, start: c.numStart, end: c.numEnd, // in a code base, two pages sharing a noun phrase, or two option tables sharing a key, are weak evidence
-      severity: r.contested || (q.implicit && c.cls === "doc") || (c.cls === "table" && others.every((o) => o.cls === "table")) ? "info" : "warning",
+      severity: r.contested || (c.cls === "doc" && !c.explicitKey && !c.subject && (c.figures > 1 || wordsIn(c.sentence) > 25)) || (q.implicit && c.cls === "doc") || (c.cls === "table" && others.every((o) => o.cls === "table")) ? "info" : "warning",
       code: r.contested ? "contested" : "disputed", qkey: q.qkey, claimId: c.id,
       message: r.contested
         ? `Disagrees about ${[...q.names][0]}: ${show(c)} here, ${winner} elsewhere. No source outweighs the other.`
@@ -650,9 +701,10 @@ export function analyze(files, options = {}) {
   const Q = buildQuantities(fresh);
   const unbound = bindClaims(Q, fresh);
   const diags = [];
+  const names = indexNames(Q);
   for (const q of Q.values()) {
     const from = diags.length;
-    decide(q, diags);
+    decide(q, diags, names);
     for (let k = from; k < diags.length; k++) {
       const d = diags[k];
       const c = d.claimId && q.claims.find((x) => x.id === d.claimId);
