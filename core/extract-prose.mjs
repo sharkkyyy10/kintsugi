@@ -55,7 +55,8 @@ function statesRequirement(s, v, all) {
   const clauses = s.slice(0, v.index).replace(/[`*_]/g, " ");
   const before = clauses.split(/[:;]\s|,\s/).pop().trim(), after = s.slice(v.index + v[0].length).replace(/[`*_]/g, " ").trim();
   if (/^\W*(?:from|since|as of|until|before|after|in|on|v?\d)\b/i.test(s) || /\b(?:was|were|last|introduced|now|added|option|feature|only (?:supported|available|works?)|via|because|if|when|unless)\b/i.test(s)) return false;
-  const orLater = !!v[3];
+  const orLater = /\+|\bor\b|\band\b/.test(v[3] || "") || /^\s*(?:or|and)\s+(?:later|newer|higher|above|up)\b/i.test(s.slice(v.index + v[0].length)); // "2.x" alone is a release line
+  if (/^\s*:/.test(s.slice(v.index + v[0].length))) return false; // "Python 2.x: `v0.8.x`": a table of releases
   const tail = after.split(/\s+/).filter(Boolean).length;
   if (/^(?:(?:it|this(?: \w+)?|we|you|the (?:library|package|project|client|server|driver|module|tool|sdk)|`?[A-Z@]?[\w./@-]*[A-Za-z]`?)\s+)?(?:currently |now |also |will )?(?:requires?|needs?|supports?)\s*:?\s*(?:at least |a minimum of |minimum )?$/i.test(before)) return tail <= 8;
   if (/\b(?:installs?|installed|have|works? (?:in|on|with)|runs? on|compatible with|prerequisites?|requirements?|minimum)\b/i.test(clauses) && orLater) return tail <= 6;
@@ -351,7 +352,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
     mentions = mentions.filter((m) => !((m.value === 0 || m.value === -1) && (!m.unit || /\b(unlimited|no limit|disables?|disabled|infinite|forever|turn(?:s|ed)? off|never|auto)/i.test(s))));
     if (/`[^`]*[\w`]\s*[*×]\s*[\w`][^`]*`/.test(s)) mentions = []; // the figure is the value of an expression, not of either name
     if (cls === "comment") {
-      if (/\(?\bin (?:nano|micro|milli)?seconds?\b|\bin (?:bytes|ms|ns)\b/i.test(s)) mentions = mentions.filter((m) => m.unitFromContext); // the code counts in another unit than the figure
+      if (/\(?\b(?:in|of)\s+(?:nano|micro|milli)?seconds?\b|\bin (?:bytes|ms|ns)\b/i.test(s)) mentions = mentions.filter((m) => m.unitFromContext); // the code counts in another unit than the figure
       mentions = mentions.filter((m) => m.unit || (m.value > 1 && !m.word));
       if (mentions.length >= 2) mentions = []; // several figures in one comment sentence: an explanation, not a restatement
     }

@@ -156,3 +156,9 @@ test("an admonition marker is not part of the sentence (gunicorn: !!! note)", ()
   assert.deepEqual(loud(files), ["contradicted@docs/content/install.md:4"]);
   assert.deepEqual(loud({ ...files, "docs/content/install.md": "> [!NOTE]\n> Gunicorn requires Python 3.12 or newer.\n" }), ["contradicted@docs/content/install.md:2"]);
 });
+
+test("release lines, units named in words and basis points (libtmux, rrule, solana-go)", () => {
+  quiet({ "pyproject.toml": '[project]\nrequires-python = ">=3.11"\n', "README.md": "Python 2.x: `v0.8.x`\n" });
+  quiet({ "src/date.ts": "// Number of milliseconds of one day\nexport const ONE_DAY = 1000 * 60 * 60 * 24;\n" });
+  quiet({ "fee.go": "// MaxFeeBasisPoints is the maximum possible fee in basis points: 100%.\nconst MaxFeeBasisPoints = 10000\n" });
+});

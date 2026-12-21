@@ -345,6 +345,8 @@ function ownPage(claim, f) {
 
 function relevantAnchors(q, claim) {
   let anchors = q.facts.filter((f) => ANCHOR_CLASSES.has(f.cls) && f.versionRole !== "used");
+  // a percentage is comparable only with a percentage or a fraction, never with basis points or a count
+  if (claim && claim.unit && claim.unit.alias === "%") anchors = anchors.filter((f) => (f.unit && f.unit.alias === "%") || f.hi <= 1);
   if (claim && claim.kind !== "version" && claim.cls !== "comment") {
     anchors = anchors.filter((f) => !f.instance && (f.cls !== "code" || portOf(f.path) === portOf(claim.path) || portOf(claim.path) === null && !f.path.includes("/")));
     const text = `${claim.path} ${claim.sentence}`.toLowerCase();
@@ -356,7 +358,6 @@ function relevantAnchors(q, claim) {
     // docs/middleware/session.md describes middleware/session/, not its neighbours
     const own = anchors.filter((f) => ownPage(claim, f));
     if (own.length) anchors = own;
-    if (claim.unit && claim.unit.alias === "%") anchors = anchors.filter((f) => (f.unit && f.unit.alias === "%") || f.hi <= 1);
     // retention_period and MIN_RETENTION_PERIOD share their words but not their meaning
     const { role, keyed } = claimRole(claim, q);
     anchors = anchors.filter((f) => (f.role || null) === role || (!keyed && !f.role && !anchors.some((g) => g.role === role)));
