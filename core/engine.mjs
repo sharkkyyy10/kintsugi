@@ -362,7 +362,12 @@ function claimRole(claim, q) {
 /** A page named after a component describes that component. */
 function ownPage(claim, f) {
   const page = claim.path.split("/").pop().replace(/\.\w+$/, "").toLowerCase();
-  return page.length > 2 && f.path.toLowerCase().replace(/\.[^/.]+$/, "").split(/[/.]/).includes(page);
+  if (page.length <= 2) return false;
+  const parts = f.path.toLowerCase().replace(/\.[^/.]+$/, "").split("/");
+  const base = parts.pop().split(".");
+  // the component's folder, or its own file and its types, config or defaults; toast.animation.ts is the toast's animation
+  return parts.includes(page) && !(base[0] === page && base.length > 1 && !/^(types?|config|constants?|defaults?|options|props|index)$/.test(base[1]))
+    || base[0] === page && (base.length === 1 || /^(types?|config|constants?|defaults?|options|props|index)$/.test(base[1]));
 }
 
 function relevantAnchors(q, claim) {
@@ -489,6 +494,12 @@ function strongEvidence(q, c, anchorsAll, names) {
   if (!paged && twins.some((f) => supports(f, c))) return false;
   if (!paged && coreName(named[0].key.split(".").pop()).length < 2 && twins.some((f) => !sameValue(f, named[0]))) return false;
   if (named.some((a) => supports(a, c))) return false;
+  if (c.documentedDefault) { // a docstring describes its own function; a type's @default, its own module
+    const near = named.filter((a) => (c.documentedDefault === "function" ? a.path === c.path : dirOf(a.path) === dirOf(c.path)));
+    if (!near.length || near.some((a) => supports(a, c))) return false;
+  }
+  // one key with several values in the same table or page is per-context ("top_k: 5 for chunks, 15 for relationships")
+  if (key && (q.claims || []).some((o) => o !== c && o.path === c.path && o.explicitKey && sameName(o.explicitKey, key) && keyTokens(o.explicitKey).role === keyTokens(key).role && !supportsClaim(o, c))) return false;
   if (key) { // a one-word key ("image", "timeout") needs its component's own page
     if (coreName(key).length + (keyTokens(key).role ? 1 : 0) > 1 || paged || (home && !/(^|\/)docs?\//.test(c.path))) return true;
     return !c.path.includes("/") && named.every((a) => dirOf(a.path).split("/").length <= 2);
@@ -506,7 +517,9 @@ function strongEvidence(q, c, anchorsAll, names) {
   if (!statesFigure(q, c)) return false;
   if (q.tokens.length === 1 && !c.roleAdjusted && !c.mentionsDefault && !/\b(?:listens?|runs?|starts?|serves?|served|binds?|lasts?|expires?|is|are)\b/i.test(c.sentence)) return false;
   if (/\b(?:already|another|something|other)\b/i.test(c.sentence)) return false;
-  if (q.tokens.length === 1) return c.roleAdjusted || (PROJECT_PAGE.test(c.path) || c.mentionsDefault) && named.some((a) => dirOf(a.path).split("/").length <= 2 || SURFACE.test(a.path) || a.cls !== "code");
+  const t0 = q.tokens[0];
+  const defaultNext = q.tokens.length === 1 && new RegExp(String.raw`\bdefault\s+(?:\w+\s+)?${t0}|\b${t0}\w*\s+(?:\w+\s+)?(?:defaults?|\(default)`, "i").test(c.sentence.replace(/[`*_]/g, ""));
+  if (q.tokens.length === 1) return c.roleAdjusted || (PROJECT_PAGE.test(c.path) || defaultNext) && named.some((a) => dirOf(a.path).split("/").length <= 2 || SURFACE.test(a.path) || a.cls !== "code");
   // every word of the setting's own name must be there: "client request send limit" is not max_send_bytes of the proxy
   const tickWords = (c.ticks || []).flatMap((t) => t.tokens);
   return named.some((a) => coreName(a.key.split(".").pop()).every((w) => T.includes(w) || tickWords.includes(w) || (OPTIONAL_BY_KIND[c.kind] || []).includes(w)));
@@ -561,7 +574,7 @@ function decide(q, diags, names = new Map(), vault = true) {
   // no anchors: the claims judge each other (but feature-specific runtime requirements may differ legitimately).
   // An AI answer is never a judge here: it is checked against what the project's own prose settled.
   if (q.qkey.startsWith("runtime.")) return;
-  const docs = q.claims.filter((c) => c.cls !== "answer" && !c.pageMeta);
+  const docs = q.claims.filter((c) => c.cls !== "answer" && !c.pageMeta && !c.documentedDefault); // a docstring's default belongs to its own function
   const answers = q.claims.filter((c) => c.cls === "answer");
   let settled = null; // {test(c), show, keepers}
   if (kind === "enum" || docs.every((c) => c.kind === "enum")) {
@@ -601,7 +614,9 @@ function decide(q, diags, names = new Map(), vault = true) {
     const others = keepers.length ? keepers : q.claims.filter((o) => o.status === "ok");
     diags.push({
       path: c.path, line: c.line, start: c.numStart, end: c.numEnd, // in a code base, two pages sharing a noun phrase, or two option tables sharing a key, are weak evidence
-      severity: r.contested || (!vault && !c.explicitKey && !c.subject && !/(^|\/)(notes?|journal|vault|wiki|daily)\//i.test(c.path)) || (c.cls === "doc" && !c.explicitKey && !c.subject && (c.figures > 1 || wordsIn(c.sentence) > 25)) || (q.implicit && c.cls === "doc") || (c.cls === "table" && others.every((o) => o.cls === "table")) ? "info" : "warning",
+      // in a code base, pages that disagree with each other and not with code stay information, even when both name the option:
+      // measured on 547 repositories, that rule raised 208 loud disputes, almost all per-function docstrings and generated clients
+      severity: r.contested || (!vault && !/(^|\/)(notes?|journal|vault|wiki|daily)\//i.test(c.path)) || (c.cls === "doc" && !c.explicitKey && !c.subject && (c.figures > 1 || wordsIn(c.sentence) > 25)) || (q.implicit && c.cls === "doc") || (c.cls === "table" && others.every((o) => o.cls === "table")) ? "info" : "warning",
       code: r.contested ? "contested" : "disputed", qkey: q.qkey, claimId: c.id,
       message: r.contested
         ? `Disagrees about ${[...q.names][0]}: ${show(c)} here, ${winner} elsewhere. No source outweighs the other.`
@@ -755,7 +770,8 @@ function checkRelations(Q, relations, diags) {
     const fa = va.from[0], fb = vb.from[0];
     const opText = { "<": "less than", "<=": "at most", ">": "greater than", ">=": "at least" }[rel.op];
     diags.push({
-      path: rel.path, line: rel.line, start: rel.start, end: rel.end, severity: "warning", code: "invariant-violated",
+      path: rel.path, line: rel.line, start: rel.start, end: rel.end, code: "invariant-violated",
+      severity: [[rel.left, a], [rel.right, b]].every(([side, q]) => (side.ticks || []).some((t) => [...q.names].some((n) => sameName(n, t.name)))) ? "warning" : "info", // rules named by words alone bind loosely
       message: `Documented rule broken: ${[...a.names][0]} (${show(fa)}) should be ${opText} ${[...b.names][0]} (${show(fb)}).`,
       related: [fa, fb].map((x) => ({ path: x.path, line: x.line, start: x.start ?? x.numStart, end: x.end ?? x.numEnd, message: `${x.key || [...(x.qkey === a.qkey ? a.names : b.names)][0]} = ${show(x)}` })),
       core: cycle.map((e) => (e.src && e.src.id ? e.src.id : e.src && e.src.qkey)),

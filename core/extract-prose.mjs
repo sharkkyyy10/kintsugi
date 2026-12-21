@@ -401,9 +401,10 @@ export function claimsFromSegment(seg, file, ctx = {}) {
         mentionPos: before, mentionNext: pos, inTick: !!m.inTick, figures: mentions.length, word: !!m.word, ...subject,
       });
     }
-    const rel = (cls === "doc" || cls === "note") && (/\b(?:must|should|shall|has to|have to|needs? to|always|never)\b|(?:^|\s)(?:<|<=|>|>=)\s/i.test(s) || (s.match(/`[^`]+`/g) || []).length >= 2) ? RELATION_RE.exec(s) : null;
+    const rel = (cls === "doc" || cls === "note") && (/\b(?:must|should|shall|has to|have to|needs? to|always|never)\b|(?:^|\s)(?:<|<=|>|>=)\s/i.test(s) || /`[^`]+`\s+(?:is\s+|are\s+)?(?:(?:greater|less|longer|shorter|larger|smaller|higher|lower|fewer)\s+than(?:\s+or\s+equal\s+to)?)\s+`[^`]+`/i.test(s)) ? RELATION_RE.exec(s) : null; // without a modal, only "`a` is greater than `b`"
     const arith = rel && rel[1].trim() && rel[4].trim() ? arithmeticRule(rel) : null;
-    if (arith) {
+    if ((arith || rel) && /\b(?:when|whenever|if|unless|raises?|throws?|fails?|rejects?|errors?)\b/i.test(rel[1])) { /* "raises … when a is less than b" describes a check, not a rule */ }
+    else if (arith) {
       relations.push({ id: `${file.path}:${sen.start}:rule`, path: file.path, line: common.line, start: sen.start, end: sen.end, sentence: s, cls, weight, ...arith });
     } else if (rel && rel[1].trim() && rel[4].trim() && !/\b(?:plus|minus|sum of|twice)\b|\d\s*[x×]|\d+\s+times\b|\btimes\s+\d/i.test(s)) {
       const opWord = rel[2].toLowerCase();

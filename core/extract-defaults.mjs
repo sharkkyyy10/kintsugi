@@ -14,12 +14,20 @@ import { parseQuantity, lookupUnit } from "./units.mjs";
 import { lineAt } from "./extract-config.mjs";
 import { WEIGHTS, weightOf } from "./reliability.mjs";
 
-const VALUE = String.raw`["'\`]?([-+]?\d[\d_,]*(?:\.\d+)?(?:\s*(?:ms|s|m|h|d|KB|MB|GB|KiB|MiB|GiB|seconds?|minutes?|hours?|days?|bytes|milliseconds?))?|[A-Za-z][\w.:/@+-]{0,39})["'\`]?`;
+const VALUE = String.raw`["'\`]?([-+]?\d[\d_,]*(?:\.\d+)?(?:\s*(?:\*\*?|×)\s*\d[\d_]*(?:\.\d+)?)*(?:\s*(?:ms|s|m|h|d|KB|MB|GB|KiB|MiB|GiB|kb|mb|gb|seconds?|minutes?|hours?|days?|bytes|milliseconds?)\b)?|[A-Za-z][\w.:/@+-]{0,39}?)["'\`]?(?=[\s).,;:\]]|$)`;
 
 function quantityOf(name, raw) {
   const kt = keyTokens(name);
   if (!kt.tokens.length) return null;
-  const text = String(raw).replace(/_/g, "").trim();
+  let text = String(raw).trim().replace(/[.,;:]+$/, ""); // "Defaults to None." and "Default: 305000."
+  if (/^[-+]?\d/.test(text)) text = text.replace(/(\d)_(?=\d)/g, "$1"); // 1_000 is a number; read_uncommitted is a name
+  const product = /^([-+]?\d[\d.]*(?:\s*(?:\*\*?|×)\s*\d[\d.]*)+)\s*(.*)$/.exec(text); // "10 * 1024 * 1024", "2**16"
+  if (product) {
+    const terms = product[1].split(/\s*(\*\*|\*|×)\s*/);
+    let v = Number(terms[0]);
+    for (let i = 1; i < terms.length; i += 2) v = terms[i] === "**" ? v ** Number(terms[i + 1]) : v * Number(terms[i + 1]);
+    text = `${v}${product[2] ? " " + product[2] : ""}`;
+  }
   const hint = kindHint(kt.tokens, kt.raw);
   let q = parseQuantity(text, { hint });
   if (q && q.kind === "number" && kt.unitHint) {
@@ -28,7 +36,7 @@ function quantityOf(name, raw) {
   }
   if (q && (q.value === 0 || q.value === -1)) return null; // off, auto or unlimited
   if (q) return { kind: q.kind, lo: q.lo, hi: q.hi, value: q.value, unit: q.unit, scales: q.kind === "number" && (hint === "time" || hint === "data") ? (hint === "time" ? [1, 1e-3, 60] : [1]) : undefined, kindOverride: q.kind === "number" && (hint === "time" || hint === "data") ? hint : null };
-  if (/^[A-Za-z][\w.:/@+-]{0,39}$/.test(text) && !/^(null|undefined|none|nil|true|false|yes|no)$/i.test(text) && !/^[A-Z][A-Z0-9_]{2,}$/.test(text)) return { kind: "enum", value: text };
+  if (/^[A-Za-z][\w.:/@+-]{0,39}$/.test(text) && !/^(null|undefined|none|nil|true|false|yes|no|empty|unset|n\/a)$/i.test(text) && !/^[A-Z][A-Z0-9_]{2,}$/.test(text)) return { kind: "enum", value: text };
   return null;
 }
 
@@ -42,7 +50,7 @@ function claim(file, name, raw, at, extra = {}) {
   const base = {
     id: `${file.path}:${at}`, path: file.path, line, start: lineStart, end: lineEnd < 0 ? file.text.length : lineEnd, sentence, masked: sentence.toLowerCase(),
     cls: "comment", weight: WEIGHTS.comment, mentionsDefault: true, toks: [], ticks: [], explicitKey: name, rel: "=", raw: String(raw), numStart: at, numEnd: at + String(raw).length,
-    documentedDefault: true, ...extra,
+    documentedDefault: file.path.endsWith(".py") ? "function" : "type", ...extra,
   };
   if (q.kind === "enum") return { ...base, kind: "enum", value: q.value };
   const kind = q.kindOverride || q.kind;
@@ -61,9 +69,9 @@ export function documentedDefaults(file, lang) {
       if (d) push(claim(file, m[2], d[1], m.index + 3 + d.index + d[0].indexOf(d[1])));
     }
     // @param {number} [options.timeout=3000]
-    for (const m of t.matchAll(/@param\s+(?:\{[^}\n]*\}\s*)?\[([A-Za-z_$][\w$.]*)\s*=\s*([^\]\s]+)\s*\]/g)) {
+    for (const m of t.matchAll(/@param\s+(?:\{[^}\n]*\}\s*)?\[([A-Za-z_$][\w$.]*)\s*=\s*([^\]]+?)\s*\]/g)) {
       const name = m[1].split(".").pop();
-      push(claim(file, name, m[2].replace(/^["'`]|["'`]$/g, ""), m.index + m[0].lastIndexOf(m[2])));
+      push(claim(file, name, m[2].replace(/^["'`]|["'`]$/g, ""), m.index + m[0].lastIndexOf(m[2]), { documentedDefault: "function" })); // a @param belongs to its function
     }
   }
   if (lang === "py") {

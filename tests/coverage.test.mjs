@@ -5,6 +5,7 @@ import { extractFile } from "../core/extract.mjs";
 import { analyze } from "../core/engine.mjs";
 
 const run = (files) => analyze(Object.entries(files).map(([path, text]) => extractFile({ path, text })));
+const quiet = (files) => assert.deepEqual(loud(run(files)), []);
 const loud = (r) => r.diagnostics.filter((d) => d.severity !== "info").map((d) => `${d.code}@${d.path}:${d.line + 1}`);
 
 test("JSDoc @default above a property is a keyed claim, checked against the default in code", () => {
@@ -17,7 +18,8 @@ test("JSDoc @default above a property is a keyed claim, checked against the defa
 
 test("@param [opts.timeout=3000] states a default", () => {
   const doc = "/**\n * @param {object} opts\n * @param {number} [opts.retries=3] how often to retry\n */\nexport function f(opts) {}\n";
-  assert.deepEqual(loud(run({ "src/a.js": doc, "src/b.js": "const DEFAULTS = { retries: 5 };\n" })), ["contradicted@src/a.js:3"]);
+  assert.deepEqual(loud(run({ "src/a.js": doc + "const DEFAULTS = { retries: 5 };\n" })), ["contradicted@src/a.js:3"]);
+  assert.deepEqual(loud(run({ "src/a.js": doc, "src/b.js": "const DEFAULTS = { retries: 5 };\n" })), [], "another file's default belongs to another function");
 });
 
 test("Python docstrings in three styles state defaults (sphinx, Google, NumPy)", () => {
@@ -37,4 +39,21 @@ test("declared defaults: JSON Schema, Go struct tags, pydantic fields, multi-lin
   const py = run({ "app/settings.py": "class S(BaseModel):\n    pool_size: int = Field(default=10, ge=1)\n", "app/cli.py": 'p.add_argument(\n    "--workers",\n    type=int,\n    default=4,\n)\n' });
   assert.deepEqual(py.facts.map((f) => [f.key, f.lo]).sort(), [["pool_size", 10], ["workers", 4]]);
   assert.deepEqual(loud(run({ ...schema, "README.md": "| Option | Default |\n|---|---|\n| `timeout` | 60 |\n" })), ["contradicted@README.md:3"]);
+});
+
+test("docstring defaults are read as written and judged by their own function (rq, kafka-python, bottle, synckit)", () => {
+  const rq = "def enqueue(job_class=None, timeout=180):\n    \"\"\"Enqueue.\n\n    Args:\n        job_class (Optional[Job], optional): The job class. Defaults to None.\n        timeout (int): Seconds. Defaults to 180.\n    \"\"\"\n";
+  assert.deepEqual(loud(run({ "rq/queue.py": rq, "rq/defaults.py": "DEFAULT_JOB_CLASS = 'rq.job.Job'\nDEFAULT_TIMEOUT = 60\n" })), [], "None is not a value; another module's default is not this function's");
+  const kp = "class C:\n    \"\"\"\n    Args:\n        isolation_level (str): Configure isolation. Default: 'read_uncommitted'\n    \"\"\"\n    DEFAULT_CONFIG = {\n        'isolation_level': 'read_uncommitted',\n    }\n";
+  assert.deepEqual(loud(run({ "kafka/consumer/group.py": kp })), [], "underscores stay in names");
+  const bottle = "def copy(fp, chunk_size=2**16):\n    \"\"\"\n    :param chunk_size: Bytes to read at a time. (default: 64kb)\n    \"\"\"\n";
+  assert.deepEqual(loud(run({ "bottle.py": bottle })), [], "2**16 is 64 KiB");
+  const sk = "export interface Opts {\n  /** @default 10 * 1024 * 1024 (10 MB) */\n  sizeThresholdBytes?: number;\n}\n";
+  assert.deepEqual(loud(run({ "sdk/src/types.ts": sk, "sdk/src/sched.ts": "const DEFAULT_OPTIONS = { sizeThresholdBytes: 10 * 1024 * 1024 };\n" })), []);
+});
+
+test("unit constants, per-context tables and loose rules stay quiet (aio-pika, GraphRAG-SDK, pyftpdlib)", () => {
+  quiet({ "aio_pika/abc.py": "MILLISECONDS = 1000\n", "docs/url.md": "A sensible default value recommended by the RFC is `0.25` (250 milliseconds).\n" });
+  quiet({ "pkg/specs.py": "def search(top_k=8):\n    pass\n", "docs/ref.md": "| Option | Where | Default |\n|---|---|---|\n| `top_k` | chunks | `5` |\n| `top_k` | relationships | `15` |\n" });
+  quiet({ "pyftpdlib/__main__.py": "DEFAULT_PORT = 2121\n", "docs/faqs.rst": "FTP servers bind on port 21 by default, and only root can bind such ports.\n" });
 });

@@ -251,7 +251,7 @@ export function extractCode(file, lang) {
       }
     }
     if (lang === "py" && /^\s*(?:async\s+)?def\s/.test(code)) {
-      for (const m of code.matchAll(/\b([a-z_][\w]*)\s*(?::\s*[\w\[\], .|]+?)?\s*=\s*(\d[\d_]*(?:\.\d+)?)/g)) {
+      for (const m of code.matchAll(/\b([a-z_][\w]*)\s*(?::\s*[\w\[\], .|]+?)?\s*=\s*(\d[\d_]*(?:\.\d+)?(?:\s*\*\*?\s*\d[\d_]*(?:\.\d+)?)*)/g)) { // chunk_size=2**16
         if (!QUANTITY_WORDS.test(m[1])) continue;
         const ev = evalExpr(m[2], symbols);
         const s = lineOffsets[ln] + m.index + m[0].lastIndexOf(m[2]);
@@ -395,7 +395,8 @@ function isPublic(lang, name, line) {
 function buildFact(name, ev, raw, at, timeScales, extra = {}) {
   const kt = keyTokens(name);
   if (!kt.tokens.length || namesNothing(kt.tokens)) return null;
-  if (ev.kind === "number" && /^_?(?:(?:bytes_?(?:per|in)_?)?(?:[kmgt]i?b|(?:kilo|mega|giga|kibi|mebi|gibi)bytes?)|second|minute|hour|day|week)$/i.test(name)) return null; // MIB = 1048576 defines a unit
+  // MIB = 1048576 and MILLISECONDS = 1000 define a unit; DAYS = 7 is a setting
+  if (ev.kind === "number" && /^_?(?:(?:bytes_?(?:per|in)_?)?(?:[kmgt]i?b|(?:kilo|mega|giga|kibi|mebi|gibi)bytes?)|(?:(?:nano|micro|milli)?seconds?|minutes?|hours?|days?|weeks?))$/i.test(name) && [60, 24, 7, 1000, 1e6, 1e9, 3600, 86400, 604800, 1024, 1048576, 1073741824, 1e3 * 60].includes(ev.value)) return null;
   if (ev.kind === "number" && !kt.unitHint && kt.tokens.some((t) => CODE_NAME.test(t))) return null;
   if ((ev.kind === "number" && (ev.value === 0 || ev.value === -1)) || (ev.kind === "time" && ev.seconds <= 0)) return null; // 0 and -1 mean "off", "auto" or "unlimited"
   const base = { key: name, tokens: kt.tokens, role: kt.role, raw, ...at, cls: "code", weight: weightOf("code"), isDefault: true, public: extra.public !== false };

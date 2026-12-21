@@ -55,6 +55,10 @@ if [[ -n "$BAD" ]]; then
   printf '%s\n' "$BAD" >&2
   die "history contains other identities (listed above); rewrite them before publishing"
 fi
+LIST="$(git rev-parse --git-dir)/info/blocked-terms"
+if [[ -s "$LIST" ]] && git log -p --all | grep -iF -f <(grep -v -e '^#' -e '^$' "$LIST") >/dev/null; then # full read: no early exit under pipefail
+  die "history contains a locally blocked term (see .git/info/blocked-terms); it must not be published"
+fi
 if git log --format=%B | grep -qi '^co-authored-by:'; then
   die "history contains Co-Authored-By trailers; remove them before publishing"
 fi

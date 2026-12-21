@@ -197,7 +197,10 @@ test("audit: copied answers stay errors, bit units keep their bounds, two pages 
   const base = [extractFile({ path: "a.py", text: "REQUEST_TIMEOUT_SECONDS = 30\n" }), extractFile({ path: "docs/a.md", text: "The request timeout is 10 seconds.\n" }), extractFile({ path: "docs/b.md", text: "Requests time out after 10 seconds.\n" })];
   assert.ok(mend(base, "The request timeout is 10 seconds.").seams.length > 0, "an answer is checked against the code, whatever the docs repeat");
   assert.deepEqual(loud({ "a.go": "const MaxFrameBytes = 5370 // 5 Kb\n" }), ["contradicted@a.go:1"]);
-  assert.deepEqual(loud({ "index.js": "module.exports = {};\n", "docs/a.md": "`max_retries` is 3.\n", "docs/b.md": "`max_retries` is 3, as above.\n", "docs/c.md": "`max_retries` is 5.\n" }), ["disputed@docs/c.md:1"]);
+  const pages = { "docs/a.md": "`max_retries` is 3.\n", "docs/b.md": "`max_retries` is 3, as above.\n", "docs/c.md": "`max_retries` is 5.\n" };
+  assert.deepEqual(loud(pages), ["disputed@docs/c.md:1"], "in a vault, pages judge each other");
+  const coded = run({ "index.js": "module.exports = {};\n", ...pages });
+  assert.deepEqual(coded.diagnostics.map((d) => [d.code, d.severity]), [["disputed", "info"]], "in a code base the dispute is shown, as information (a measured trade-off)");
 });
 
 test("audit: statements the prose reader used to drop are read again", async () => {
@@ -243,4 +246,11 @@ test("audit: names that differ by their denominator or their parent are differen
   assert.equal(sameName("cache.timeout", "http.timeout"), false);
   assert.equal(sameName("ingester.max_chunk_age", "max_chunk_age"), true);
   assert.equal(keyTokens("MEM_PER_WORKER_MB").unitHint, "MB");
+});
+
+test("a check is not a rule, and 'more … than' inside a long sentence is not a comparison (fastapi-redis-sdk, GraphRAG-SDK)", () => {
+  const code = { "a.py": "TASK_SILENCE_TIMEOUT = 60\nSTREAM_HEARTBEAT_INTERVAL = 15\nMAX_LLM_PAIRS = 500\nCONTEXTUAL = 1\n" };
+  quiet({ ...code, "docs/a.md": "`.tasks()` raises an error when `task_silence_timeout` is less than `stream_heartbeat_interval`.\n" });
+  quiet({ ...code, "docs/b.md": "The `ingest` description tells the agent what each option costs (`contextual`: one more call per chunk; `llm_verified`: up to `max_llm_pairs` checks, one more than before).\n" });
+  assert.deepEqual(loud({ ...code, "docs/c.md": "`stream_heartbeat_interval` is greater than `task_silence_timeout`.\n" }), ["invariant-violated@docs/c.md:1"]);
 });
