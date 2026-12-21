@@ -278,6 +278,20 @@ test("memory kill test: replay runs and the world-speed policy uses free certain
   assert.ok(r.stale.world <= r.stale.decay && r.stale.world <= r.stale.ttl, "on this history, provenance beats age-based guessing");
 });
 
+test("memory replay keeps to the listed repositories, so a larger corpus does not move the recorded numbers", async () => {
+  const { run } = await import("../bench/memory.mjs");
+  const { mkdtempSync, symlinkSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const steps = [0, 1, 2, 3].map((k) => ({ date: `202${k}-01-01T00:00:00Z`, message: `v${k}`, files: { "a.py": `SESSION_TTL_SECONDS = ${900 + k * 300}\n`, "README.md": "Sessions last 15 minutes.\n" } }));
+  const a = repoWithHistory(steps), b = repoWithHistory(steps), corpus = mkdtempSync(join(tmpdir(), "kintsugi-corpus-"));
+  try {
+    symlinkSync(a, join(corpus, "a")); symlinkSync(b, join(corpus, "b"));
+    const one = run(corpus, { budget: 0.1, samples: 50, repos: ["a"] }), both = run(corpus, { budget: 0.1, samples: 50 });
+    assert.deepEqual(one.rows.map((r) => r.repo), ["a"]);
+    assert.deepEqual(both.rows.map((r) => r.repo), ["a", "b"]);
+  } finally { for (const d of [a, b, corpus]) cleanup(d); }
+});
+
 test("vendor names are accepted as aliases for the two wire shapes", async () => {
   const { PROTOCOL_ALIASES } = await import("../node/cli.mjs");
   for (const v of ["openai", "ollama", "vllm", "llama.cpp", "openrouter", "chat"]) assert.equal(PROTOCOL_ALIASES[v], "chat", v);

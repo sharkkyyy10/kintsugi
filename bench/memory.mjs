@@ -129,6 +129,7 @@ export function replay(tl, { budget = 0.1, samples = 400, seed = 7, stabilityDay
 export function run(corpus, opts = {}) {
   const rows = [];
   for (const d of readdirSync(corpus).sort()) {
+    if (opts.repos && !opts.repos.includes(d)) continue;
     const root = join(corpus, d);
     if (!statSync(root).isDirectory() || !isRepo(root)) continue;
     const r = replay(chronofold(root, { max: opts.maxCommits || 2000 }), opts);
@@ -144,7 +145,10 @@ if (process.argv[1] && basename(process.argv[1]) === "memory.mjs") {
   const args = process.argv.slice(2);
   const flag = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
   const corpus = resolve(args.find((a, i) => !a.startsWith("--") && !(args[i - 1] || "").startsWith("--")) || "../corpus");
-  const res = run(corpus, { budget: Number(flag("budget", 0.1)), samples: Number(flag("samples", 400)) });
+  const listed = join(dirname(fileURLToPath(import.meta.url)), "memory-repos.txt");
+  const want = flag("repos", existsSync(listed) ? "listed" : "all");
+  const repos = want === "all" ? null : want === "listed" ? readFileSync(listed, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")) : want.split(",");
+  const res = run(corpus, { budget: Number(flag("budget", 0.1)), samples: Number(flag("samples", 400)), repos });
   const out = resolve(flag("out", "bench/memory"));
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "memory.json"), JSON.stringify(res, null, 2) + "\n");

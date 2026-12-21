@@ -1,0 +1,19 @@
+# Repositories the memory replay uses (the 18 seed repositories), so --exact stays comparable as the corpus grows. --repos all uses every clone.
+axios
+body-parser
+engine.io
+go-redis
+gunicorn
+helmet
+httpx
+ioredis
+MQTT.js
+multer
+node-fetch
+nodemailer
+pino
+requests
+session
+uvicorn
+viper
+ws
