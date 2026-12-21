@@ -513,7 +513,8 @@ function strongEvidence(q, c, anchorsAll, names) {
   if (!paged && coreName(named[0].key.split(".").pop()).length < 2 && twins.some((f) => !sameValue(f, named[0]))) return false;
   if (named.some((a) => supports(a, c))) return false;
   if (c.documentedDefault) { // a docstring describes its own function; a type's @default, its own module
-    const near = named.filter((a) => (c.documentedDefault === "function" ? a.path === c.path : dirOf(a.path) === dirOf(c.path)));
+    // a type's @default is defined in its own file, or in a defaults or config module beside it
+    const near = named.filter((a) => a.path === c.path || (c.documentedDefault === "type" && dirOf(a.path) === dirOf(c.path) && (a.declaredDefault || /default|config|option|setting|constant/i.test(a.path.split("/").pop()))));
     if (!near.length || near.some((a) => supports(a, c))) return false;
   }
   // one key with several values in the same table or page is per-context ("top_k: 5 for chunks, 15 for relationships")

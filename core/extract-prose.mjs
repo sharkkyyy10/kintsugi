@@ -15,6 +15,7 @@ const NUMBER_WORDS = {
 const SKIP_SENTENCE = [
   /\b(used to|previously|formerly|was changed|were changed|changed from|no longer|deprecated|legacy|prior to|old default|in older versions|until v?\d|before v?\d)/i,
   /\b(e\.g\.|for example|for instance|such as|example:|you (?:can|may|could|might)|can be (?:set|configured|changed|increased|decreased|adjusted|overridden)|set (?:it|this|that|them) to|if you|consider|we (?:\w+ )?recommend|is recommended|try setting)/i,
+  /^\W*(?:if|when|whenever|unless)\b[^,]{0,80},/i, // "If true, … default `unit_divisor` to 1024": a condition, not the default
   /^\s*(?:set|use|run|increase|decrease|raise|lower|reduce|change|scale|pass|specify|choose|pick|try)\b(?![^.]*\bdefaults? to\b)/i, // an instruction, not a statement ("Set size defaults to 100" is a statement)
   /(?!)/, // (kept so indices below stay stable)
   /\b(?:increas|rais|reduc|lower|decreas|chang|bump)\w*\b[^.]{0,60}\bfrom\b[^.]{0,30}\bto\b|\brenamed\b(?![^.]*\bdefaults? to\b)/i, // "increases from 16 to 100": a history; a rename that also states the default is kept

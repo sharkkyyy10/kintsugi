@@ -14,7 +14,7 @@ import { parseQuantity, lookupUnit } from "./units.mjs";
 import { lineAt } from "./extract-config.mjs";
 import { WEIGHTS, weightOf } from "./reliability.mjs";
 
-const VALUE = String.raw`["'\`]?([-+]?\d[\d_,]*(?:\.\d+)?(?:\s*(?:\*\*?|×)\s*\d[\d_]*(?:\.\d+)?)*(?:\s*(?:ms|s|m|h|d|KB|MB|GB|KiB|MiB|GiB|kb|mb|gb|seconds?|minutes?|hours?|days?|bytes|milliseconds?)\b)?|[A-Za-z][\w.:/@+-]{0,39}?)["'\`]?(?=[\s).,;:\]]|$)`;
+const VALUE = String.raw`["'\`]?([-+]?\d[\d_,]*(?:\.\d+)?(?:\s*(?:\*\*?|×)\s*\d[\d_]*(?:\.\d+)?)*(?:\s*(?:ms|s|m|h|d|KB|MB|GB|KiB|MiB|GiB|kb|mb|gb|seconds?|minutes?|hours?|days?|bytes|milliseconds?)\b)?|[A-Za-z][\w.:/@+-]{0,39}(?<![.:])(?=["'\`]?\s*(?:$|[),;:\]]|\.(?:\s|$))))["'\`]?(?=[\s).,;:\]]|$)`; // a number with its unit, or one whole word ("all formats" is a phrase, not a value)
 
 function quantityOf(name, raw) {
   const kt = keyTokens(name);
@@ -83,7 +83,7 @@ export function documentedDefaults(file, lang) {
       /^\s+([a-z_]\w*)\s+:\s+([^\n]{0,120})/gm,
     ];
     for (const re of styles) for (const m of t.matchAll(re)) {
-      const d = new RegExp(String.raw`\b(?:defaults?\s+(?:to|is)|default(?:s)?\s*[:=]|default)\s+` + VALUE + String.raw`(?=\s*[).,;\n]|$)`, "i").exec(m[2]);
+      const d = new RegExp(String.raw`(?<![-\w])(?:defaults?\s+(?:to|is)|default(?:s)?\s*[:=]|default)\s+` + VALUE + String.raw`(?=\s*[).,;\n]|$)`, "i").exec(m[2]);
       if (d) push(claim(file, m[1], d[1], m.index + m[0].length - m[2].length + d.index + d[0].lastIndexOf(d[1])));
     }
   }

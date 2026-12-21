@@ -1,7 +1,7 @@
 // P3 coverage levers, each built from the shape of a real option definition.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { extractFile } from "../core/extract.mjs";
+import { extractFile, classify } from "../core/extract.mjs";
 import { analyze } from "../core/engine.mjs";
 
 const run = (files) => analyze(Object.entries(files).map(([path, text]) => extractFile({ path, text })));
@@ -86,4 +86,15 @@ test("a default whose name a doc uses is checked, even when the name does not lo
   const code = { "pkg/core.py": "def pipe(items, assign='content', strategy='fifo'):\n    pass\n" };
   assert.deepEqual(loud(run({ ...code, "README.md": "`assign` defaults to `title`.\n" })), ["contradicted@README.md:1"]);
   assert.ok(!run(code).facts.some((f) => f.key === "assign"), "unnamed by any doc, such a default is not a fact at all");
+});
+
+test("labelling round: phrases, cut values, type tests, neighbours and conditions are not defaults", () => {
+  const kp = "def describe(config_filter='modified'):\n    \"\"\"\n    Args:\n        config_filter (str): Modified returns only keys that have\n            non-default values. Default: Modified.\n    \"\"\"\n";
+  quiet({ "kafka/admin/_configs.py": kp });
+  quiet({ "src/v.ts": "export interface O {\n  /** @default all formats */\n  format?: string;\n}\nconst DEFAULTS = { format: 'equalsOnly' };\n" });
+  const meza = "def f(crs='urn:ogc:def:crs:OGC:1.3:CRS84'):\n    \"\"\"\n    :param crs: Reference system (default: urn:ogc:def:crs:OGC:1.3:CRS84).\n    \"\"\"\n";
+  quiet({ "meza/convert.py": meza });
+  assert.equal(classify("types/index.tst.ts").type, "skip");
+  quiet({ "pkg/market.ts": "export interface Q {\n  /** @default 7 */\n  days?: number;\n}\n", "pkg/chip.ts": "export function chip(days = 90) {}\n" });
+  quiet({ "tqdm/std.py": "def tqdm(unit_divisor=1000):\n    pass\n", "README.rst": "If true, will count bytes, and default ``unit_scale`` to True, ``unit_divisor`` to 1024.\n" });
 });

@@ -8,7 +8,7 @@ import { maskMarkdown, maskTex, maskRst, claimsFromSegment, tableClaims, fieldCl
 export const MAX_BYTES = 512 * 1024;
 
 const SKIP_DIRS = /(^|\/)(node_modules|\.git|dist|build|out|vendor|target|coverage|\.next|\.nuxt|\.svelte-kit|__pycache__|\.venv|venv|env|\.tox|\.mypy_cache|\.pytest_cache|\.idea|\.vscode|bower_components|third_party|Pods|DerivedData|\.gradle|\.cache|\.turbo|\.obsidian|\.trash|\.kintsugi)(\/|$)/;
-const TEST_PATH = /(^|\/)(tests?|__tests__|__mocks__|mocks?|stubs?|specs?|testdata|test-data|testutils?|fixtures?|fuzz|e2e|examples?|samples?|benchmarks?|bench|demo|playground|[\w-]+-tests?|integration[-_]tests?|client-dist|[\w-]*conformance[\w-]*|(?:http|io|fs|sync|quick|net|slog|log|logql|db|sql|redis|mock|fake|integ|api|unit|smoke|self|func|load|perf|stress|accept|golden)tests?)(\/|$)|\.(test|spec)\.[a-z]+$|_test\.(go|py)$|(^|\/)test_[^/]+\.py$|(^|\/)tests?\.(?:m?[jt]s|py)$|(^|\/)conftest\.py$/i;
+const TEST_PATH = /(^|\/)(tests?|__tests__|__mocks__|mocks?|stubs?|specs?|testdata|test-data|testutils?|fixtures?|fuzz|e2e|examples?|samples?|benchmarks?|bench|demo|playground|[\w-]+-tests?|integration[-_]tests?|client-dist|[\w-]*conformance[\w-]*|(?:http|io|fs|sync|quick|net|slog|log|logql|db|sql|redis|mock|fake|integ|api|unit|smoke|self|func|load|perf|stress|accept|golden)tests?)(\/|$)|\.(test|spec)\.[a-z]+$|_test\.(go|py)$|(^|\/)test_[^/]+\.py$|(^|\/)tests?\.(?:m?[jt]s|py)$|\.(?:tst|test-d)\.[jt]sx?$|(^|\/)conftest\.py$/i;
 /** integration/ holds integration tests in code; its docs are still docs. */
 const INTEGRATION_DIR = /(^|\/)integration\//i;
 const DOCISH = (path) => /\.(md|markdown|mdx|rst|txt|adoc|asciidoc|tex)$/i.test(path) || !/\./.test(path.split("/").pop());
