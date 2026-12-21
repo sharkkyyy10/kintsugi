@@ -4,6 +4,58 @@
     "docs/index.md:148:contradicted": "tp"
   },
   "gunicorn": {
-    "docs/content/install.md:3:contradicted": "tp"
+    "docs/content/install.md:3:contradicted": "tp",
+    "docs/content/install.md:4:contradicted": "tp"
+  },
+  "asynq": {
+    ".github/workflows/benchstat.yml:24:version-below-minimum": "tp",
+    ".github/workflows/benchstat.yml:49:version-below-minimum": "tp",
+    ".github/workflows/benchstat.yml:68:version-below-minimum": "tp"
+  },
+  "bigcache": {
+    "README.md:7:contradicted": "tp"
+  },
+  "cron": {
+    "README.md:8:contradicted": "tp"
+  },
+  "elasticsearch-js": {
+    ".github/workflows/nodejs.yml:38:version-below-minimum": "tp",
+    "docs/reference/getting-started.md:14:contradicted": "tp"
+  },
+  "hey": {
+    ".github/workflows/go.yml:22:version-below-minimum": "tp",
+    "Dockerfile:1:version-below-minimum": "tp"
+  },
+  "kafka-go": {
+    "README.md:47:contradicted": "tp"
+  },
+  "keyv": {
+    "encryption/encrypt-web/README.md:10:contradicted": "tp"
+  },
+  "loki": {
+    ".github/workflows/verify-release-workflow.yaml:19:version-below-minimum": "tp",
+    "docs/sources/setup/install/helm/reference.md:88:contradicted": "tp",
+    "docs/sources/setup/install/helm/reference.md:1016:contradicted": "tp",
+    "docs/sources/setup/install/helm/reference.md:1733:contradicted": "tp",
+    "pkg/kafka/client/reader_client.go:20:contradicted": "tp",
+    "pkg/kafka/client/reader_client.go:21:contradicted": "tp",
+    "tools/stream-generator/README.md:23:contradicted": "tp"
+  },
+  "openapi-zod-client": {
+    ".github/workflows/ci.yml:28:version-below-minimum": "tp",
+    ".github/workflows/publish.yml:21:version-below-minimum": "tp"
+  },
+  "progressbar": {
+    ".github/workflows/ci.yml:17:version-below-minimum": "tp"
+  },
+  "pyTermTk": {
+    ".github/workflows/testing.yml:45:version-below-minimum": "tp",
+    "README.md:35:contradicted": "tp"
+  },
+  "ristretto": {
+    "README.md:38:contradicted": "tp"
+  },
+  "vegeta": {
+    "Dockerfile:1:version-below-minimum": "tp"
   }
 }

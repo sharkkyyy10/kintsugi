@@ -108,6 +108,20 @@ Every closed form is tested against an independent brute-force answer in `tests/
 
 Memory-replay protocol: per repository, 400 random (fact, t₀, t₁) lookups from Chronofold's value history (seed 7). Every policy gets the same budget B = round(budget × lookups). The posterior policy may only use history before each t₀ plus the count of commits touching the fact's file in (t₀, t₁]. The oracle re-checks exactly the stale ones.
 
+## Out-of-sample precision (P2)
+
+The rules were changed only after a batch had been measured with the rules frozen. Each row is the first measurement on repositories the rules had never seen; flags were labelled by reading the cited files at the pinned commit.
+
+| Batch | Repositories | Loud flags | True | Precision at first sight |
+|---|---|---|---|---|
+| Seed rules on the extended list | 24 | 358 | about 10 | about 3% |
+| Library batch 2 (curated) | 24 | 48 | 3 | 6% |
+| Library batch 3 (curated) | 198 | 54 | 13 | 24% |
+| Random GitHub sample (`bench/heldout.lock`) | 346 | 38 | about 19 | about 50% |
+| Library batch 5 (GitHub topic search) | 102 | 8 | 5 | 62.5% |
+
+Seed rules generalise poorly: most loud flags on unseen code were a word in a sentence meeting a constant of the same name elsewhere. The fix was structural (a loud flag needs the setting by name, stated plainly with one figure, and one value for that name in the project), not one rule per sentence. The corpus precision below is in-sample; the last row is the best estimate of precision on new repositories.
+
 ## Recorded after each phase
 
 _(The agent appends one line per phase: date, phase, totals, gate command and result.)_
