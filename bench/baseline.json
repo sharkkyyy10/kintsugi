@@ -1,51 +1,55 @@
 {
-  "repos": 18,
-  "flags": 3,
-  "tp": 3,
+  "repos": 547,
+  "flags": 35,
+  "tp": 35,
   "fp": 0,
   "unlabeled": 0,
   "precision": 1,
-  "quantitative": 1604,
-  "checked": 40,
-  "checkable": 0.02493765586034913,
-  "baselineHeadFlags": 113,
-  "mutationRecall": 1,
-  "baselineMutationRecall": 0,
-  "mutationFalseAlarms": 1,
-  "mutations": 6,
-  "docRepairs": 16,
-  "repairsBound": 4,
-  "repairsFlaggedBefore": 2,
-  "claimsObserved": 97,
-  "deaths": 3,
-  "halfLife": {
-    "claims": 97,
-    "deaths": 3,
-    "medianDays": null,
-    "s365": 0.9803921568627451,
-    "ci365": {
-      "s": 0.9803921568627451,
-      "lo": 0.942339427760112,
-      "hi": 1
-    },
-    "maxFollowUpDays": 3614
-  },
+  "quantitative": 80345,
+  "checked": 4420,
+  "checkable": 0.05501275748335304,
+  "baselineHeadFlags": 10114,
+  "mutationRecall": 0.9936406995230525,
+  "mutationRecallLoud": 0.35771065182829886,
+  "baselineMutationRecall": 0.05405405405405406,
+  "mutationFalseAlarms": 17,
+  "mutations": 361,
+  "docRepairs": 484,
+  "repairsBound": 50,
+  "repairsFlaggedBefore": 22,
+  "claimsObserved": 4793,
+  "deaths": 83,
   "competingRisks": {
-    "edits": 62,
-    "drifts": 3,
+    "edits": 1283,
+    "drifts": 83,
     "at": {
       "90": {
-        "drift": 0,
-        "naiveDrift": 0
+        "naiveDrift": 0.0109,
+        "drift": 0.0098,
+        "edit": 0.1901
       },
       "365": {
-        "drift": 0.0132,
-        "naiveDrift": 0.0196
+        "naiveDrift": 0.0219,
+        "drift": 0.0179,
+        "edit": 0.3279
       },
       "730": {
-        "drift": 0.0503,
-        "naiveDrift": 0.098
+        "naiveDrift": 0.043,
+        "drift": 0.031,
+        "edit": 0.4219
       }
     }
+  },
+  "halfLife": {
+    "claims": 4793,
+    "deaths": 83,
+    "medianDays": null,
+    "s365": 0.978119559099781,
+    "ci365": {
+      "s": 0.978119559099781,
+      "lo": 0.9719633796022186,
+      "hi": 0.9842757385973434
+    },
+    "maxFollowUpDays": 4668
   }
 }

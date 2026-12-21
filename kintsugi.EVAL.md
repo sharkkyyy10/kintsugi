@@ -50,6 +50,8 @@ node bench/compare.mjs bench/results/results.json --min-labeled 40 --min-precisi
 
 `<C>` is `max(0.06, 2 × coverage recorded at the end of P2)`, written into this file at the end of P2.
 
+P3 coverage floor C = max(0.06, 2 × 0.0550) = 0.110 (P2 ended at 4,420 / 80,345 quantitative sentences and table rows checked, 5.50%). Since P2, option-table rows count in the denominator as well as the numerator; the seed counted them only in the numerator.
+
 ## Seed baseline (measured before this plan was written)
 
 | | |
@@ -125,3 +127,4 @@ Seed rules generalise poorly: most loud flags on unseen code were a word in a se
 ## Recorded after each phase
 
 _(The agent appends one line per phase: date, phase, totals, gate command and result.)_
+- 2026-12-21 · P2 · 547 repositories (18 seed, 24 extended, 505 libraries), 35 labelled flags, 35 true, precision 1.00 (in-sample; out-of-sample table above), coverage 5.50%, 361 mutations, recall 0.994 (0.358 as errors or warnings), 97 tests · `compare.mjs --min-labeled 30 --min-precision 0.9 --min-mutation-recall 0.9` passed

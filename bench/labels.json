@@ -57,5 +57,24 @@
   },
   "vegeta": {
     "Dockerfile:1:version-below-minimum": "tp"
+  },
+  "captain": {
+    "Dockerfile:1:version-below-minimum": "tp"
+  },
+  "cinecli": {
+    "README.md:74:contradicted": "tp"
+  },
+  "codemap": {
+    ".github/workflows/ci.yml:122:version-below-minimum": "tp",
+    ".github/workflows/ci.yml:204:version-below-minimum": "tp"
+  },
+  "meilisearch-go": {
+    "Dockerfile:1:version-below-minimum": "tp"
+  },
+  "python-zeroconf": {
+    "docs/index.rst:19:contradicted": "tp"
+  },
+  "synckit": {
+    "server/typescript/DEPLOYMENT.md:92:contradicted": "tp"
   }
 }
