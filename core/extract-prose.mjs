@@ -383,7 +383,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
       if (!span) continue;
       const a = sen.start + v.index + v[0].indexOf(v[2]);
       usedVersionSpans.push([v.index, v.index + v[0].length]);
-      claims.push({ ...common, id: `${file.path}:${a}`, kind: "version", rel: "=", lo: span.lo, hi: span.hi, raw: v[2], numStart: a, numEnd: a + v[2].length, explicitKey: `runtime.${rt}.min`, versionRuntime: rt, requirement: cls === "answer" || (statesRequirement(s, v, versions) && !/\d\.x\b/.test(file.path)) });
+      claims.push({ ...common, id: `${file.path}:${a}`, kind: "version", rel: "=", lo: span.lo, hi: span.hi, raw: v[2], numStart: a, numEnd: a + v[2].length, explicitKey: `runtime.${rt}.min`, versionRuntime: rt, requirement: cls === "answer" || (statesRequirement(s, v, versions) && !/\d\.x\b/.test(file.path) && !/contribut|develop|hacking|from source|building|local setup/i.test((ctx.sectionAt && ctx.sectionAt(sen.start)) || "")) });
     }
     for (const m of mentions) {
       if (usedVersionSpans.some(([x, y]) => m.start >= x && m.start < y)) continue;

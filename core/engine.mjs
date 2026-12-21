@@ -445,6 +445,7 @@ function indexNames(Q) {
  */
 function strongEvidence(q, c, anchorsAll, names) {
   if (c.cls === "answer") return true;
+  if (c.binding === "phrase") return false; // a noun phrase met by chance is the weakest binding there is
   if (c.kind === "version") {
     // a nested README speaks for the manifest beside it, not for one further up
     const dir = dirOf(c.path);

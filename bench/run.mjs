@@ -73,7 +73,7 @@ function measure(name) {
   const docClaims = r.claims.filter((c) => ["doc", "table"].includes(c.cls) && c.kind !== "enum" && c.kind !== "version");
   const baselineHeadFlags = docClaims.filter((c) => !baselineFine(c, literals)).length;
   // mutation recall
-  let expected = 0, caught = 0, falseAlarms = 0, baseCaught = 0, mutations = 0;
+  let expected = 0, caught = 0, caughtLoud = 0, falseAlarms = 0, baseCaught = 0, mutations = 0;
   const anchors = r.facts.filter((f) => ["code", "config", "data"].includes(f.cls) && f.kind !== "enum" && f.kind !== "version");
   for (const f of anchors) {
     const dependants = r.claims.filter((c) => c.status === "ok" && c.support && c.support.length === 1 && c.support[0] === f.id && c.cls !== "comment");
@@ -86,9 +86,11 @@ function measure(name) {
     const r2 = analyze(ex2);
     const before = new Set(r.diagnostics.map((d) => `${d.path}:${d.start}`));
     const flaggedNow = new Set(r2.diagnostics.map((d) => `${d.path}:${d.start}`));
+    const loudNow = new Set(r2.diagnostics.filter((d) => d.severity === "error" || d.severity === "warning").map((d) => `${d.path}:${d.start}`));
     for (const c of dependants) {
       expected++;
       if (flaggedNow.has(`${c.path}:${c.numStart}`)) caught++;
+      if (loudNow.has(`${c.path}:${c.numStart}`)) caughtLoud++;
       const lit2 = literalsOf(new Map([...texts, [f.path, changed]]), ex2);
       if (!baselineFine(c, lit2)) baseCaught++;
     }
@@ -113,7 +115,7 @@ function measure(name) {
     repo: name, seconds: (Date.now() - t0) / 1000,
     files: r.coverage.files, facts: r.coverage.facts, quantitative: r.coverage.quantitative, checked: r.coverage.checked, checkable: r.coverage.checkable,
     flags: head.length, tp: judged.filter((j) => j.label === "tp").length, fp: judged.filter((j) => j.label === "fp").length, unlabeled: judged.filter((j) => !j.label).map((j) => j.key + " " + j.message),
-    baselineHeadFlags, mutations, expected, caught, baseCaught, falseAlarms, history: hist,
+    baselineHeadFlags, mutations, expected, caught, caughtLoud, baseCaught, falseAlarms, history: hist,
   };
   process.stderr.write(`${name}: ${row.flags} flags, ${row.checked}/${row.quantitative} checked, mutation ${caught}/${expected} (baseline ${baseCaught}), ${row.seconds.toFixed(1)}s\n`);
   return { row, subjects };
@@ -154,7 +156,7 @@ const totals = {
   precision: sum("tp") + sum("fp") ? sum("tp") / (sum("tp") + sum("fp")) : null,
   quantitative: sum("quantitative"), checked: sum("checked"), checkable: sum("quantitative") ? sum("checked") / sum("quantitative") : 0,
   baselineHeadFlags: sum("baselineHeadFlags"),
-  mutationRecall: sum("expected") ? sum("caught") / sum("expected") : null, baselineMutationRecall: sum("expected") ? sum("baseCaught") / sum("expected") : null,
+  mutationRecall: sum("expected") ? sum("caught") / sum("expected") : null, mutationRecallLoud: sum("expected") ? sum("caughtLoud") / sum("expected") : null, baselineMutationRecall: sum("expected") ? sum("baseCaught") / sum("expected") : null,
   mutationFalseAlarms: sum("falseAlarms"), mutations: sum("mutations"),
   docRepairs: H.reduce((a, r) => a + r.history.docRepairs, 0), repairsBound: H.reduce((a, r) => a + r.history.repairsBound, 0), repairsFlaggedBefore: H.reduce((a, r) => a + r.history.repairsFlaggedBefore, 0),
   claimsObserved: H.reduce((a, r) => a + r.history.claims, 0), deaths: H.reduce((a, r) => a + r.history.deaths, 0),
@@ -175,7 +177,7 @@ const md = [
   `${totals.repos} repositories · ${totals.flags} errors/warnings at HEAD · precision ${pct(totals.precision)} (${totals.tp} true, ${totals.fp} false, ${totals.unlabeled} unlabelled)`, "",
   `Coverage: ${totals.checked}/${totals.quantitative} quantitative sentences checked (${pct(totals.checkable)}).`, "",
   `Raw-number baseline would flag ${totals.baselineHeadFlags} doc figures at HEAD (no literal twin in code or config).`, "",
-  `Mutation recall: ${pct(totals.mutationRecall)} vs baseline ${pct(totals.baselineMutationRecall)} over ${totals.mutations} mutations; ${totals.mutationFalseAlarms} collateral flags.`, "",
+  `Mutation recall: ${pct(totals.mutationRecall)} vs baseline ${pct(totals.baselineMutationRecall)} over ${totals.mutations} mutations (${pct(totals.mutationRecallLoud)} as errors or warnings); ${totals.mutationFalseAlarms} collateral flags.`, "",
   `Competing risks (Aalen–Johansen): of ${totals.halfLife?.claims ?? pooled.length} claims, ${editsN} were edited or removed before anything else happened. Real chance a claim has gone false within a year: ${pct(totals.competingRisks.at[365].drift)} (naive 1 − KM says ${pct(totals.competingRisks.at[365].naiveDrift)}); within two years ${pct(totals.competingRisks.at[730].drift)} vs ${pct(totals.competingRisks.at[730].naiveDrift)}.`, "",
   `Truth half-life (pooled): ${totals.halfLife.claims} prose claims followed, ${totals.halfLife.deaths} turned false with their text unchanged; ${totals.halfLife.medianDays === null ? `median not reached in ${totals.halfLife.maxFollowUpDays} days` : `median ${Math.round(totals.halfLife.medianDays)} days`}; still true after a year: ${pct(totals.halfLife.s365)}.`, "",
   `History: ${totals.docRepairs} doc-only numeric fixes by humans; ${totals.repairsBound} were on sentences Kintsugi binds; ${totals.repairsFlaggedBefore} were flagged before the fix.`, "",

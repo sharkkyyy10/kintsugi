@@ -86,6 +86,9 @@ export function extractFile(file) {
       case "markdown": {
         const mm = maskMarkdown(file.text);
         const ctx = directiveContext(mm.directives, file.text);
+        // the heading a sentence sits under ("Contributing", "Development") says whose requirement it states
+        const heads = [...file.text.matchAll(/^\s{0,3}#{1,6}\s+(.+)$/gm)].map((m) => ({ at: m.index, text: m[1] }));
+        ctx.sectionAt = (pos) => { let h = null; for (const x of heads) { if (x.at > pos) break; h = x.text; } return h; };
         if (ctx.ignoreFile) return empty;
         out.claims.push(...fieldClaims(file, mm.frontmatter, { page: c.cls === "doc" }));
         for (const t of mm.tables) {

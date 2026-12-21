@@ -162,3 +162,8 @@ test("release lines, units named in words and basis points (libtmux, rrule, sola
   quiet({ "src/date.ts": "// Number of milliseconds of one day\nexport const ONE_DAY = 1000 * 60 * 60 * 24;\n" });
   quiet({ "fee.go": "// MaxFeeBasisPoints is the maximum possible fee in basis points: 100%.\nconst MaxFeeBasisPoints = 10000\n" });
 });
+
+test("a contributor's toolchain is not the user's requirement, and a noun phrase does not refute code (nport, alloy-scenarios)", () => {
+  quiet({ "package.json": '{"engines":{"node":">=22.12"}}', "README.md": "# nport\n\n## Contributing\n\nYou need Node 24 or later and rustup.\n" });
+  quiet({ "alloy-clustering/prom-config.yaml": "global:\n  scrape_interval: 15s\n", "cloudwatch-metrics/prom-config.yaml": "global:\n  evaluation_interval: 15s\n", "cloudwatch-metrics/README.md": "Alloy runs the exporter, scrapes every 60 seconds, and remote-writes to Prometheus.\n" });
+});
