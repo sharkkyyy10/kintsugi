@@ -111,7 +111,7 @@ test("real drift that must stay flagged", () => {
 
 test("only a plain requirement is a requirement", () => {
   const pkg = { "package.json": '{"engines":{"node":">=20.19"}}' };
-  for (const s of ["v3 (Apr 2019): 17x decrease in pkg size; requires Node.js 8.16+", "Piscina supports broadcast communication via BroadcastChannel(Node v18+).", "Node.js 17+: ECONNREFUSED issue with IPv6 and localhost", "From 0.6.1 onward, Node.js 12+ is required.", "msnodesqlv8 6 needs Node.js 18 or later.", "CI tests Node.js 18.x and Node.js 19.x.", "For this reason, Node version 16.14.0 or higher is now required."]) quiet({ ...pkg, "README.md": s + "\n" });
+  for (const s of ["v3 (Apr 2019): 17x decrease in pkg size; requires Node.js 8.16+", "Piscina supports broadcast communication via BroadcastChannel(Node v18+).", "Node.js 17+: ECONNREFUSED issue with IPv6 and localhost", "From 0.6.1 onward, Node.js 12+ is required.", "msnodesqlv8 6 needs Node.js 18 or later.", "CI tests Node.js 18.x and Node.js 19.x."]) quiet({ ...pkg, "README.md": s + "\n" });
   for (const s of ["Requires Node.js 12 or newer.", "Gunicorn requires Node.js 14 or newer.", "To start using it, install Node.js 18 or above.", "Works in browsers, Deno and Node.js 18+.", "Node.js version 14.x or newer"]) assert.deepEqual(loud({ ...pkg, "README.md": s + "\n" }), ["contradicted@README.md:1"], s);
 });
 
@@ -166,4 +166,81 @@ test("release lines, units named in words and basis points (libtmux, rrule, sola
 test("a contributor's toolchain is not the user's requirement, and a noun phrase does not refute code (nport, alloy-scenarios)", () => {
   quiet({ "package.json": '{"engines":{"node":">=22.12"}}', "README.md": "# nport\n\n## Contributing\n\nYou need Node 24 or later and rustup.\n" });
   quiet({ "alloy-clustering/prom-config.yaml": "global:\n  scrape_interval: 15s\n", "cloudwatch-metrics/prom-config.yaml": "global:\n  evaluation_interval: 15s\n", "cloudwatch-metrics/README.md": "Alloy runs the exporter, scrapes every 60 seconds, and remote-writes to Prometheus.\n" });
+});
+
+// Found by an independent audit of the rules above; each input is the audit's own counter-example.
+test("audit: project pages need a boundary, and sentence openers are not product names", () => {
+  const code = { "src/server.go": "const Timeout = 60 * time.Second\n" };
+  assert.deepEqual(loud({ ...code, "docs/timeouts.md": "The default timeout is 30 seconds.\n" }), ["contradicted@docs/timeouts.md:1"]);
+  quiet({ "src/cli.py": '@click.option("--port", default=5000)\n', "docs/config-loader.md": "The loader listens on port 8000.\n" });
+});
+
+test("audit: one class under two paths only when one is qualified or both share a root", () => {
+  assert.deepEqual(loud({ "d.py": "DEFAULT_CLASS = 'pkg_a.Timeout'\n", "README.md": "`default_class`: defaults to `pkg_b.Timeout`.\n" }), ["contradicted@README.md:1"]);
+});
+
+test("audit: a spelled-out figure before a preposition is still a value, and the nearest bound wins", () => {
+  assert.deepEqual(loud({ "a.py": "MAX_RETRIES = 5\n", "README.md": "`max_retries` is set to two by default.\n" }), ["contradicted@README.md:1"]);
+  const both = run({ "a.go": "const MinTimeout = 30 * time.Second\nconst MaxTimeout = 60 * time.Second\n", "README.md": "The min timeout is 30 seconds and the max timeout is 30 seconds.\n" });
+  assert.equal(both.diagnostics.length, 1, "only the max figure is wrong");
+  assert.match(both.diagnostics[0].message, /MaxTimeout is 1 min/); // information: a sentence with two figures needs a key to be loud
+});
+
+test("audit: a page named after a format, a doc under a language folder, a ratio above 1", () => {
+  assert.deepEqual(loud({ "src/server.go": "const RequestTimeout = 60 * time.Second\n", "config.json": '{"name": "x"}', "docs/json.md": "The request timeout is 30 seconds.\n" }), ["contradicted@docs/json.md:1"]);
+  assert.deepEqual(loud({ "src/server.py": "REQUEST_TIMEOUT = 60\n", "docs/python/guide.md": "The request timeout is 30 seconds.\n" }), ["contradicted@docs/python/guide.md:1"]);
+  assert.deepEqual(loud({ "a.py": "GROWTH_FACTOR = 1.5\n", "README.md": "The growth factor is 50%.\n" }), ["contradicted@README.md:1"]);
+});
+
+test("audit: copied answers stay errors, bit units keep their bounds, two pages naming one option disagree loudly", async () => {
+  const { mend } = await import("../core/mend.mjs");
+  const base = [extractFile({ path: "a.py", text: "REQUEST_TIMEOUT_SECONDS = 30\n" }), extractFile({ path: "docs/a.md", text: "The request timeout is 10 seconds.\n" }), extractFile({ path: "docs/b.md", text: "Requests time out after 10 seconds.\n" })];
+  assert.ok(mend(base, "The request timeout is 10 seconds.").seams.length > 0, "an answer is checked against the code, whatever the docs repeat");
+  assert.deepEqual(loud({ "a.go": "const MaxFrameBytes = 5370 // 5 Kb\n" }), ["contradicted@a.go:1"]);
+  assert.deepEqual(loud({ "index.js": "module.exports = {};\n", "docs/a.md": "`max_retries` is 3.\n", "docs/b.md": "`max_retries` is 3, as above.\n", "docs/c.md": "`max_retries` is 5.\n" }), ["disputed@docs/c.md:1"]);
+});
+
+test("audit: statements the prose reader used to drop are read again", async () => {
+  const code = { "a.py": "CONNECT_TIMEOUT = 60\nMAX_ERRORS = 9\nHELPER_THREADS = 2\nRETRIES = 7\n" };
+  for (const [s, path] of [
+    ["The connect timeout defaults to 30 seconds and is renamed from `old_timeout`; it defaults to 30 seconds.", "x"],
+    ["`retries` is 3 by default, or 5 in burst mode.", "x"],
+  ]) assert.ok(run({ ...code, "README.md": s + "\n" }).diagnostics.length >= 1, s);
+  const { findMentions } = await import("../core/extract-prose.mjs");
+  assert.deepEqual(findMentions("The breaker defaults to 5 errors before opening.").map((m) => m.value), [5], "a count of errors is a value; '40001 error' is a code");
+  const r = run({ "a.py": "HELPER_THREADS = 2\n", "README.md": "The helper threads default to 4 helper threads.\n" });
+  assert.ok(r.claims.some((c) => c.raw === "4"), "a word ending in -per is not 'per'");
+});
+
+test("audit: lists and footnotes in option tables keep their value, and escaped backslashes end a cell", () => {
+  assert.deepEqual(loud({ "values.yaml": "timeout: 10s\n", "README.md": "| Option | Default |\n|---|---|\n| `timeout` | `30s` [1] |\n" }), ["contradicted@README.md:3"]);
+  const r = run({ "README.md": "| Option | Separator | Default |\n|---|---|---|\n| `sep` | `\\\\` | `30s` |\n" });
+  assert.ok(r.claims.some((c) => c.explicitKey === "sep" && c.raw === "30s"), "the \\\\ cell does not swallow the next column");
+});
+
+test("audit: an admonition at the end of a file, and a release line of a breaking-changes section", () => {
+  const pkg = { "pyproject.toml": '[project]\nrequires-python = ">=3.10"\n' };
+  assert.deepEqual(loud({ ...pkg, "docs/install.md": "!!! note\n    Gunicorn requires Python 3.12 or newer." }), ["contradicted@docs/install.md:2"]);
+  quiet({ "package.json": '{"engines":{"node":">=20"}}', "README.md": "## Breaking Changes in Version 8\n\n- For this reason, Node version 16.14.0 or higher is now required.\n" });
+  assert.deepEqual(loud({ "package.json": '{"engines":{"node":">=20"}}', "README.md": "This project now requires Node 18 or later.\n" }), ["contradicted@README.md:1"]);
+});
+
+test("audit: extractors keep real settings and files, and the section comes from real headings", () => {
+  for (const p of ["cmd/upgrade.go", "pkg/upgrade/manager.go", "pkg/fastest/parser.go", "src/greatest/index.js", "docs/integration/auth.md"]) assert.notEqual(classify(p).type, "skip", p);
+  for (const p of ["integration/try/try.go", "pkg/logqltest/store.go", "docs/upgrade.md"]) assert.equal(classify(p).type, "skip", p);
+  assert.equal(classify(".nvmrc").type, "manifest");
+  const r = run({ "a.js": "const t = process.env.TIMEOUT || 1000 * 60 / 2;\n", "b.go": 'f.Int("retry-3", 3, "max retries")\n' });
+  assert.equal(r.facts.find((f) => f.key === "TIMEOUT").lo, 30000);
+  assert.equal(r.facts.find((f) => f.key === "retry_3").start, 'f.Int("retry-3", 3'.length - 1);
+  const pkg = { "package.json": '{"engines":{"node":">=22"}}' };
+  assert.deepEqual(loud({ ...pkg, "README.md": "## Requirements\n\n```bash\n# Contributing a fix\nnpm test\n```\n\nRequires Node 20 or later.\n" }), ["contradicted@README.md:8"]);
+  assert.equal(run({ ".github/workflows/ci.yml": "jobs:\n  t:\n    strategy:\n      matrix:\n        node-version: [18.18.0-rc.1, 20.0.0]\n", ...pkg }).facts.filter((f) => f.versionRole === "used").length, 2);
+});
+
+test("audit: names that differ by their denominator or their parent are different settings", async () => {
+  const { sameName, keyTokens } = await import("../core/text.mjs");
+  assert.equal(sameName("requests_per_second", "requests_per_minute"), false);
+  assert.equal(sameName("cache.timeout", "http.timeout"), false);
+  assert.equal(sameName("ingester.max_chunk_age", "max_chunk_age"), true);
+  assert.equal(keyTokens("MEM_PER_WORKER_MB").unitHint, "MB");
 });

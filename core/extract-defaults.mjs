@@ -95,6 +95,17 @@ export function declaredDefaults(file, lang) {
   const out = [];
   const t = file.text;
   const push = (f) => { if (f) out.push(f); };
+  if (lang === "js") {
+    // const DEFAULTS = { retries: 3, timeout: 30000 };   export const defaultOptions = Object.freeze({ … });
+    for (const m of t.matchAll(/\b(?:const|let|var)\s+(\w*(?:default|option|config|setting|preset)\w*)\s*(?::[^=\n]+)?=\s*(?:Object\.freeze\()?\{([^{}\n]*)\}/gi)) {
+      const bodyAt = m.index + m[0].lastIndexOf(m[2]);
+      for (const p of m[2].matchAll(/["']?([A-Za-z_$][\w$]*)["']?\s*:\s*([-+]?\d[\d_]*(?:\.\d+)?(?:\s*\*\s*\d[\d_]*)*|["'][^"'\n]{1,40}["'])/g)) {
+        let raw = p[2].replace(/^["']|["']$/g, "");
+        if (/\*/.test(raw)) raw = String(raw.split("*").reduce((a, x) => a * Number(x.replace(/_/g, "")), 1));
+        push(fact(file, p[1], raw, bodyAt + p.index + p[0].lastIndexOf(p[2])));
+      }
+    }
+  }
   if (lang === "go") {
     // Timeout time.Duration `yaml:"timeout" default:"30s" env:"TIMEOUT" envDefault:"30s"`
     for (const m of t.matchAll(/^\s*([A-Z]\w*)\s+[\w.*\[\]]+\s+`([^`\n]*)`/gm)) {

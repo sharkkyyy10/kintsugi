@@ -15,9 +15,9 @@ const NUMBER_WORDS = {
 const SKIP_SENTENCE = [
   /\b(used to|previously|formerly|was changed|were changed|changed from|no longer|deprecated|legacy|prior to|old default|in older versions|until v?\d|before v?\d)/i,
   /\b(e\.g\.|for example|for instance|such as|example:|you (?:can|may|could|might)|can be (?:set|configured|changed|increased|decreased|adjusted|overridden)|set (?:it|this|that|them) to|if you|consider|we (?:\w+ )?recommend|is recommended|try setting)/i,
-  /^\s*(?:set|use|run|increase|decrease|raise|lower|reduce|change|scale|pass|specify|choose|pick|try)\b/i, // an instruction, not a statement
-  /\bboth\b[^.]*\bdefaults?\b/i,
-  /\b(?:increas|rais|reduc|lower|decreas|chang|bump)\w*\b[^.]{0,60}\bfrom\b[^.]{0,30}\bto\b|\brenamed\b/i, // "increases from 16 to 100": a history
+  /^\s*(?:set|use|run|increase|decrease|raise|lower|reduce|change|scale|pass|specify|choose|pick|try)\b(?![^.]*\b(?:defaults? to|is|are)\b)/i, // an instruction, not a statement ("Set size defaults to 100" is a statement)
+  /(?!)/, // (kept so indices below stay stable)
+  /\b(?:increas|rais|reduc|lower|decreas|chang|bump)\w*\b[^.]{0,60}\bfrom\b[^.]{0,30}\bto\b|\brenamed\b(?![^.]*\bdefaults? to\b)/i, // "increases from 16 to 100": a history; a rename that also states the default is kept
   /\b(?:another example|might look like|screenshots?|benchmarks?|benchmarked|in (?:this|the (?:above|following)) (?:case|example)|the (?:above|following) (?:command|query|configuration|example|code)|in our experience)\b/i,
 ];
 const NOT_QUANTITY_BEFORE = /\b(versions?|tls|ssl|v|step|chapter|section|figure|fig|table|line|lines|issue|issues|pr|rfc|iso|http|status|phase|part|item|tier|page|rule|error|code|exit|utf|sha|md|ipv|es|ecmascript|windows|macos|ubuntu|debian|android|ios|iphone|python|node|nodejs|node\.js|go|golang|java|jdk|ruby|php|rust|rustc|deno|bun|top|number|no|chrome|firefox|safari|edge|vue|react|angular|svelte|next|nuxt|django|rails|laravel|spring|dotnet|net|c|v\d)\s*[#:]?\s*$/i;
@@ -39,11 +39,11 @@ const REQUIRE_WORDS = /\b(requires?|required|requirement|minimum|at least|or lat
 /** "Node.js 22.15 and later use their built-in zstd": what a version brings, not what the project needs. */
 const FEATURE_OF_VERSION = /^\s*(?:and (?:later|newer|above|up)|or (?:later|newer|higher|above))?\s*(?:uses?|ships?|has|have|includes?|provides?|adds?|added|introduced?|comes? with|bundles?)\b/i;
 /** "Echo v4 requires Go 1.26", "`@azure/identity` needs Node 22": another release or another package. */
-const OTHER_SUBJECT = /\bv\d+(?:\.[\dx]+)*\s+(?:requires?|needs?|supports?)\b|`[^`]*[@/][^`]*`[^.]*\b(?:requires?|needs?)\b/i;
+const OTHER_SUBJECT = /\bv\d+(?:\.[\dx]+)*\s+(?:requires?|needs?|supports?)\b|\w[^`.]*`[^`]*[@/][^`]*`[^.]*\b(?:requires?|needs?)\b/i; // "Current `@azure/identity` releases need …": a package named inside the sentence, not as its subject
 /** Text between a backticked name and the figure that states its value: " (default ", ": ", " defaults to ". */
 const STATES_VALUE = /^\s*(?:\((?:[^()`]{0,60}[\s:=,])?|[:—–-]\s+(?:[^.;:`()]{0,40}\bdefaults?\b[^.;:`()]{0,12}\s|(?:[A-Za-z]+\s+){0,2})?|,?\s*(?:which\s+)?(?:defaults?|is|are|has a default)\b(?:[^.;,`()]{0,40}\s)?)`?$/i;
 /** "`Streams` are replicated only when `mode` is `x`": a condition, not a statement of the value. */
-const CONDITION_BEFORE = /\b(?:when|whenever|if|unless|while|where|until|once|because|since)\b[^.;]*$/i;
+const CONDITION_BEFORE = /\b(?:when|whenever|if|unless|while|where|until|once|because)\b[^.;]*$/i;
 /**
  * Does this sentence state what the project itself needs to run? "Requires Go 1.12 or newer",
  * "HTTPX requires Python 3.9+", "Node.js 14.x or newer", "install Go 1.21 or above". Not: "v3 (2019): … requires
@@ -54,11 +54,11 @@ function statesRequirement(s, v, all) {
   if (same.length > 1) return false;
   const clauses = s.slice(0, v.index).replace(/[`*_]/g, " ");
   const before = clauses.split(/[:;]\s|,\s/).pop().trim(), after = s.slice(v.index + v[0].length).replace(/[`*_]/g, " ").trim();
-  if (/^\W*(?:from|since|as of|until|before|after|in|on|v?\d)\b/i.test(s) || /\b(?:was|were|last|introduced|now|added|option|feature|only (?:supported|available|works?)|via|because|if|when|unless)\b/i.test(s)) return false;
+  if (/^\W*(?:from|since|as of|until|before|after)\b|^\W*(?:in|on)\s+v?\d|^\W*v?\d/i.test(s) || /\b(?:was|were|last|introduced|added|option|feature|only (?:supported|available|works?)|via|because|if|when|unless)\b/i.test(s)) return false;
   const orLater = /\+|\bor\b|\band\b/.test(v[3] || "") || /^\s*(?:or|and)\s+(?:later|newer|higher|above|up)\b/i.test(s.slice(v.index + v[0].length)); // "2.x" alone is a release line
   if (/^\s*:/.test(s.slice(v.index + v[0].length))) return false; // "Python 2.x: `v0.8.x`": a table of releases
   const tail = after.split(/\s+/).filter(Boolean).length;
-  if (/^(?:(?:it|this(?: \w+)?|we|you|the (?:library|package|project|client|server|driver|module|tool|sdk)|`?[A-Z@]?[\w./@-]*[A-Za-z]`?)\s+)?(?:currently |now |also |will )?(?:requires?|needs?|supports?)\s*:?\s*(?:at least |a minimum of |minimum )?$/i.test(before)) return tail <= 8;
+  if (/^(?:(?:it|this(?: \w+)?|we|you|the (?:library|package|project|client|server|driver|module|tool|sdk)|`?[A-Z@]?[\w./@-]*[A-Za-z0-9]`?)\s+)?(?:currently |now |also |will )?(?:requires?|needs?|supports?)\s*:?\s*(?:at least |a minimum of |minimum )?$/i.test(before)) return tail <= 8;
   if (/\b(?:installs?|installed|have|works? (?:in|on|with)|runs? on|compatible with|prerequisites?|requirements?|minimum)\b/i.test(clauses) && orLater) return tail <= 6;
   if (!before && (orLater || /^(?:is|are) required/i.test(after))) return tail <= 4;
   return /^(?:is|are)\s+(?:required|the minimum)/i.test(after);
@@ -80,7 +80,7 @@ export function maskMarkdown(text) {
   t = t.replace(/^(\s*)(```|~~~)[^\n]*\n[\s\S]*?^\s*\2[^\n]*$/gm, blank);
   t = t.replace(/^(\s*)(```|~~~)[^\n]*\n[\s\S]*$/gm, blank); // unclosed fence to end
   // admonitions ("!!! note", ":::tip", "> [!NOTE]"): drop the marker, keep the indented body as prose
-  t = t.replace(/^[ \t]*(?:!!!|\?\?\?\+?)[ \t]*[\w-]*(?:[ \t]+"[^"\n]*")?[ \t]*\n((?:(?: {4}|\t)[^\n]*\n|[ \t]*\n)*)/gm, (m, body) => blank(m.slice(0, m.length - body.length)) + body.replace(/^(?: {4}|\t)/gm, (x) => "\u2029" + x.slice(1)));
+  t = t.replace(/^[ \t]*(?:!!!|\?\?\?\+?)[ \t]*[\w-]*(?:[ \t]+"[^"\n]*")?[ \t]*\n((?:(?: {4}|\t)[^\n]*(?:\n|$)|[ \t]*\n)*)/gm, (m, body) => blank(m.slice(0, m.length - body.length)) + body.replace(/^(?: {4}|\t)/gm, (x) => "\u2029" + x.slice(1)));
   t = t.replace(/^[ \t]*:::+[ \t]*[\w-]*[^\n]*$/gm, blank);
   t = t.replace(/^([ \t]*>[ \t]*)\[![A-Za-z]+\][^\n]*$/gm, blank);
   const directives = [];
@@ -150,7 +150,7 @@ function inBackticks(sentence, idx) {
   return count % 2 === 1;
 }
 
-const num0IsRelease = (prefix, n) => /^\d+\.\d+$/.test(n) && /(?:^|\s)[A-Z][a-z]+\s+$/.test(prefix) && prefix.trim().split(/\s+/).length === 1;
+const num0IsRelease = (prefix, n, after = "") => /^\d+\.\d+$/.test(n) && /(?:^|\s)[A-Z][a-z]+\s+$/.test(prefix) && prefix.trim().split(/\s+/).length === 1 && !/^(?:Default|Timeout|Delay|Limit|Factor|Ratio|Threshold|Interval|Scale|Size|Max|Min|Wait|Retry|Retries)\s*$/.test(prefix.trim()) && !/^\s*[A-Za-zµ%]{1,8}\b/.test(after.replace(/^\s*(?:is|are)\b.*/, "")) || false;
 
 /** Find quantity mentions in one sentence. Offsets are relative to the sentence. */
 export function findMentions(s) {
@@ -186,19 +186,19 @@ export function findMentions(s) {
     if (NOT_QUANTITY_BEFORE.test(prefix) || /\bQoS\s+$/.test(prefix)) continue;
     if (/\b(?:versions?|steps?|rules?|sections?|chapters?|offsets?|issues?|invariants?|options?)\s+\d+(?:\s*,\s*\d+)*\s*(?:,|and|or|to|&)\s*$/i.test(prefix) || /\binvariant\s+$/i.test(prefix)) continue; // "version 1 and 2"
     if (/\b(?:other than|instead of|rather than|multiples? of)\s+$/i.test(prefix)) continue;
-    if (/(?:[+×]\s*|\s\*\s+)$/.test(prefix) || /^\s*[A-Za-z]*\s*[+×]\s*(?:\d|`)/.test(after)) continue; // a term of a sum or product
+    if (/(?:[+×]\s*|\s\*\s+)$/.test(prefix) || /^\s*[A-Za-z]*\s+[+×]\s*(?:\d|`)/.test(after)) continue; // a term of a sum or product ("100+ `clients`" is a bound)
     if (/^\s*[A-Za-z]+\/[a-z]{2,}/.test(after) && !lookupUnit(/^\s*([A-Za-z]+\/[a-z]+)/.exec(after)[1])) continue; // "12 B/pair"
-    if (num0IsRelease(prefix, m[0])) continue; // "Loki 4.0 fails": a release
+    if (num0IsRelease(prefix, m[0], after)) continue; // "Loki 4.0 fails": a release
     if (/[a-z,;:(]\s+[A-Z][a-z]+\s*$/.test(prefix)) continue; // "on Redis 8", "with Python 3": a name and its version
     if (/\b[A-Z]{2,6}[- ]?$/.test(prefix) && !/\b(?:AT|TO|IN|OF|ON|IS|BE|BY|UP|OR)\s?$/.test(prefix)) continue; // MQTT 5, HTTP 2, IPv 6: names, not amounts
     const num = parseNumber(m[0]);
     if (!num) continue;
-    if (/^\s+(?:errors?|status|responses?)\b/i.test(after)) continue; // "in case of a 40001 error"
-    if (/^\s*[A-Za-z]*\s+(?:below|above|under|over|less than|more than|before|after|longer than|shorter than)\s+`/.test(after)) continue; // "3 seconds below `--browser-wait`": an offset
-    if (inBackticks(s, a) && !/\./.test(m[0]) && num.value >= 100 && num.value <= 599 && /^`?\s+(?:with|status|response|error|if|when|on)\b/i.test(after)) continue; // "`503` with `Retry-After`"
-    if (/\d[^()]{0,30}\(\s*$/.test(prefix) && /^\s*[A-Za-z]+\s*\)/.test(after) && !/\bdefault/i.test(prefix.slice(-12))) continue; // "24 seeds per family (72 instances)": arithmetic shown, not a setting
+    if (num.value >= 100 && /^\s+(?:error|status|response)\b(?!s)/i.test(after)) continue; // "in case of a 40001 error"
+    if (/^\s*[A-Za-z]*\s+(?:below|above|under|over|less than|more than|longer than|shorter than)\s+`-?-?[\w.-]+`/.test(after)) continue; // "3 seconds below `--browser-wait`": an offset
+    if (inBackticks(s, a) && !/\./.test(m[0]) && num.value >= 100 && num.value <= 599 && /^`?\s+(?:status|response|error|with\s+`[A-Z][\w-]+`)/i.test(after)) continue; // "`503` with `Retry-After`"
+    if (/\d[^()]{0,30}\(\s*$/.test(prefix) && /^\s*[A-Za-z]+\s*\)/.test(after) && !/\bdefault[^.;,]*$/i.test(prefix)) continue; // "24 seeds per family (72 instances)": arithmetic shown, not a setting
     if (/^\s*(?:–|—|…|\.\.)\s*\d/.test(after) || /\d\s*(?:–|—|…|\.\.)\s*$/.test(prefix) || /\brange:?\s+$/i.test(prefix)
-      || (/\bfrom\s+$/i.test(prefix) && /^\s+to\s+\d/.test(after)) || /\bfrom\s+\d[\d,_]*\s+to\s+$/i.test(prefix)) continue; // an allowed range, not the value
+      || (/\bfrom\s+$/i.test(prefix) && /^\s*(?:[A-Za-zµ%]+\s+)?to\s+\d/.test(after)) || /\bfrom\s+\d[\d,._]*(?:\s*[A-Za-zµμ%]+)?\s+to\s+$/i.test(prefix)) continue; // an allowed range, not the value
     const inTick = inBackticks(s, a);
     if (inTick) {
       const open = s.lastIndexOf("`", a - 1), close = s.indexOf("`", b);
@@ -224,10 +224,10 @@ export function findMentions(s) {
       }
     }
     if (!unit && num.decimals === 0 && num.value >= 1900 && num.value <= 2100) continue; // a year
-    if (!unit && num.decimals === 0 && num.value >= 100 && num.value <= 599 && HTTP_STATUS_BEFORE.test(prefix) && (inTick || /(?:,|\bor|\band)\s+$/.test(prefix))) continue; // "HTTP 401 or 403", "returns `202`"
+    if (!unit && num.decimals === 0 && num.value >= 100 && num.value <= 599 && HTTP_STATUS_BEFORE.test(prefix) && (inTick || /(?:,|\bor|\band)\s+$/.test(prefix)) && !/^`?\s+(?:items|rows|entries|results|records|events|messages|keys|lines|objects|documents|bytes)\b/i.test(after)) continue; // "HTTP 401 or 403", "returns `202`"
     const rel0 = relationBefore(prefix);
     const tail = s.slice(uEnd);
-    if (/^\s*[A-Za-z]{0,6}\s*(?:per|for (?:each|every))\s+(?!(?:milli|micro)?(?:second|minute|hour|day|week|month|year)s?\b|connection|client|host|request|user)/i.test(tail)) continue; // "24 B per pair": the cost of one, not the amount
+    if (/^\s*(?:[A-Za-z]{1,6}\s+)?(?:per|for (?:each|every))\s+(?!(?:nano|milli|micro)?(?:second|minute|hour|day|week|month|year)s?\b|connection|client|host|request|user|attempt|retry|retries|query|call|stream|shard|worker|node|batch|session|task|job|key|buffer|partition|tenant|instance|process|thread|page)/i.test(tail)) continue; // "24 B per pair": the cost of one, not the amount
     let rel = rel0;
     if (rel === "=" && AFTER_LE.test(tail)) rel = "<=";
     if (rel === "=" && AFTER_GE.test(tail)) rel = ">=";
@@ -242,10 +242,11 @@ export function findMentions(s) {
     if (taken(a, a + m[0].length)) continue;
     const v = NUMBER_WORDS[m[1].toLowerCase()];
     const unit = lookupUnit(m[2]);
-    if (!unit && !/s$/i.test(m[2])) continue;
+    const prefix0 = s.slice(Math.max(0, a - 40), a);
+    if (!unit && !/s$/i.test(m[2]) && !/(?:\bis|\bare|\bto|\bof|:)\s*$/i.test(prefix0)) continue; // "three retries"; "is set to two by default"
     if (!unit && /^(of|times|ways|things|days)$/i.test(m[2])) continue;
     const prefix = s.slice(Math.max(0, a - 40), a);
-    if (/\b(not|never|no)\b[^.]{0,18}$/i.test(prefix) || /\b(?:a|few|several|many)\s+$/i.test(prefix)) continue;
+    if (/\b(not|never|no)\b[^.]{0,18}$/i.test(prefix) || /\b(?:few|several|many)\s+$/i.test(prefix)) continue;
     const end = unit ? a + m[0].length : a + m[1].length;
     const iv = toInterval({ value: v, decimals: 0, exponent: 0 }, unit);
     let rel = relationBefore(prefix);
@@ -350,14 +351,14 @@ export function claimsFromSegment(seg, file, ctx = {}) {
     if (ctx.ignoreRanges && ctx.ignoreRanges.some(([a, b]) => sen.start >= a && sen.start <= b)) continue;
     let mentions = findMentions(s);
     mentions = mentions.filter((m) => !((m.value === 0 || m.value === -1) && (!m.unit || /\b(unlimited|no limit|disables?|disabled|infinite|forever|turn(?:s|ed)? off|never|auto)/i.test(s))));
-    if (/`[^`]*[\w`]\s*[*×]\s*[\w`][^`]*`/.test(s)) mentions = []; // the figure is the value of an expression, not of either name
+    { const ex = /`[^`]*\w\s+[*×]\s+\w[^`]*`|`\s*[*×]\s*`/.exec(s); if (ex) mentions = mentions.filter((m) => m.start < ex.index); } // a figure after an expression is its value, not either name's
     if (cls === "comment") {
-      if (/\(?\b(?:in|of)\s+(?:nano|micro|milli)?seconds?\b|\bin (?:bytes|ms|ns)\b/i.test(s)) mentions = mentions.filter((m) => m.unitFromContext); // the code counts in another unit than the figure
+      if (/\(?\b(?:in|of)\s+(?:nano|micro|milli)?seconds?\b|\bin (?:bytes|ms|ns)\b/i.test(s)) mentions = mentions.filter((m) => m.unitFromContext); // the constant counts in the unit the comment names; a figure in another unit ("one day") cannot be compared with it here
       mentions = mentions.filter((m) => m.unit || (m.value > 1 && !m.word));
       if (mentions.length >= 2) mentions = []; // several figures in one comment sentence: an explanation, not a restatement
     }
     let cat = /(?:\bdefaults?\s+to|\bdefault(?:\s+value)?\s+is|\bdefault:|\bis\s+set\s+to|\bis|=)\s+`(?=[^`]*[A-Za-z0-9])([^`\s]{1,40})`/i.exec(s);
-    if (cat && /^\s*(?:,|or\b|and\b|\/|\|)\s*`/.test(s.slice(cat.index + cat[0].length))) cat = null; // "is `user`, `admin` or `guest`": the choices
+    if (cat && /^\s*(?:,|or\b|and\b|\/|\|)\s*`[^`]+`(?!\s+(?:defaults?|is|are)\b|\s*=)/.test(s.slice(cat.index + cat[0].length))) cat = null; // "is `user`, `admin` or `guest`": the choices
     if (cat && !/^\W*(?:by )?default/i.test(cat[0]) && CONDITION_BEFORE.test(s.slice(0, cat.index))) cat = null;
     const versions = [...s.matchAll(RUNTIME_RE)];
     if (mentions.length || cat || versions.length) stats.quantitative++;
@@ -383,7 +384,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
       if (!span) continue;
       const a = sen.start + v.index + v[0].indexOf(v[2]);
       usedVersionSpans.push([v.index, v.index + v[0].length]);
-      claims.push({ ...common, id: `${file.path}:${a}`, kind: "version", rel: "=", lo: span.lo, hi: span.hi, raw: v[2], numStart: a, numEnd: a + v[2].length, explicitKey: `runtime.${rt}.min`, versionRuntime: rt, requirement: cls === "answer" || (statesRequirement(s, v, versions) && !/\d\.x\b/.test(file.path) && !/contribut|develop|hacking|from source|building|local setup/i.test((ctx.sectionAt && ctx.sectionAt(sen.start)) || "")) });
+      claims.push({ ...common, id: `${file.path}:${a}`, kind: "version", rel: "=", lo: span.lo, hi: span.hi, raw: v[2], numStart: a, numEnd: a + v[2].length, explicitKey: `runtime.${rt}.min`, versionRuntime: rt, requirement: cls === "answer" || (statesRequirement(s, v, versions) && !/\d\.x\b/.test(file.path) && !/contribut|develop|hacking|from source|building|local setup|breaking|changes? in|migrat|upgrad|release|version \d|history/i.test((ctx.sectionAt && ctx.sectionAt(sen.start)) || "")) });
     }
     for (const m of mentions) {
       if (usedVersionSpans.some(([x, y]) => m.start >= x && m.start < y)) continue;
@@ -391,7 +392,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
       const before = toks.filter((t) => t.end <= m.start).length;
       const nextTok = !m.unit && pos >= 0 ? toks[pos] : null;
       const named = ticks.filter((t) => !t.plain && t.end <= m.start && !/=/.test(s.slice(t.start, t.end))).pop();
-      if (named && /\bdefaults?\b/i.test(s.slice(named.end)) && mentions.filter((x) => x.start > named.end).length > 1 && !/\bdefaults?\b[^,;()]{0,16}$/i.test(s.slice(named.end, m.start)) && !ticks.some((t) => !t.plain && t !== named && t.start > named.end)) continue; // "an integer from 1 to 9, default 5": only the default is the value
+      if (named && /\bdefaults?\b/i.test(s.slice(named.end)) && mentions.filter((x) => x.start > named.end).length > 1 && !/\bdefaults?\b[^,;()]{0,16}$/i.test(s.slice(named.end, m.start)) && !/^[^,;()]{0,12}\bby default\b/i.test(s.slice(m.end)) && !ticks.some((t) => !t.plain && t !== named && t.start > named.end)) continue; // "an integer from 1 to 9, default 5": only the default is the value
       const subject = named && STATES_VALUE.test(s.slice(named.end, m.start)) ? about(ownerOf(ticks, named, s, m)) : listItem(ticks, s, m) || forName(ticks, s, m);
       claims.push({
         ...common, nounAfter: nextTok && nextTok.start - m.end <= 2 ? nextTok.tok : null,
@@ -400,11 +401,11 @@ export function claimsFromSegment(seg, file, ctx = {}) {
         mentionPos: before, mentionNext: pos, inTick: !!m.inTick, figures: mentions.length, word: !!m.word, ...subject,
       });
     }
-    const rel = (cls === "doc" || cls === "note") && /\b(?:must|should|shall|has to|have to|needs? to|always|never)\b|(?:^|\s)(?:<|<=|>|>=)\s/i.test(s) ? RELATION_RE.exec(s) : null;
+    const rel = (cls === "doc" || cls === "note") && (/\b(?:must|should|shall|has to|have to|needs? to|always|never)\b|(?:^|\s)(?:<|<=|>|>=)\s/i.test(s) || (s.match(/`[^`]+`/g) || []).length >= 2) ? RELATION_RE.exec(s) : null;
     const arith = rel && rel[1].trim() && rel[4].trim() ? arithmeticRule(rel) : null;
     if (arith) {
       relations.push({ id: `${file.path}:${sen.start}:rule`, path: file.path, line: common.line, start: sen.start, end: sen.end, sentence: s, cls, weight, ...arith });
-    } else if (rel && rel[1].trim() && rel[4].trim() && !/\b(?:plus|minus|times|sum of|twice|half|double)\b|\d\s*[x×]/i.test(s)) {
+    } else if (rel && rel[1].trim() && rel[4].trim() && !/\b(?:plus|minus|sum of|twice)\b|\d\s*[x×]|\d+\s+times\b|\btimes\s+\d/i.test(s)) {
       const opWord = rel[2].toLowerCase();
       let op = /^(less|shorter|smaller|lower|fewer|below|under|exceed)/.test(opWord) ? "<" : ">";
       if (/not exceed|never exceed|does not exceed/i.test(rel[0])) op = "<=";
@@ -434,7 +435,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
 }
 
 /** The figure states the value of one named option; the rest of the sentence is about something else. */
-function about(tick) { return { ticks: [tick], toks: [...tick.tokens], subject: tick, mentionPos: tick.tokens.length }; }
+function about(tick) { return { ticks: [tick], toks: [...tick.tokens], subject: tick, mentionPos: tick.tokens.length, explicitKey: tick.name }; } // keyed like a table row
 
 /** "`size-max` is the upper bound on `size` (default `20`)": a closing default belongs to the sentence's subject. */
 function ownerOf(ticks, named, s, m) {
@@ -460,7 +461,7 @@ export function tableClaims(table, file, cls) {
   const rows = table.text.split("\n").filter((r) => r.trim());
   if (rows.length < 3) return claims;
   // an escaped pipe is text: `'trailing'` \| `'leading'`
-  const cells = (r) => r.replace(/\\\|/g, "\u0001\u0001").trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.replace(/\u0001\u0001/g, "\\|"));
+  const cells = (r) => r.replace(/(?<!\\)((?:\\\\)*)\\\|/g, "$1\u0001\u0001").trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.replace(/\u0001\u0001/g, "\\|")); // "\\|" ends a cell; "\|" does not
   const header = cells(rows[0]).map((c) => c.trim().toLowerCase());
   let vIdx = header.findIndex((h) => /\b(default|value)\b/.test(h));
   if (vIdx < 0) return claims;
@@ -485,7 +486,7 @@ export function tableClaims(table, file, cls) {
     const name = nm[1].replace(/^--?/, "").replace(/[=\s].*$/, "");
     const kt = keyTokens(name);
     if (!kt.tokens.length) continue;
-    const vm = /^\s*`([^`]+)`(?=\s*(?:\([^)]*\))?\s*$)/.exec(valueCell) || /^\s*([^\s|][^|]*?)\s*$/.exec(valueCell);
+    const vm = /^\s*`([^`]+)`(?=[^`]*$)/.exec(valueCell) || /^\s*([^\s|][^|]*?)\s*$/.exec(valueCell); // "`30s` [1]" and "`30s` *" keep their value
     if (!vm) continue;
     let vtext = vm[1].trim().replace(/^["']|["']$/g, "");
     const unitCell = uIdx >= 0 ? (cs[uIdx] || "").trim() : "";

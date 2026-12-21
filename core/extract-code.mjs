@@ -158,10 +158,10 @@ function defPatterns(lang) {
 }
 
 const ENV_DEFAULTS = [
-  /process\.env\.([A-Z_][A-Z0-9_]*)\s*(?:\|\||\?\?)\s*([^\s);,]+(?:\s*\*\s*\d[\d_]*)*)/g,
-  /process\.env\[\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\]\s*(?:\|\||\?\?)\s*([^\s);,]+(?:\s*\*\s*\d[\d_]*)*)/g,
+  /process\.env\.([A-Z_][A-Z0-9_]*)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:\s*[-+*/]\s*(?:[^\s);,]+))*)/g,
+  /process\.env\[\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\]\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:\s*[-+*/]\s*(?:[^\s);,]+))*)/g,
   /os\.(?:environ\.get|getenv)\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*,\s*(?:default\s*=\s*)?([^\s),]+)\s*\)/g,
-  /Deno\.env\.get\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\)\s*(?:\|\||\?\?)\s*([^\s);,]+(?:\s*\*\s*\d[\d_]*)*)/g,
+  /Deno\.env\.get\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:\s*[-+*/]\s*(?:[^\s);,]+))*)/g,
   /ENV\.fetch\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*,\s*([^\s),]+)\s*\)/g,
 ];
 
@@ -279,7 +279,7 @@ export function extractCode(file, lang) {
 const GO_FLAG = /\b(?:f|fs|flags?|flagSet|cmd\.(?:Persistent)?Flags\(\))\.(?:Int|Int64|Uint|Uint64|Duration|Float64)(?:Var)?P?\(\s*(?:&([\w.]+)\s*,\s*)?(\w+(?:\([^()]*\))?\s*\+\s*)?"([\w.-]+)"\s*,\s*(?:"\w?"\s*,\s*)?((?:[^,()]|\([^()]*\))+?)\s*,/g;
 
 const OPTION_FALLBACK = [
-  /\b(?:options|opts|option|config|cfg|conf|settings|params|args|props|init|defaults)\??\.([A-Za-z_$][\w$]*)\s*(?:\|\||\?\?)\s*([^\s);,]+(?:\s*\*\s*\d[\d_]*)*)/g,
+  /\b(?:options|opts|option|config|cfg|conf|settings|params|args|props|init|defaults)\??\.([A-Za-z_$][\w$]*)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:\s*[-+*/]\s*(?:[^\s);,]+))*)/g,
   /\b(?:options|opts|config|cfg|settings|params|kwargs|kw|self\.\w+)\.get\(\s*["']([A-Za-z_][\w-]*)["']\s*,\s*([^\s),]+)\s*\)/g,
   /add_argument\(\s*["']--?([\w-]+)["'][^)\n]*?\bdefault\s*=\s*([^,)\s]+)/g,
   /(?:click|typer)\.[Oo]ption\(\s*["']--?([\w-]+)["'][^)\n]*?\bdefault\s*=\s*([^,)\s]+)/g,
@@ -346,7 +346,7 @@ function extractBlocks(lines, lineOffsets, lang, path, symbols, facts, defLines,
     if (lang === "go") for (const m of code.matchAll(GO_FLAG)) {
       // under a prefix known only at run time, the struct field says more than the flag's tail
       const name = m[2] && m[1] ? m[1].split(".").pop() : m[3].replace(/^[.-]+/, "");
-      add(name.replace(/-/g, "_"), m[4], ln, raw.indexOf(m[4], m.index + m[0].indexOf(`"${m[3]}"`)), true, null);
+      add(name.replace(/-/g, "_"), m[4], ln, m.index + m[0].lastIndexOf(m[4]), true, null); // the default, not a digit inside the flag's name
     }
     // Go defaults set on a config struct: func (c *Config) RegisterFlags(…) { c.MaxBlockBytes = 100 << 30 }
     if (lang === "go" && /default|register|^new/i.test(fn)) {
@@ -395,7 +395,7 @@ function isPublic(lang, name, line) {
 function buildFact(name, ev, raw, at, timeScales, extra = {}) {
   const kt = keyTokens(name);
   if (!kt.tokens.length || namesNothing(kt.tokens)) return null;
-  if (ev.kind === "number" && /^_?(?:bytes_?(?:per|in)_?)?(?:[kmgt]i?b|(?:kilo|mega|giga|kibi|mebi|gibi)bytes?|second|minute|hour|day|week)s?$/i.test(name)) return null; // MIB = 1048576 defines a unit
+  if (ev.kind === "number" && /^_?(?:(?:bytes_?(?:per|in)_?)?(?:[kmgt]i?b|(?:kilo|mega|giga|kibi|mebi|gibi)bytes?)|second|minute|hour|day|week)$/i.test(name)) return null; // MIB = 1048576 defines a unit
   if (ev.kind === "number" && !kt.unitHint && kt.tokens.some((t) => CODE_NAME.test(t))) return null;
   if ((ev.kind === "number" && (ev.value === 0 || ev.value === -1)) || (ev.kind === "time" && ev.seconds <= 0)) return null; // 0 and -1 mean "off", "auto" or "unlimited"
   const base = { key: name, tokens: kt.tokens, role: kt.role, raw, ...at, cls: "code", weight: weightOf("code"), isDefault: true, public: extra.public !== false };

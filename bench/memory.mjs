@@ -147,6 +147,7 @@ if (process.argv[1] && basename(process.argv[1]) === "memory.mjs") {
   const corpus = resolve(args.find((a, i) => !a.startsWith("--") && !(args[i - 1] || "").startsWith("--")) || "../corpus");
   const listed = join(dirname(fileURLToPath(import.meta.url)), "memory-repos.txt");
   const want = flag("repos", existsSync(listed) ? "listed" : "all");
+  if (!want) { console.error("--repos needs a value: all, listed, or a comma-separated list"); process.exit(2); }
   const repos = want === "all" ? null : want === "listed" ? readFileSync(listed, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")) : want.split(",");
   const res = run(corpus, { budget: Number(flag("budget", 0.1)), samples: Number(flag("samples", 400)), repos });
   const out = resolve(flag("out", "bench/memory"));

@@ -151,7 +151,10 @@ export function toInterval(num, unit, { hedge = false } = {}) {
     const b = (num.value + half) * Math.max(f1, f2);
     lo = Math.min(a, b); hi = Math.max(a, b);
   }
-  if (unit && unit.kind === "time" && unit.factor === 31557600) lo = Math.min(lo, num.value * 31536000); // a year is 365 to 366 days
+  if (unit && unit.kind === "time" && unit.factor === 31557600) { // a year is 365 to 366 days
+    const d365 = num.value * 31536000, d366 = num.value * 31622400;
+    lo = Math.min(lo, d365, d366); hi = Math.max(hi, d365, d366);
+  }
   if (hedge) { const w = Math.abs(num.value * (unit ? unit.factor : 1)) * 0.1; lo -= w; hi += w; }
   return { lo, hi };
 }

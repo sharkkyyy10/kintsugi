@@ -2,7 +2,7 @@
 // Each parser returns entries {path: string[], raw, start, end, line, type}
 // where start/end are character offsets of the value in the file text.
 
-import { keyTokens, kindHint, isStop } from "./text.mjs";
+import { keyTokens, kindHint, isStop, splitIdentifier } from "./text.mjs";
 import { parseQuantity, lowestVersion, versionSpan, VERSION_INF, lookupUnit } from "./units.mjs";
 import { weightOf } from "./reliability.mjs";
 
@@ -278,7 +278,7 @@ export function entriesToFacts(entries, file, cls, { enums = true, isDefault = f
       facts.push({ key: name, tokens: kt.tokens, role: kt.role, kind, lo, hi, raw, scales, unit: q.unit, ...at, cls, weight: weightOf(cls), isDefault, public: true });
       continue;
     }
-    if (enums && e.type === "string" && !LABEL_KEY.test(name) && !NULLISH.test(raw) && !selfNamed(name, raw) && raw.length <= 40 && /^[A-Za-z][\w.:/@+-]*$/.test(raw) && !/^(https?|ftp):/.test(raw)) {
+    if (enums && e.type === "string" && !LABEL_KEY.test(splitIdentifier(name).join("_")) && !NULLISH.test(raw) && !selfNamed(name, raw) && raw.length <= 40 && /^[A-Za-z][\w.:/@+-]*$/.test(raw) && !/^(https?|ftp):/.test(raw)) {
       facts.push({ key: name, tokens: kt.tokens, role: kt.role, kind: "enum", value: raw, raw, ...at, cls, weight: weightOf(cls), isDefault, public: true });
     }
   }
@@ -337,7 +337,7 @@ export function manifestFacts(file) {
       const m = /^(node|python|go|ruby|java)-version$/.exec(last || "");
       if (!m) continue;
       const rt = m[1];
-      const values = e.flow ? [...e.raw.matchAll(/(?<![\w/-])v?(\d+(?:\.\d+){0,2}(?:\.x)?)/g)].map((x) => ({ v: x[1], off: e.start + x.index + x[0].indexOf(x[1]) })) : [{ v: e.raw, off: e.start }];
+      const values = e.flow ? [...e.raw.matchAll(/(?<![\w/.-])v?(\d+(?:\.\d+){0,2}(?:\.x)?)(?![\w.])/g)].map((x) => ({ v: x[1], off: e.start + x.index + x[0].indexOf(x[1]) })) : [{ v: e.raw, off: e.start }];
       for (const { v, off } of values) {
         const span = versionSpan(String(v).replace(/^v/, ""));
         if (span) facts.push(versionFact(rt, "used", span, at(off, off + String(v).length), v, "config"));

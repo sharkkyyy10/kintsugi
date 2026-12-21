@@ -122,11 +122,12 @@ function measure(name) {
 }
 
 // --one <repo>: measure a single repository and print it as JSON (used by --jobs)
-if (flag("one", null)) { process.stdout.write(JSON.stringify(measure(flag("one", null)))); process.exit(0); }
+if (flag("one", null)) { process.stdout.write(JSON.stringify(measure(flag("one", null))), () => process.exit(0)); } // exit only once the pipe has the whole record
+else {
 
 /** Repositories are independent; --jobs N measures N at a time in child processes. The merge is in name order, so totals do not depend on N. */
 async function measureAll(names, jobs) {
-  if (jobs <= 1) return names.map(measure);
+  if (!(jobs > 1)) return names.map(measure);
   const { spawn } = await import("node:child_process");
   const out = new Array(names.length);
   let next = 0;
@@ -136,6 +137,7 @@ async function measureAll(names, jobs) {
       out[k] = await new Promise((ok, fail) => {
         const child = spawn(process.execPath, [fileURLToPath(import.meta.url), corpus, "--one", names[k], "--max-commits", String(maxCommits)], { stdio: ["ignore", "pipe", "inherit"] });
         let buf = "";
+        child.stdout.setEncoding("utf8"); // a character split across two chunks stays whole
         child.stdout.on("data", (d) => (buf += d));
         child.on("close", (code) => (code === 0 ? ok(JSON.parse(buf)) : fail(new Error(`${names[k]} exited ${code}`))));
       });
@@ -145,7 +147,9 @@ async function measureAll(names, jobs) {
   return out;
 }
 
-const measured = await measureAll(repos, Number(flag("jobs", 1)));
+const jobs = Number(flag("jobs", 1));
+if (!Number.isInteger(jobs) || jobs < 1) { console.error("--jobs needs a positive whole number"); process.exit(2); }
+const measured = await measureAll(repos, jobs);
 const results = measured.map((m) => m.row);
 const pooled = measured.flatMap((m) => m.subjects);
 
@@ -188,3 +192,4 @@ const md = [
 ];
 writeFileSync(join(outDir, "results.md"), md.join("\n"));
 console.log(md.join("\n"));
+}

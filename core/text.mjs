@@ -89,7 +89,7 @@ export function splitIdentifier(name) {
  */
 export function keyTokens(name) {
   const parts = splitIdentifier(name);
-  const ratio = parts.includes("per"); // FILETIMES_PER_MILLISECOND counts, it does not last
+  const ratio = parts.length >= 2 && parts[parts.length - 2] === "per"; // FILETIMES_PER_MILLISECOND counts; MEM_PER_WORKER_MB is still megabytes
   let unitHint = null;
   let role = null;
   const tokens = [];
@@ -115,13 +115,15 @@ const NAME_NOISE = new Set(["default", "defaults", "max", "min", "maximum", "min
 /** The words of a name that tell it from its neighbours: no "default", no bound, no unit. */
 export function coreName(name) {
   const p = splitIdentifier(name);
-  return p.filter((w, i) => !NAME_NOISE.has(w) && !(i === p.length - 1 && p.length > 1 && NAME_UNITS[singularize(w)] !== undefined)).map(canon);
+  const ratio = p.length >= 2 && p[p.length - 2] === "per"; // requests_per_second and requests_per_minute differ
+  return p.filter((w, i) => !NAME_NOISE.has(w) && !(i === p.length - 1 && p.length > 1 && !ratio && NAME_UNITS[singularize(w)] !== undefined)).map(canon);
 }
 const sameList = (a, b) => a.length > 0 && a.length === b.length && a.every((x, i) => x === b[i]);
 const lastPart = (n) => String(n).split(".").pop();
 /** Is this the same setting by name? `ingester.max-chunk-age`, `max_chunk_age` and `MaxChunkAge` are; `ParamInHeader` and `Header` are not. */
 export function sameName(a, b) {
-  return sameList(coreName(a), coreName(b)) || sameList(coreName(lastPart(a)), coreName(lastPart(b)));
+  const dotted = String(a).includes(".") && String(b).includes("."); // cache.timeout and http.timeout are siblings, not one setting
+  return sameList(coreName(a), coreName(b)) || (!dotted && sameList(coreName(lastPart(a)), coreName(lastPart(b))));
 }
 
 /** What kind of quantity a key name suggests (used to read unitless numbers). */
