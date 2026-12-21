@@ -150,3 +150,9 @@ test("a nested README speaks for the manifest beside it, and sample configs are 
   assert.deepEqual(loud({ "pkg/pyproject.toml": '[project]\nrequires-python = ">=3.11"\n', "pkg/README.md": "Requires Python 3.9 or later.\n" }), ["contradicted@pkg/README.md:1"]);
   assert.equal(classify("sample_conf/config.json").reason, "example");
 });
+
+test("an admonition marker is not part of the sentence (gunicorn: !!! note)", () => {
+  const files = { "pyproject.toml": '[project]\nrequires-python = ">=3.10"\n', "docs/content/install.md": "# Installation\n\n!!! note\n    Gunicorn requires **Python 3.12 or newer**.\n" };
+  assert.deepEqual(loud(files), ["contradicted@docs/content/install.md:4"]);
+  assert.deepEqual(loud({ ...files, "docs/content/install.md": "> [!NOTE]\n> Gunicorn requires Python 3.12 or newer.\n" }), ["contradicted@docs/content/install.md:2"]);
+});

@@ -56,9 +56,9 @@ function literalsOf(texts, extracted) {
   return set;
 }
 
-const results = [];
-const pooled = [];
-for (const name of repos) {
+/** Everything measured on one repository: its row and its claims' survival records. */
+function measure(name) {
+  const subjects = [];
   const root = join(corpus, name);
   const t0 = Date.now();
   const ws = new Workspace(root).load();
@@ -100,7 +100,7 @@ for (const name of repos) {
   if (isRepo(root) && maxCommits > 0) {
     const tl = chronofold(root, { max: maxCommits });
     const hl = halfLife(tl);
-    pooled.push(...hl.subjects);
+    subjects.push(...hl.subjects);
     const rp = repairs(tl);
     hist = {
       commits: tl.commits.length, snapshots: tl.snapshots, claims: hl.n, deaths: hl.events, bornWrong: hl.bornWrong,
@@ -115,9 +115,37 @@ for (const name of repos) {
     flags: head.length, tp: judged.filter((j) => j.label === "tp").length, fp: judged.filter((j) => j.label === "fp").length, unlabeled: judged.filter((j) => !j.label).map((j) => j.key + " " + j.message),
     baselineHeadFlags, mutations, expected, caught, baseCaught, falseAlarms, history: hist,
   };
-  results.push(row);
   process.stderr.write(`${name}: ${row.flags} flags, ${row.checked}/${row.quantitative} checked, mutation ${caught}/${expected} (baseline ${baseCaught}), ${row.seconds.toFixed(1)}s\n`);
+  return { row, subjects };
 }
+
+// --one <repo>: measure a single repository and print it as JSON (used by --jobs)
+if (flag("one", null)) { process.stdout.write(JSON.stringify(measure(flag("one", null)))); process.exit(0); }
+
+/** Repositories are independent; --jobs N measures N at a time in child processes. The merge is in name order, so totals do not depend on N. */
+async function measureAll(names, jobs) {
+  if (jobs <= 1) return names.map(measure);
+  const { spawn } = await import("node:child_process");
+  const out = new Array(names.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < names.length) {
+      const k = next++;
+      out[k] = await new Promise((ok, fail) => {
+        const child = spawn(process.execPath, [fileURLToPath(import.meta.url), corpus, "--one", names[k], "--max-commits", String(maxCommits)], { stdio: ["ignore", "pipe", "inherit"] });
+        let buf = "";
+        child.stdout.on("data", (d) => (buf += d));
+        child.on("close", (code) => (code === 0 ? ok(JSON.parse(buf)) : fail(new Error(`${names[k]} exited ${code}`))));
+      });
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(jobs, names.length) }, worker));
+  return out;
+}
+
+const measured = await measureAll(repos, Number(flag("jobs", 1)));
+const results = measured.map((m) => m.row);
+const pooled = measured.flatMap((m) => m.subjects);
 
 const sum = (k) => results.reduce((a, r) => a + (r[k] || 0), 0);
 const H = results.filter((r) => r.history);

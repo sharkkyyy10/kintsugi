@@ -78,6 +78,10 @@ export function maskMarkdown(text) {
   if (fmm) { fm = { text: fmm[1], start: 4 }; t = blank(fmm[0]) + t.slice(fmm[0].length); }
   t = t.replace(/^(\s*)(```|~~~)[^\n]*\n[\s\S]*?^\s*\2[^\n]*$/gm, blank);
   t = t.replace(/^(\s*)(```|~~~)[^\n]*\n[\s\S]*$/gm, blank); // unclosed fence to end
+  // admonitions ("!!! note", ":::tip", "> [!NOTE]"): drop the marker, keep the indented body as prose
+  t = t.replace(/^[ \t]*(?:!!!|\?\?\?\+?)[ \t]*[\w-]*(?:[ \t]+"[^"\n]*")?[ \t]*\n((?:(?: {4}|\t)[^\n]*\n|[ \t]*\n)*)/gm, (m, body) => blank(m.slice(0, m.length - body.length)) + body.replace(/^(?: {4}|\t)/gm, (x) => "\u2029" + x.slice(1)));
+  t = t.replace(/^[ \t]*:::+[ \t]*[\w-]*[^\n]*$/gm, blank);
+  t = t.replace(/^([ \t]*>[ \t]*)\[![A-Za-z]+\][^\n]*$/gm, blank);
   const directives = [];
   t = t.replace(/<!--([\s\S]*?)-->/g, (m, body, off) => { directives.push({ body: body.trim(), start: off, end: off + m.length }); return blank(m); });
   t = t.replace(/!\[[^\]]*\]\([^)]*\)/g, blank);
