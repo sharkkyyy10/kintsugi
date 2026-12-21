@@ -57,3 +57,27 @@ test("unit constants, per-context tables and loose rules stay quiet (aio-pika, G
   quiet({ "pkg/specs.py": "def search(top_k=8):\n    pass\n", "docs/ref.md": "| Option | Where | Default |\n|---|---|---|\n| `top_k` | chunks | `5` |\n| `top_k` | relationships | `15` |\n" });
   quiet({ "pyftpdlib/__main__.py": "DEFAULT_PORT = 2121\n", "docs/faqs.rst": "FTP servers bind on port 21 by default, and only root can bind such ports.\n" });
 });
+
+// Second independent review; each input is the reviewer's counter-example.
+test("review 2: units and products in documented and declared defaults", () => {
+  const ts = (v) => `export interface O {\n  /** @default ${v} */\n  requestTimeout?: number;\n}\n`;
+  const claims = (v) => extractFile({ path: "src/o.ts", text: ts(v) }).claims.filter((c) => c.explicitKey === "requestTimeout");
+  assert.equal(claims("100 milliseconds")[0].lo, 0.1, "milliseconds, not minutes");
+  assert.equal(claims("30 * 1000")[0].lo, 30000);
+  const js = run({ "src/d.js": 'const defaults = { pattern: "*.json", timeout: 1000 * 0.5, factor: 2 * 1.5 };\n' });
+  assert.equal(js.facts.find((f) => f.key === "timeout").lo, 500, "1000 * 0.5 is 500");
+  assert.equal(js.facts.find((f) => f.key === "factor").lo, 3, "2 * 1.5 is 3");
+  assert.ok(!js.facts.some((f) => String(f.value ?? f.lo) === "NaN"), "a quoted *.json is not multiplied");
+  const py = run({ "app/s.py": "class S(BaseModel):\n    timeout: int = Field(default=30 * 60)\n" });
+  assert.equal(py.facts.find((f) => f.key === "timeout").lo, 1800);
+  const q = run({ "app/s.py": 'class S(BaseModel):\n    mode: str = Field(default="fast")\n' }).facts.find((f) => f.key === "mode");
+  assert.equal('class S(BaseModel):\n    mode: str = Field(default="fast")\n'.slice(q.start, q.end), "fast", "the span is the value, not its quote");
+});
+
+test("review 2: bounds, ratios, wildcards and magnitude words", async () => {
+  const { findMentions } = await import("../core/extract-prose.mjs");
+  assert.deepEqual(findMentions("The timeout is two thousand.").map((m) => m.value), [], "two thousand is not 2");
+  assert.deepEqual(loud(run({ "a.go": "const MinTimeout = 5 * time.Second\nconst MaxTimeout = 60 * time.Second\n", "README.md": "The timeout is at least 5 seconds and at most 30 seconds.\n" })).length, 0, "two bounds in one sentence each find their own constant (and two figures keep it information)");
+  assert.equal(run({ "a.go": "const MaxTimeout = 60 * time.Second\n", "README.md": "Passing `*` allows a max timeout of 30 seconds.\n" }).diagnostics.length, 1, "a wildcard does not hide the figure after it");
+  quiet({ "a.py": "BASIS_POINTS_FEE = 12.5\n", "README.md": "The basis points fee is 50%.\n" });
+});

@@ -15,7 +15,7 @@ const NUMBER_WORDS = {
 const SKIP_SENTENCE = [
   /\b(used to|previously|formerly|was changed|were changed|changed from|no longer|deprecated|legacy|prior to|old default|in older versions|until v?\d|before v?\d)/i,
   /\b(e\.g\.|for example|for instance|such as|example:|you (?:can|may|could|might)|can be (?:set|configured|changed|increased|decreased|adjusted|overridden)|set (?:it|this|that|them) to|if you|consider|we (?:\w+ )?recommend|is recommended|try setting)/i,
-  /^\s*(?:set|use|run|increase|decrease|raise|lower|reduce|change|scale|pass|specify|choose|pick|try)\b(?![^.]*\b(?:defaults? to|is|are)\b)/i, // an instruction, not a statement ("Set size defaults to 100" is a statement)
+  /^\s*(?:set|use|run|increase|decrease|raise|lower|reduce|change|scale|pass|specify|choose|pick|try)\b(?![^.]*\bdefaults? to\b)/i, // an instruction, not a statement ("Set size defaults to 100" is a statement)
   /(?!)/, // (kept so indices below stay stable)
   /\b(?:increas|rais|reduc|lower|decreas|chang|bump)\w*\b[^.]{0,60}\bfrom\b[^.]{0,30}\bto\b|\brenamed\b(?![^.]*\bdefaults? to\b)/i, // "increases from 16 to 100": a history; a rename that also states the default is kept
   /\b(?:another example|might look like|screenshots?|benchmarks?|benchmarked|in (?:this|the (?:above|following)) (?:case|example)|the (?:above|following) (?:command|query|configuration|example|code)|in our experience)\b/i,
@@ -150,7 +150,7 @@ function inBackticks(sentence, idx) {
   return count % 2 === 1;
 }
 
-const num0IsRelease = (prefix, n, after = "") => /^\d+\.\d+$/.test(n) && /(?:^|\s)[A-Z][a-z]+\s+$/.test(prefix) && prefix.trim().split(/\s+/).length === 1 && !/^(?:Default|Timeout|Delay|Limit|Factor|Ratio|Threshold|Interval|Scale|Size|Max|Min|Wait|Retry|Retries)\s*$/.test(prefix.trim()) && !/^\s*[A-Za-zµ%]{1,8}\b/.test(after.replace(/^\s*(?:is|are)\b.*/, "")) || false;
+const num0IsRelease = (prefix, n, after = "") => /^\d+\.\d+$/.test(n) && /(?:^|\s)[A-Z][a-z]+\s+$/.test(prefix) && prefix.trim().split(/\s+/).length === 1 && !/^(?:Default|Timeout|Delay|Limit|Factor|Ratio|Threshold|Interval|Scale|Size|Max|Min|Wait|Retry|Retries)\s*$/.test(prefix.trim()) && !(/^\s*%/.test(after) || lookupUnit((/^\s*([A-Za-zµ]+(?:\/[a-z]+)?)/.exec(after) || [])[1] || "")) || false;
 
 /** Find quantity mentions in one sentence. Offsets are relative to the sentence. */
 export function findMentions(s) {
@@ -186,7 +186,7 @@ export function findMentions(s) {
     if (NOT_QUANTITY_BEFORE.test(prefix) || /\bQoS\s+$/.test(prefix)) continue;
     if (/\b(?:versions?|steps?|rules?|sections?|chapters?|offsets?|issues?|invariants?|options?)\s+\d+(?:\s*,\s*\d+)*\s*(?:,|and|or|to|&)\s*$/i.test(prefix) || /\binvariant\s+$/i.test(prefix)) continue; // "version 1 and 2"
     if (/\b(?:other than|instead of|rather than|multiples? of)\s+$/i.test(prefix)) continue;
-    if (/(?:[+×]\s*|\s\*\s+)$/.test(prefix) || /^\s*[A-Za-z]*\s+[+×]\s*(?:\d|`)/.test(after)) continue; // a term of a sum or product ("100+ `clients`" is a bound)
+    if (/(?:[+×]\s*|\s\*\s+)$/.test(prefix) || /^\s*[A-Za-z]*(?:\s+[+×]\s*(?:\d|`)|[+×]\d)/.test(after)) continue; // a term of a sum or product ("100+ `clients`" is a bound)
     if (/^\s*[A-Za-z]+\/[a-z]{2,}/.test(after) && !lookupUnit(/^\s*([A-Za-z]+\/[a-z]+)/.exec(after)[1])) continue; // "12 B/pair"
     if (num0IsRelease(prefix, m[0], after)) continue; // "Loki 4.0 fails": a release
     if (/[a-z,;:(]\s+[A-Z][a-z]+\s*$/.test(prefix)) continue; // "on Redis 8", "with Python 3": a name and its version
@@ -243,6 +243,7 @@ export function findMentions(s) {
     const v = NUMBER_WORDS[m[1].toLowerCase()];
     const unit = lookupUnit(m[2]);
     const prefix0 = s.slice(Math.max(0, a - 40), a);
+    if (/^(?:hundred|thousand|million|billion|or|and|to)$/i.test(m[2])) continue; // "two thousand", "two or three"
     if (!unit && !/s$/i.test(m[2]) && !/(?:\bis|\bare|\bto|\bof|:)\s*$/i.test(prefix0)) continue; // "three retries"; "is set to two by default"
     if (!unit && /^(of|times|ways|things|days)$/i.test(m[2])) continue;
     const prefix = s.slice(Math.max(0, a - 40), a);
@@ -351,7 +352,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
     if (ctx.ignoreRanges && ctx.ignoreRanges.some(([a, b]) => sen.start >= a && sen.start <= b)) continue;
     let mentions = findMentions(s);
     mentions = mentions.filter((m) => !((m.value === 0 || m.value === -1) && (!m.unit || /\b(unlimited|no limit|disables?|disabled|infinite|forever|turn(?:s|ed)? off|never|auto)/i.test(s))));
-    { const ex = /`[^`]*\w\s+[*×]\s+\w[^`]*`|`\s*[*×]\s*`/.exec(s); if (ex) mentions = mentions.filter((m) => m.start < ex.index); } // a figure after an expression is its value, not either name's
+    { const ex = /`[^`]*\w\s*[*×]\s*\w[^`]*`|`[^`]+`\s*[*×]\s*`[^`]+`/.exec(s); if (ex) mentions = mentions.filter((m) => m.start < ex.index); } // a figure after an expression is its value, not either name's
     if (cls === "comment") {
       if (/\(?\b(?:in|of)\s+(?:nano|micro|milli)?seconds?\b|\bin (?:bytes|ms|ns)\b/i.test(s)) mentions = mentions.filter((m) => m.unitFromContext); // the constant counts in the unit the comment names; a figure in another unit ("one day") cannot be compared with it here
       mentions = mentions.filter((m) => m.unit || (m.value > 1 && !m.word));
@@ -406,7 +407,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
     if ((arith || rel) && /\b(?:when|whenever|if|unless|raises?|throws?|fails?|rejects?|errors?)\b/i.test(rel[1])) { /* "raises … when a is less than b" describes a check, not a rule */ }
     else if (arith) {
       relations.push({ id: `${file.path}:${sen.start}:rule`, path: file.path, line: common.line, start: sen.start, end: sen.end, sentence: s, cls, weight, ...arith });
-    } else if (rel && rel[1].trim() && rel[4].trim() && !/\b(?:plus|minus|sum of|twice)\b|\d\s*[x×]|\d+\s+times\b|\btimes\s+\d/i.test(s)) {
+    } else if (rel && rel[1].trim() && rel[4].trim() && !/\b(?:plus|minus|sum of|twice)\b|\b(?:half|double)\b(?!-)|\d\s*[x×]|\d+\s+times\b|\btimes\s+\d/i.test(s)) {
       const opWord = rel[2].toLowerCase();
       let op = /^(less|shorter|smaller|lower|fewer|below|under|exceed)/.test(opWord) ? "<" : ">";
       if (/not exceed|never exceed|does not exceed/i.test(rel[0])) op = "<=";
@@ -487,7 +488,7 @@ export function tableClaims(table, file, cls) {
     const name = nm[1].replace(/^--?/, "").replace(/[=\s].*$/, "");
     const kt = keyTokens(name);
     if (!kt.tokens.length) continue;
-    const vm = /^\s*`([^`]+)`(?=[^`]*$)/.exec(valueCell) || /^\s*([^\s|][^|]*?)\s*$/.exec(valueCell); // "`30s` [1]" and "`30s` *" keep their value
+    const vm = /^\s*`([^`]+)`(?=\s*(?:\[\d+\]|\d{1,2}(?=\s*$)|\*+|\([^)]*\))*\s*$)/.exec(valueCell) || /^\s*([^\s|][^|]*?)\s*$/.exec(valueCell); // "`30s` [1]" and "`30s` *" keep their value
     if (!vm) continue;
     let vtext = vm[1].trim().replace(/^["']|["']$/g, "");
     const unitCell = uIdx >= 0 ? (cs[uIdx] || "").trim() : "";

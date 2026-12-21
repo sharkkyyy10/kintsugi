@@ -53,8 +53,9 @@ function supports(fact, claim) {
   // "5 Gb" beside 5e9 bytes: a lowercase b in prose rarely means bits
   if (claim.unit && /^[KMG]b$/.test(claim.unit.alias || "")) {
     const p = { K: 1, M: 2, G: 3 }[claim.unit.alias[0]], dec = 1000 ** p, bin = 1024 ** p, n = claim.value;
-    const asBytes = [{ lo: n * dec, hi: n * dec }, { lo: n * bin, hi: n * bin }].map((r) => ({ ...r, strictLo: claim.strictLo, strictHi: claim.strictHi }));
-    if (Number.isFinite(n) && readings(fact).some((a) => asBytes.some((b) => overlaps(a, b)))) return true;
+    const k = (f) => (x) => (Number.isFinite(x) ? x * 8 * f : x); // claim.lo/hi are bits read as bytes; ×8 reads them as bytes, ×bin/dec as binary bytes
+    const asBytes = [1, bin / dec].map((f) => ({ lo: k(f)(claim.lo), hi: k(f)(claim.hi), strictLo: claim.strictLo, strictHi: claim.strictHi }));
+    if (Number.isFinite(n) && Number.isFinite(dec) && readings(fact).some((a) => asBytes.some((b) => overlaps(a, b)))) return true;
   }
   if (claim.rel === "=" && claim.kind !== "version" && fact.lo === fact.hi && !fact.strictLo && !fact.strictHi && bare(fact) !== null && bare(fact) === bare(claim)) return true;
   return false;
@@ -339,13 +340,15 @@ const dirOf = (path) => path.slice(0, path.lastIndexOf("/") + 1);
 
 /** "min" or "max" written just before the figure, if any. */
 function nearBound(claim) {
+  if (claim.rel === ">=" || claim.rel === ">") return "min";
+  if (claim.rel === "<=" || claim.rel === "<") return "max";
   const T = claim.toks || [], at = claim.mentionPos ?? T.length;
   for (let i = at - 1; i >= Math.max(0, at - 5); i--) if (T[i] === "min" || T[i] === "max") return T[i];
   return null;
 }
 
 /** The language of a code file: its port folder, else its extension. */
-function langOf(path) { return portOf(path) || { js: "js", py: "py", go: "go", rs: "rs", java: "java", rb: "rb", php: "php", cs: "cs", ex: "ex", exs: "ex" }[CODE_EXT[path.split(".").pop().toLowerCase()] || path.split(".").pop().toLowerCase()] || null; }
+function langOf(path) { if (!path.split("/").pop().includes(".")) return portOf(path); return portOf(path) || { js: "js", py: "py", go: "go", rs: "rs", java: "java", rb: "rb", php: "php", cs: "cs", ex: "ex", exs: "ex" }[CODE_EXT[path.split(".").pop().toLowerCase()] || path.split(".").pop().toLowerCase()] || null; }
 
 /** The bound a claim speaks about: from its own key when it has one, else from its words. */
 function claimRole(claim, q) {
@@ -373,7 +376,7 @@ function ownPage(claim, f) {
 function relevantAnchors(q, claim) {
   let anchors = q.facts.filter((f) => ANCHOR_CLASSES.has(f.cls) && f.versionRole !== "used");
   // a percentage is comparable only with a percentage or a fraction, never with basis points or a count
-  if (claim && claim.unit && claim.unit.alias === "%") anchors = anchors.filter((f) => (f.unit && f.unit.alias === "%") || (Number.isFinite(f.lo) && f.lo >= 0 && (f.hi <= 1 || !Number.isInteger(f.lo))));
+  if (claim && claim.unit && claim.unit.alias === "%") anchors = anchors.filter((f) => (f.unit && f.unit.alias === "%") || (!f.unit && f.kind === "number" && Number.isFinite(f.lo) && f.lo >= 0 && (f.hi <= 1 || (!Number.isInteger(f.lo) && f.hi < 10)))); // 1.5 = 150%; 12.5 basis points and 2.5 s are not
   if (claim && claim.kind !== "version" && claim.cls !== "comment") {
     anchors = anchors.filter((f) => !f.instance && (f.cls !== "code" || (portOf(claim.path) ? langOf(f.path) === portOf(claim.path) : portOf(f.path) === null)));
     const text = `${claim.path} ${claim.sentence}`.toLowerCase();

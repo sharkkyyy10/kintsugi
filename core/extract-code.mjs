@@ -158,10 +158,10 @@ function defPatterns(lang) {
 }
 
 const ENV_DEFAULTS = [
-  /process\.env\.([A-Z_][A-Z0-9_]*)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:\s*[-+*/]\s*(?:[^\s);,]+))*)/g,
-  /process\.env\[\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\]\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:\s*[-+*/]\s*(?:[^\s);,]+))*)/g,
+  /process\.env\.([A-Z_][A-Z0-9_]*)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:[ \t]*(?!\/\/|\/\*)[-+*/][ \t]*(?:[^\s);,]+))*)/g,
+  /process\.env\[\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\]\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:[ \t]*(?!\/\/|\/\*)[-+*/][ \t]*(?:[^\s);,]+))*)/g,
   /os\.(?:environ\.get|getenv)\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*,\s*(?:default\s*=\s*)?([^\s),]+)\s*\)/g,
-  /Deno\.env\.get\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:\s*[-+*/]\s*(?:[^\s);,]+))*)/g,
+  /Deno\.env\.get\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*\)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:[ \t]*(?!\/\/|\/\*)[-+*/][ \t]*(?:[^\s);,]+))*)/g,
   /ENV\.fetch\(\s*['"]([A-Z_][A-Z0-9_]*)['"]\s*,\s*([^\s),]+)\s*\)/g,
 ];
 
@@ -279,7 +279,7 @@ export function extractCode(file, lang) {
 const GO_FLAG = /\b(?:f|fs|flags?|flagSet|cmd\.(?:Persistent)?Flags\(\))\.(?:Int|Int64|Uint|Uint64|Duration|Float64)(?:Var)?P?\(\s*(?:&([\w.]+)\s*,\s*)?(\w+(?:\([^()]*\))?\s*\+\s*)?"([\w.-]+)"\s*,\s*(?:"\w?"\s*,\s*)?((?:[^,()]|\([^()]*\))+?)\s*,/g;
 
 const OPTION_FALLBACK = [
-  /\b(?:options|opts|option|config|cfg|conf|settings|params|args|props|init|defaults)\??\.([A-Za-z_$][\w$]*)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:\s*[-+*/]\s*(?:[^\s);,]+))*)/g,
+  /\b(?:options|opts|option|config|cfg|conf|settings|params|args|props|init|defaults)\??\.([A-Za-z_$][\w$]*)\s*(?:\|\||\?\?)\s*((?:[^\s);,]+)(?:[ \t]*(?!\/\/|\/\*)[-+*/][ \t]*(?:[^\s);,]+))*)/g,
   /\b(?:options|opts|config|cfg|settings|params|kwargs|kw|self\.\w+)\.get\(\s*["']([A-Za-z_][\w-]*)["']\s*,\s*([^\s),]+)\s*\)/g,
   /add_argument\(\s*["']--?([\w-]+)["'][^)\n]*?\bdefault\s*=\s*([^,)\s]+)/g,
   /(?:click|typer)\.[Oo]ption\(\s*["']--?([\w-]+)["'][^)\n]*?\bdefault\s*=\s*([^,)\s]+)/g,
