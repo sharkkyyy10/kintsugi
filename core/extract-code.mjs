@@ -243,19 +243,17 @@ export function extractCode(file, lang) {
     // destructuring and keyword defaults: { timeout = 30000 } = opts, def f(timeout=30)
     if (lang === "js" && /\{[^}]*=\s*\d[^}]*\}\s*=/.test(code)) {
       for (const m of code.matchAll(/\b([a-zA-Z_$][\w$]*)\s*=\s*(\d[\d_]*(?:\.\d+)?(?:\s*\*\s*\d[\d_]*)*)/g)) {
-        if (!QUANTITY_WORDS.test(m[1])) continue;
         const ev = evalExpr(m[2], symbols);
         const s = lineOffsets[ln] + m.index + m[0].indexOf(m[2]);
-        const f = ev && buildFact(m[1], ev, m[2], { path, line: ln, start: s, end: s + m[2].length }, timeScales);
+        const f = ev && buildFact(m[1], ev, m[2], { path, line: ln, start: s, end: s + m[2].length }, timeScales, { weak: !QUANTITY_WORDS.test(m[1]) });
         if (f) { defLines.set(ln, facts.length); facts.push(f); }
       }
     }
     if (lang === "py" && /^\s*(?:async\s+)?def\s/.test(code)) {
-      for (const m of code.matchAll(/\b([a-z_][\w]*)\s*(?::\s*[\w\[\], .|]+?)?\s*=\s*(\d[\d_]*(?:\.\d+)?(?:\s*\*\*?\s*\d[\d_]*(?:\.\d+)?)*)/g)) { // chunk_size=2**16
-        if (!QUANTITY_WORDS.test(m[1])) continue;
+      for (const m of code.matchAll(/\b([a-z_][\w]*)\s*(?::\s*[\w\[\], .|]+?)?\s*=\s*(\d[\d_]*(?:\.\d+)?(?:\s*\*\*?\s*\d[\d_]*(?:\.\d+)?)*|'[\w.:/@+-]{1,40}'|"[\w.:/@+-]{1,40}")(?=\s*[,)])/g)) { // chunk_size=2**16, mode='fifo'
         const ev = evalExpr(m[2], symbols);
         const s = lineOffsets[ln] + m.index + m[0].lastIndexOf(m[2]);
-        const f = ev && buildFact(m[1], ev, m[2], { path, line: ln, start: s, end: s + m[2].length }, timeScales);
+        const f = ev && buildFact(m[1], ev, m[2], { path, line: ln, start: s, end: s + m[2].length }, timeScales, { weak: !QUANTITY_WORDS.test(m[1]) });
         if (f) facts.push(f);
       }
     }
@@ -300,13 +298,13 @@ function extractBlocks(lines, lineOffsets, lang, path, symbols, facts, defLines,
   const seen = new Set(facts.map((f) => `${f.line}:${f.key}`));
   const add = (name, rhsRaw, ln, col, pub, prefix) => {
     const rhs = rhsRaw.replace(/[,\s]+$/, "");
-    if (!QUANTITY_WORDS.test(name) && !/^[A-Z][A-Z0-9_]+$/.test(name)) return;
+    const weak = !QUANTITY_WORDS.test(name) && !/^[A-Z][A-Z0-9_]+$/.test(name); // kept only if some doc names it
     const ev = evalExpr(rhs.replace(/\s*(?:\/\/|#).*$/, ""), symbols);
     if (!ev) return;
     const key = prefix ? `${prefix}.${name}` : name;
     if (seen.has(`${ln}:${key}`) || seen.has(`${ln}:${name}`)) return;
     const start = lineOffsets[ln] + col;
-    const f = buildFact(key, ev, rhs, { path, line: ln, start, end: start + rhs.length }, timeScales, { public: pub || (lang === "go" && /^[A-Z]/.test(name)) });
+    const f = buildFact(key, ev, rhs, { path, line: ln, start, end: start + rhs.length }, timeScales, { public: pub || (lang === "go" && /^[A-Z]/.test(name)), weak });
     if (!f) return;
     seen.add(`${ln}:${key}`);
     defLines.set(ln, facts.length);
@@ -399,7 +397,7 @@ function buildFact(name, ev, raw, at, timeScales, extra = {}) {
   if (ev.kind === "number" && /^_?(?:(?:bytes_?(?:per|in)_?)?(?:[kmgt]i?b|(?:kilo|mega|giga|kibi|mebi|gibi)bytes?)|(?:(?:nano|micro|milli)?seconds?|minutes?|hours?|days?|weeks?))$/i.test(name) && [60, 24, 7, 1000, 1e6, 1e9, 3600, 86400, 604800, 1024, 1048576, 1073741824, 1e3 * 60].includes(ev.value)) return null;
   if (ev.kind === "number" && !kt.unitHint && kt.tokens.some((t) => CODE_NAME.test(t))) return null;
   if ((ev.kind === "number" && (ev.value === 0 || ev.value === -1)) || (ev.kind === "time" && ev.seconds <= 0)) return null; // 0 and -1 mean "off", "auto" or "unlimited"
-  const base = { key: name, tokens: kt.tokens, role: kt.role, raw, ...at, cls: "code", weight: weightOf("code"), isDefault: true, public: extra.public !== false };
+  const base = { key: name, tokens: kt.tokens, role: kt.role, raw, ...at, cls: "code", weight: weightOf("code"), isDefault: true, public: extra.public !== false, ...(extra.weak ? { weak: true } : {}) };
   if (ev.kind === "time") return { ...base, kind: "time", lo: ev.seconds, hi: ev.seconds };
   if (ev.kind === "quantity") return { ...base, kind: ev.q.kind, lo: ev.q.lo, hi: ev.q.hi, unit: ev.q.unit };
   if (ev.kind === "string") {

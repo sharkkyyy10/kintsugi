@@ -81,3 +81,9 @@ test("review 2: bounds, ratios, wildcards and magnitude words", async () => {
   assert.equal(run({ "a.go": "const MaxTimeout = 60 * time.Second\n", "README.md": "Passing `*` allows a max timeout of 30 seconds.\n" }).diagnostics.length, 1, "a wildcard does not hide the figure after it");
   quiet({ "a.py": "BASIS_POINTS_FEE = 12.5\n", "README.md": "The basis points fee is 50%.\n" });
 });
+
+test("a default whose name a doc uses is checked, even when the name does not look like a quantity", () => {
+  const code = { "pkg/core.py": "def pipe(items, assign='content', strategy='fifo'):\n    pass\n" };
+  assert.deepEqual(loud(run({ ...code, "README.md": "`assign` defaults to `title`.\n" })), ["contradicted@README.md:1"]);
+  assert.ok(!run(code).facts.some((f) => f.key === "assign"), "unnamed by any doc, such a default is not a fact at all");
+});

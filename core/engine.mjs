@@ -82,7 +82,22 @@ function where(x) { return `${x.path}:${x.line + 1}`; }
 
 // ------------------------------------------------------------ binding
 
+/**
+ * A default whose name does not look like a quantity ("assign", "strategy", "foo_bar") is kept only when a
+ * doc names it: in backticks, as a table key, or as a list item's subject. Otherwise it is noise.
+ */
+function keepNamedWeakFacts(files) {
+  const named = new Set();
+  for (const f of files) for (const c of f.claims) {
+    for (const k of [c.explicitKey, ...(c.ticks || []).filter((t) => !t.plain).map((t) => t.name)]) if (k && !String(k).startsWith("runtime.")) {
+      named.add(coreName(k).join("_")); named.add(coreName(String(k).split(".").pop()).join("_"));
+    }
+  }
+  for (const f of files) f.facts = f.facts.filter((x) => !x.weak || named.has(coreName(x.key).join("_")) || named.has(coreName(String(x.key).split(".").pop()).join("_")));
+}
+
 function buildQuantities(files) {
+  keepNamedWeakFacts(files);
   const Q = new Map();
   const get = (qkey, tokens) => {
     if (!Q.has(qkey)) Q.set(qkey, { qkey, tokens: [...tokens].sort(), names: new Set(), facts: [], claims: [], role: null, kinds: new Set(), declared: false });
