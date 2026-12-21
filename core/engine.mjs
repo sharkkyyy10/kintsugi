@@ -33,13 +33,21 @@ function readings(x) {
 
 const bare = (x) => { const t = String(x.raw ?? "").trim(); return /^\d[\d_,]*(?:\.\d+)?$/.test(t) ? Number(t.replace(/[_,]/g, "")) : null; };
 
+/** `rq.timeouts.UnixSignalDeathPenalty` and `UnixSignalDeathPenalty` name one class. */
+function sameEnum(a, b) {
+  const x = String(a).toLowerCase(), y = String(b).toLowerCase();
+  if (x === y) return true;
+  const last = (s) => s.split(".").pop();
+  return /[.]/.test(x + y) && /^[a-z_][\w.]*$/.test(x) && /^[a-z_][\w.]*$/.test(y) && last(x) === last(y);
+}
+
 function supports(fact, claim) {
-  if (fact.kind === "enum" || claim.kind === "enum") return fact.kind === claim.kind && String(fact.value).toLowerCase() === String(claim.value).toLowerCase();
+  if (fact.kind === "enum" || claim.kind === "enum") return fact.kind === claim.kind && sameEnum(fact.value, claim.value);
   for (const a of readings(fact)) for (const b of readings(claim)) if (overlaps(a, b)) return true;
   // the same bare number on both sides restates the setting, whatever unit either side was read in
   // "5 Gb" beside 5e9 bytes: a lowercase b in prose rarely means bits
   if (claim.unit && /^[KMG]b$/.test(claim.unit.alias || "") && readings(fact).some((a) => readings(claim).some((b) => overlaps(a, { lo: b.lo * 8, hi: b.hi * 8 * 1.074 })))) return true;
-  if (claim.rel === "=" && claim.kind !== "version" && fact.unit == null && bare(fact) !== null && bare(fact) === bare(claim)) return true;
+  if (claim.rel === "=" && claim.kind !== "version" && bare(fact) !== null && bare(fact) === bare(claim)) return true;
   return false;
 }
 
@@ -329,6 +337,12 @@ function claimRole(claim, q) {
   return { role, keyed: false };
 }
 
+/** A page named after a component describes that component. */
+function ownPage(claim, f) {
+  const page = claim.path.split("/").pop().replace(/\.\w+$/, "").toLowerCase();
+  return page.length > 2 && f.path.toLowerCase().split(/[/.]/).includes(page);
+}
+
 function relevantAnchors(q, claim) {
   let anchors = q.facts.filter((f) => ANCHOR_CLASSES.has(f.cls) && f.versionRole !== "used");
   if (claim && claim.kind !== "version" && claim.cls !== "comment") {
@@ -340,8 +354,7 @@ function relevantAnchors(q, claim) {
     // words alone reach settings near the surface; deep in a large tree the sentence must also name the component
     if (claim.binding === "tokens") anchors = anchors.filter((f) => { const d = dirOf(f.path).split("/").filter(Boolean); return f.cls !== "code" || d.length < 3 || d.slice(-2).some((x) => text.includes(x.toLowerCase())); });
     // docs/middleware/session.md describes middleware/session/, not its neighbours
-    const page = claim.path.split("/").pop().replace(/\.\w+$/, "").toLowerCase();
-    const own = page.length > 2 ? anchors.filter((f) => f.path.toLowerCase().split(/[/.]/).includes(page)) : [];
+    const own = anchors.filter((f) => ownPage(claim, f));
     if (own.length) anchors = own;
     if (claim.unit && claim.unit.alias === "%") anchors = anchors.filter((f) => (f.unit && f.unit.alias === "%") || f.hi <= 1);
     // retention_period and MIN_RETENTION_PERIOD share their words but not their meaning
@@ -390,7 +403,26 @@ function fixFor(claim, target) {
 }
 
 const SURFACE = /(^|\/)(cli|main|server|serve|app|index|config|settings|constants?|defaults?|options?|__init__|__main__)\.\w+$/i;
-const STATES = /\b(is|are|was|be|of|to|listens?|runs?|serves?|starts?|binds?|lasts?|expires?|defaults?|limit(?:s|ed)?|within|after|up|most|least|retr\w+|times?|allows?|accepts?)\b|[:=(]/i;
+/** Words that may stand between a name and its figure: "timeout is set to 30 s", "limited to at most 5". */
+const LINK = new Set(["is", "are", "was", "be", "of", "to", "at", "by", "on", "in", "default", "set", "currently", "up", "most", "least", "only", "exactly", "the", "a", "an", "for", "after", "within", "every", "max", "min", "limited", "limit", "value", "out", "than", "no", "more", "less", "will", "time", "interval", "cap", "capped", "than", "per", "size", "ttl"]);
+
+/** The directory a page speaks for: its own package or tool folder, or the whole project ("" for root and docs/). */
+function homeOf(path) {
+  const d = path.split("/").slice(0, -1);
+  const docs = d.findIndex((x) => /^(docs?|documentation|website|site|guides?|wiki|content|notes?)$/i.test(x));
+  const own = docs >= 0 ? d.slice(0, docs) : d;
+  return own.length ? own.join("/") + "/" : "";
+}
+
+/** Do the name's words lead straight into the figure (or follow right behind it: "a 30 second timeout")? */
+function statesFigure(q, c) {
+  const T = c.toks || [], at = c.mentionPos ?? 0;
+  let near = -1;
+  for (let i = at - 1; i >= 0 && near < 0; i--) { if (q.tokens.includes(T[i])) near = i; else if (!LINK.has(T[i])) break; }
+  if (near < 0) for (let i = at; i <= at + 2 && i < T.length && near < 0; i++) if (q.tokens.includes(T[i])) near = i;
+  if (near < 0) return false;
+  return q.tokens.every((t) => T.some((x, i) => x === t && Math.abs(i - near) <= 4) || (OPTIONAL_BY_KIND[c.kind] || []).includes(t));
+}
 const wordsIn = (s) => (s.match(/\S+/g) || []).length;
 const lastSeg = (k) => coreName(String(k).split(".").pop()).join("_");
 
@@ -410,8 +442,18 @@ function indexNames(Q) {
  * the value of this very setting (by name, plainly, with one figure), and the setting has one value in
  * the project. Anything weaker is reported as information.
  */
-function strongEvidence(q, c, anchors, names) {
-  if (c.cls === "answer" || c.kind === "version") return true;
+function strongEvidence(q, c, anchorsAll, names) {
+  if (c.cls === "answer") return true;
+  if (c.kind === "version") {
+    // a nested README speaks for the manifest beside it, not for one further up
+    const dir = dirOf(c.path);
+    if (dir && homeOf(c.path) === dir && !anchorsAll.some((a) => (a.scope || "") === dir)) return false;
+    return !!c.requirement;
+  }
+  if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(c.sentence)) return false; // word order rules below are for English
+  const home = homeOf(c.path);
+  const anchors = anchorsAll.filter((a) => a.path.startsWith(home));
+  if (c.kind === "enum" && /\//.test(c.value) && !anchors.some((a) => /\//.test(String(a.value)))) return false; // a path beside a bare name
   const key = c.explicitKey || (c.subject && c.subject.name);
   const named = key ? anchors.filter((a) => sameName(a.key, key)) : anchors;
   if (!named.length) return false;
@@ -419,22 +461,34 @@ function strongEvidence(q, c, anchors, names) {
   if (key && key.includes(".") && named.some((a) => a.key.includes(".") && coreName(a.key).join(".") === coreName(key).join("."))) return true;
   // the same name elsewhere in the project with the stated value, or with several: which one is meant?
   const twins = (names.get(lastSeg(named[0].key)) || []).filter((f) => !anchors.includes(f) && f.kind === named[0].kind && (f.role || null) === (named[0].role || null) && !f.instance && f.versionRole !== "used");
-  if (twins.some((f) => supports(f, c))) return false;
-  if (coreName(named[0].key.split(".").pop()).length < 2 && twins.some((f) => !sameValue(f, named[0]))) return false;
-  if (key || c.binding === "adjacent") return true;
-  if (c.cls === "comment") return true; // already reported as information unless adjacent
+  const paged = named.every((a) => ownPage(c, a));
+  if (!paged && twins.some((f) => supports(f, c))) return false;
+  if (!paged && coreName(named[0].key.split(".").pop()).length < 2 && twins.some((f) => !sameValue(f, named[0]))) return false;
+  if (named.some((a) => supports(a, c))) return false;
+  if (key) { // a one-word key ("image", "timeout") needs its component's own page
+    if (coreName(key).length + (keyTokens(key).role ? 1 : 0) > 1 || paged || (home && !/(^|\/)docs?\//.test(c.path))) return true;
+    return !c.path.includes("/") && named.every((a) => dirOf(a.path).split("/").length <= 2);
+  }
+  if (c.cls === "comment") {
+    // beside its constant, a comment restates the value as a bare figure ("// 100MiB") or by name ("retry up to 5 times")
+    if (c.binding !== "adjacent") return true; // already information
+    const n = wordsIn(c.sentence);
+    if (/;/.test(c.sentence)) return false; // two clauses: an explanation
+    return (n <= 3 && !!c.unit && c.unit.alias !== "%") || (n <= 10 && coreName(named[0].key).every((w) => (c.toks || []).includes(w)) && statesFigure(q, c));
+  }
   if (c.figures > 1 || wordsIn(c.sentence) > 25) return false;
-  const T = c.toks || [], at = c.mentionPos ?? 0;
-  const pos = q.tokens.map((t) => T.reduce((b, x, i) => (x === t && Math.abs(i - at + 0.5) < Math.abs(b - at + 0.5) ? i : b), Infinity)).filter(Number.isFinite);
-  if (c.kind !== "enum" && pos.some((i) => Math.abs(i - at + 0.5) > 6)) return false;
-  if (!STATES.test(c.sentence)) return false;
-  if (q.tokens.length === 1) return c.roleAdjusted || named.some((a) => dirOf(a.path).split("/").length <= 2 || SURFACE.test(a.path) || a.cls !== "code");
+  if (/^\W*`[\w./-]+\.(?:go|js|ts|py|rs|mjs|rb|java|c|h)`/.test(c.sentence)) return false; // about a file, not the setting
+  const T = c.toks || [];
+  if (!statesFigure(q, c)) return false;
+  if (q.tokens.length === 1 && !c.roleAdjusted && !c.mentionsDefault && !/\b(?:listens?|runs?|starts?|serves?|served|binds?|lasts?|expires?|is|are)\b/i.test(c.sentence)) return false;
+  if (/\b(?:already|another|something|other)\b/i.test(c.sentence)) return false;
+  if (q.tokens.length === 1) return c.roleAdjusted || PROJECT_PAGE.test(c.path) && named.some((a) => dirOf(a.path).split("/").length <= 2 || SURFACE.test(a.path) || a.cls !== "code");
   // every word of the setting's own name must be there: "client request send limit" is not max_send_bytes of the proxy
   const tickWords = (c.ticks || []).flatMap((t) => t.tokens);
   return named.some((a) => coreName(a.key.split(".").pop()).every((w) => T.includes(w) || tickWords.includes(w) || (OPTIONAL_BY_KIND[c.kind] || []).includes(w)));
 }
 
-function decide(q, diags, names = new Map()) {
+function decide(q, diags, names = new Map(), vault = true) {
   chooseScales(q);
   const kind = qKind(q);
   q.kind = kind;
@@ -473,7 +527,7 @@ function decide(q, diags, names = new Map()) {
         path: c.path, line: c.line, start: c.numStart, end: c.numEnd,
         // code that holds several values under one name cannot say which of them the sentence means
         severity: c.cls === "answer" ? "error" : (distinct.length > 1 && c.kind !== "version") || !strongEvidence(q, c, anchors, names) ? "info" : c.cls === "comment" && c.binding !== "adjacent" ? "info" : contested ? "warning" : c.cls === "comment" || c.cls === "note" ? "warning" : "error",
-        code: contested ? "contested" : "contradicted", message: msg, claimId: c.id, qkey: q.qkey,
+        code: contested ? "contested" : "contradicted", message: msg, ...(contested && !c.explicitKey && !c.subject ? { severity: "info" } : {}), claimId: c.id, qkey: q.qkey,
         fix: contested ? null : fixFor(c, target),
         related: anchors.slice(0, 5).map((a) => ({ path: a.path, line: a.line, start: a.start, end: a.end, message: `${a.key} = ${show(a)} (${CLASS_LABEL[a.cls]})` })),
       });
@@ -522,7 +576,7 @@ function decide(q, diags, names = new Map()) {
     const others = keepers.length ? keepers : q.claims.filter((o) => o.status === "ok");
     diags.push({
       path: c.path, line: c.line, start: c.numStart, end: c.numEnd, // in a code base, two pages sharing a noun phrase, or two option tables sharing a key, are weak evidence
-      severity: r.contested || (c.cls === "doc" && !c.explicitKey && !c.subject && (c.figures > 1 || wordsIn(c.sentence) > 25)) || (q.implicit && c.cls === "doc") || (c.cls === "table" && others.every((o) => o.cls === "table")) ? "info" : "warning",
+      severity: r.contested || (!vault && !/(^|\/)(notes?|journal|vault|wiki|daily)\//i.test(c.path)) || (c.cls === "doc" && !c.explicitKey && !c.subject && (c.figures > 1 || wordsIn(c.sentence) > 25)) || (q.implicit && c.cls === "doc") || (c.cls === "table" && others.every((o) => o.cls === "table")) ? "info" : "warning",
       code: r.contested ? "contested" : "disputed", qkey: q.qkey, claimId: c.id,
       message: r.contested
         ? `Disagrees about ${[...q.names][0]}: ${show(c)} here, ${winner} elsewhere. No source outweighs the other.`
@@ -702,9 +756,10 @@ export function analyze(files, options = {}) {
   const unbound = bindClaims(Q, fresh);
   const diags = [];
   const names = indexNames(Q);
+  const vault = !fresh.some((f) => f.type === "code"); // notes judge each other; in a code base the code does
   for (const q of Q.values()) {
     const from = diags.length;
-    decide(q, diags, names);
+    decide(q, diags, names, vault);
     for (let k = from; k < diags.length; k++) {
       const d = diags[k];
       const c = d.claimId && q.claims.find((x) => x.id === d.claimId);

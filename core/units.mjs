@@ -251,7 +251,7 @@ export function versionSpan(text) {
  * ">=18" → 18.0.0, "18 || 20" → 18). Returns null if the range has no lower bound.
  */
 export function lowestVersion(range) {
-  const t = String(range).trim();
+  const t = String(range).trim().replace(/(>=|<=|>|<|~|\^|=)\s+(?=\d)/g, "$1").replace(/,/g, " "); // ">= 3.11, < 4.0"
   if (!t || /^(lts|latest|\*|node|current)/i.test(t)) return null;
   const alts = t.split("||").map((s) => s.trim()).filter(Boolean);
   let best = null;

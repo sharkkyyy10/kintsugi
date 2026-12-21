@@ -7,14 +7,14 @@ import { maskMarkdown, maskTex, maskRst, claimsFromSegment, tableClaims, fieldCl
 export const MAX_BYTES = 512 * 1024;
 
 const SKIP_DIRS = /(^|\/)(node_modules|\.git|dist|build|out|vendor|target|coverage|\.next|\.nuxt|\.svelte-kit|__pycache__|\.venv|venv|env|\.tox|\.mypy_cache|\.pytest_cache|\.idea|\.vscode|bower_components|third_party|Pods|DerivedData|\.gradle|\.cache|\.turbo|\.obsidian|\.trash|\.kintsugi)(\/|$)/;
-const TEST_PATH = /(^|\/)(tests?|__tests__|__mocks__|mocks?|stubs?|specs?|testdata|test-data|testutils?|fixtures?|fuzz|e2e|examples?|samples?|benchmarks?|bench|demo|playground|integration(?:[-_]tests?)?|client-dist|[\w-]*conformance[\w-]*|(?!latest\/|contest\/|attest\/|protest\/)[a-z]{3,}tests?)(\/|$)|\.(test|spec)\.[a-z]+$|_test\.(go|py)$|(^|\/)test_[^/]+\.py$|(^|\/)conftest\.py$/i;
+const TEST_PATH = /(^|\/)(tests?|__tests__|__mocks__|mocks?|stubs?|specs?|testdata|test-data|testutils?|fixtures?|fuzz|e2e|examples?|samples?|benchmarks?|bench|demo|playground|[\w-]+-tests?|integration(?:[-_]tests?)?|client-dist|[\w-]*conformance[\w-]*|(?!latest\/|contest\/|attest\/|protest\/)[a-z]{3,}tests?)(\/|$)|\.(test|spec)\.[a-z]+$|_test\.(go|py)$|(^|\/)test_[^/]+\.py$|(^|\/)conftest\.py$/i;
 const HISTORY_DOC = /(^|\/)[^/]*(CHANGELOG|CHANGES|HISTORY|RELEASE[-_ ]?NOTES|MIGRATION|UPGRADING|UPGRADE[-_]GUIDE|NEWS|ANNOUNCE|WHATS?[-_]?NEW|UPGRADE\.|MIGRATE[-_]TO)[^/]*$|(^|\/)(NEWS|RELEASES?|AUTHORS|CONTRIBUTORS|LICENSE|LICENCE|COPYING|NOTICE|CODE_OF_CONDUCT|SECURITY)([.-][^/]*)?$/i;
 const HISTORY_DIR = /(^|\/)(news|release[-_]?notes?|changelogs?|whats[-_]?new|upgrad(?:e|ing))\//i;
 /** Parser tables, protocol stubs and bindings: their constants are nobody's settings. */
 const MACHINE_PATH = /(\.pb(\.\w+)?\.go|\.y\.go|_pb2(_grpc)?\.py|\.gen\.\w+|_gen\.go|_generated\.\w+|(^|\/)zz_generated[^/]*|bindata\.go)$|(^|\/)[^/]*(api|code)?-?generated\//i;
 const MACHINE_HEADER = /\bCode generated\b[^\n]*DO NOT EDIT|@generated\b/;
 /** Configs that show one setup (a scenario, a CI job, a dashboard, a sample inside the docs), not the defaults. */
-const INSTANCE_DIR = /(^|\/)(ci|scenarios?|dev|local|hack|sandbox|dashboards?|testing|contrib|quick[-_]?starts?|tutorials?|[\w-]*[-_]fixtures?|docs?|documentation)\//i;
+const INSTANCE_DIR = /(^|\/)(ci|scenarios?|dev|local|hack|sandbox|dashboards?|testing|contrib|quick[-_]?starts?|tutorials?|samples?(?:[-_]\w+)?|examples?(?:[-_]\w+)?|[\w-]*[-_]fixtures?|docs?|documentation)\//i;
 /** Settings of linters, bundlers and coverage tools: nobody documents them as the project's own. */
 const TOOL_CONFIG = /(^|\/)(\.[\w-]+rc(\.\w+)?|\.(?!env|nvmrc|node-version|python-version|tool-versions)[\w-]+\.(json|ya?ml|toml|ini|cfg)|(tsconfig|jsconfig|renovate|codecov|mkdocs|netlify|vercel|turbo|lerna|nx|typedoc|jest\.config|biome|deno|manifest)[^/]*\.(json|ya?ml|toml)|(tox|setup|pytest|mypy)\.(ini|cfg))$/i;
 const CONFIG_EXT = new Set(["json", "jsonc", "yml", "yaml", "toml", "ini", "cfg", "properties"]);

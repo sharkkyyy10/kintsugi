@@ -41,9 +41,27 @@ const FEATURE_OF_VERSION = /^\s*(?:and (?:later|newer|above|up)|or (?:later|newe
 /** "Echo v4 requires Go 1.26", "`@azure/identity` needs Node 22": another release or another package. */
 const OTHER_SUBJECT = /\bv\d+(?:\.[\dx]+)*\s+(?:requires?|needs?|supports?)\b|`[^`]*[@/][^`]*`[^.]*\b(?:requires?|needs?)\b/i;
 /** Text between a backticked name and the figure that states its value: " (default ", ": ", " defaults to ". */
-const STATES_VALUE = /^\s*(?:\((?:[^()`]{0,60}[\s:=,])?|[:—–-]\s+(?:[^.;:`()]{0,40}\s)?|,?\s*(?:which\s+)?(?:defaults?|is|are|has a default)\b(?:[^.;,`()]{0,40}\s)?)`?$/i;
+const STATES_VALUE = /^\s*(?:\((?:[^()`]{0,60}[\s:=,])?|[:—–-]\s+(?:[^.;:`()]{0,40}\bdefaults?\b[^.;:`()]{0,12}\s|(?:[A-Za-z]+\s+){0,2})?|,?\s*(?:which\s+)?(?:defaults?|is|are|has a default)\b(?:[^.;,`()]{0,40}\s)?)`?$/i;
 /** "`Streams` are replicated only when `mode` is `x`": a condition, not a statement of the value. */
 const CONDITION_BEFORE = /\b(?:when|whenever|if|unless|while|where|until|once|because|since)\b[^.;]*$/i;
+/**
+ * Does this sentence state what the project itself needs to run? "Requires Go 1.12 or newer",
+ * "HTTPX requires Python 3.9+", "Node.js 14.x or newer", "install Go 1.21 or above". Not: "v3 (2019): … requires
+ * Node.js 8.16+", "supports broadcast via BroadcastChannel (Node v18+)", "CI tests Go 1.26.x and Go 1.27.x".
+ */
+function statesRequirement(s, v, all) {
+  const same = all.filter((x) => RUNTIME_NAME[x[1].toLowerCase()] === RUNTIME_NAME[v[1].toLowerCase()]);
+  if (same.length > 1) return false;
+  const clauses = s.slice(0, v.index).replace(/[`*_]/g, " ");
+  const before = clauses.split(/[:;]\s|,\s/).pop().trim(), after = s.slice(v.index + v[0].length).replace(/[`*_]/g, " ").trim();
+  if (/^\W*(?:from|since|as of|until|before|after|in|on|v?\d)\b/i.test(s) || /\b(?:was|were|last|introduced|now|added|option|feature|only (?:supported|available|works?)|via|because|if|when|unless)\b/i.test(s)) return false;
+  const orLater = !!v[3];
+  const tail = after.split(/\s+/).filter(Boolean).length;
+  if (/^(?:(?:it|this(?: \w+)?|we|you|the (?:library|package|project|client|server|driver|module|tool|sdk)|`?[A-Z@]?[\w./@-]*[A-Za-z]`?)\s+)?(?:currently |now |also |will )?(?:requires?|needs?|supports?)\s*:?\s*(?:at least |a minimum of |minimum )?$/i.test(before)) return tail <= 8;
+  if (/\b(?:installs?|installed|have|works? (?:in|on|with)|runs? on|compatible with|prerequisites?|requirements?|minimum)\b/i.test(clauses) && orLater) return tail <= 6;
+  if (!before && (orLater || /^(?:is|are) required/i.test(after))) return tail <= 4;
+  return /^(?:is|are)\s+(?:required|the minimum)/i.test(after);
+}
 const HTTP_STATUS_BEFORE = /\b(?:HTTP|status(?:es| codes?)?|responses?|returns?|responds?|codes?)\b[^.;]{0,30}$/i;
 const EXPLANATORY = /\b(rfc|iso|ieee|posix|spec|specification|standard|than|below|above|beyond|unlike|whereas|rather|instead|compared|versus|vs\.?|e\.g\.)\b/i;
 
@@ -155,7 +173,7 @@ export function findMentions(s) {
     const a = m.index, b = a + m[0].length;
     if (taken(a, b)) continue;
     const before = s[a - 1] || " ", after = s.slice(b);
-    if (/[\w.#$@\/\\-]/.test(before) && !(before === "-" && /\s/.test(s[a - 2] || " "))) continue;
+    if (/[\w.#$@§\/\\-]/.test(before) && !(before === "-" && /\s/.test(s[a - 2] || " "))) continue;
     if (/^\.\d/.test(after) || /^:\d/.test(after) || /^[x×]\d/.test(after) || /^\/\d/.test(after) || /^-\d/.test(after)) continue;
     if (/^-[A-Za-z]/.test(after) || /^\s*(\^|\*\*)\s*\d/.test(after) || /[\d)]\s*(\^|\*\*)\s*$/.test(s.slice(0, a))) continue; // 32-bit, 2^31, 2**31 (not **bold**)
     const prefix = s.slice(Math.max(0, a - 40), a);
@@ -170,6 +188,12 @@ export function findMentions(s) {
     if (/\b[A-Z]{2,6}[- ]?$/.test(prefix) && !/\b(?:AT|TO|IN|OF|ON|IS|BE|BY|UP|OR)\s?$/.test(prefix)) continue; // MQTT 5, HTTP 2, IPv 6: names, not amounts
     const num = parseNumber(m[0]);
     if (!num) continue;
+    if (/^\s+(?:errors?|status|responses?)\b/i.test(after)) continue; // "in case of a 40001 error"
+    if (/^\s*[A-Za-z]*\s+(?:below|above|under|over|less than|more than|before|after|longer than|shorter than)\s+`/.test(after)) continue; // "3 seconds below `--browser-wait`": an offset
+    if (inBackticks(s, a) && !/\./.test(m[0]) && num.value >= 100 && num.value <= 599 && /^`?\s+(?:with|status|response|error|if|when|on)\b/i.test(after)) continue; // "`503` with `Retry-After`"
+    if (/\d[^()]{0,30}\(\s*$/.test(prefix) && /^\s*[A-Za-z]+\s*\)/.test(after) && !/\bdefault/i.test(prefix.slice(-12))) continue; // "24 seeds per family (72 instances)": arithmetic shown, not a setting
+    if (/^\s*(?:–|—|…|\.\.)\s*\d/.test(after) || /\d\s*(?:–|—|…|\.\.)\s*$/.test(prefix) || /\brange:?\s+$/i.test(prefix)
+      || (/\bfrom\s+$/i.test(prefix) && /^\s+to\s+\d/.test(after)) || /\bfrom\s+\d[\d,_]*\s+to\s+$/i.test(prefix)) continue; // an allowed range, not the value
     const inTick = inBackticks(s, a);
     if (inTick) {
       const open = s.lastIndexOf("`", a - 1), close = s.indexOf("`", b);
@@ -216,7 +240,7 @@ export function findMentions(s) {
     if (!unit && !/s$/i.test(m[2])) continue;
     if (!unit && /^(of|times|ways|things|days)$/i.test(m[2])) continue;
     const prefix = s.slice(Math.max(0, a - 40), a);
-    if (/\b(not|never|no)\b[^.]{0,18}$/i.test(prefix)) continue;
+    if (/\b(not|never|no)\b[^.]{0,18}$/i.test(prefix) || /\b(?:a|few|several|many)\s+$/i.test(prefix)) continue;
     const end = unit ? a + m[0].length : a + m[1].length;
     const iv = toInterval({ value: v, decimals: 0, exponent: 0 }, unit);
     let rel = relationBefore(prefix);
@@ -324,10 +348,11 @@ export function claimsFromSegment(seg, file, ctx = {}) {
     if (/`[^`]*[\w`]\s*[*×]\s*[\w`][^`]*`/.test(s)) mentions = []; // the figure is the value of an expression, not of either name
     if (cls === "comment") {
       if (/\(?\bin (?:nano|micro|milli)?seconds?\b|\bin (?:bytes|ms|ns)\b/i.test(s)) mentions = mentions.filter((m) => m.unitFromContext); // the code counts in another unit than the figure
-      mentions = mentions.filter((m) => m.unit || m.value > 1);
+      mentions = mentions.filter((m) => m.unit || (m.value > 1 && !m.word));
       if (mentions.length >= 2) mentions = []; // several figures in one comment sentence: an explanation, not a restatement
     }
     let cat = /(?:\bdefaults?\s+to|\bdefault(?:\s+value)?\s+is|\bdefault:|\bis\s+set\s+to|\bis|=)\s+`(?=[^`]*[A-Za-z0-9])([^`\s]{1,40})`/i.exec(s);
+    if (cat && /^\s*(?:,|or\b|and\b|\/|\|)\s*`/.test(s.slice(cat.index + cat[0].length))) cat = null; // "is `user`, `admin` or `guest`": the choices
     if (cat && !/^\W*(?:by )?default/i.test(cat[0]) && CONDITION_BEFORE.test(s.slice(0, cat.index))) cat = null;
     const versions = [...s.matchAll(RUNTIME_RE)];
     if (mentions.length || cat || versions.length) stats.quantitative++;
@@ -353,15 +378,16 @@ export function claimsFromSegment(seg, file, ctx = {}) {
       if (!span) continue;
       const a = sen.start + v.index + v[0].indexOf(v[2]);
       usedVersionSpans.push([v.index, v.index + v[0].length]);
-      claims.push({ ...common, id: `${file.path}:${a}`, kind: "version", rel: "=", lo: span.lo, hi: span.hi, raw: v[2], numStart: a, numEnd: a + v[2].length, explicitKey: `runtime.${rt}.min`, versionRuntime: rt });
+      claims.push({ ...common, id: `${file.path}:${a}`, kind: "version", rel: "=", lo: span.lo, hi: span.hi, raw: v[2], numStart: a, numEnd: a + v[2].length, explicitKey: `runtime.${rt}.min`, versionRuntime: rt, requirement: cls === "answer" || (statesRequirement(s, v, versions) && !/\d\.x\b/.test(file.path)) });
     }
     for (const m of mentions) {
       if (usedVersionSpans.some(([x, y]) => m.start >= x && m.start < y)) continue;
       const pos = toks.findIndex((t) => t.start >= m.end);
       const before = toks.filter((t) => t.end <= m.start).length;
       const nextTok = !m.unit && pos >= 0 ? toks[pos] : null;
-      const named = ticks.filter((t) => !t.plain && t.end <= m.start).pop();
-      const subject = named && STATES_VALUE.test(s.slice(named.end, m.start)) ? about(ownerOf(ticks, named, s, m)) : forName(ticks, s, m);
+      const named = ticks.filter((t) => !t.plain && t.end <= m.start && !/=/.test(s.slice(t.start, t.end))).pop();
+      if (named && /\bdefaults?\b/i.test(s.slice(named.end)) && mentions.filter((x) => x.start > named.end).length > 1 && !/\bdefaults?\b[^,;()]{0,16}$/i.test(s.slice(named.end, m.start)) && !ticks.some((t) => !t.plain && t !== named && t.start > named.end)) continue; // "an integer from 1 to 9, default 5": only the default is the value
+      const subject = named && STATES_VALUE.test(s.slice(named.end, m.start)) ? about(ownerOf(ticks, named, s, m)) : listItem(ticks, s, m) || forName(ticks, s, m);
       claims.push({
         ...common, nounAfter: nextTok && nextTok.start - m.end <= 2 ? nextTok.tok : null,
         id: `${file.path}:${sen.start + m.numStart}`, kind: m.kind, rel: m.rel, ...applyRel(m), claimLo: m.lo, claimHi: m.hi,
@@ -369,7 +395,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
         mentionPos: before, mentionNext: pos, inTick: !!m.inTick, figures: mentions.length, word: !!m.word, ...subject,
       });
     }
-    const rel = cls === "doc" || cls === "note" ? RELATION_RE.exec(s) : null;
+    const rel = (cls === "doc" || cls === "note") && /\b(?:must|should|shall|has to|have to|needs? to|always|never)\b|(?:^|\s)(?:<|<=|>|>=)\s/i.test(s) ? RELATION_RE.exec(s) : null;
     const arith = rel && rel[1].trim() && rel[4].trim() ? arithmeticRule(rel) : null;
     if (arith) {
       relations.push({ id: `${file.path}:${sen.start}:rule`, path: file.path, line: common.line, start: sen.start, end: sen.end, sentence: s, cls, weight, ...arith });
@@ -387,11 +413,11 @@ export function claimsFromSegment(seg, file, ctx = {}) {
       });
     }
     if (cat && !mentions.some((m) => m.inTick && m.start >= cat.index)) {
-      const value = cat[1];
+      const value = cat[1].replace(/^["']|["']$/g, "");
       const a = sen.start + cat.index + cat[0].lastIndexOf(value);
       const isKey = ticks.some((t) => t.name === value) && /[A-Z_]{3,}/.test(value) && value === value.toUpperCase();
       if (!isKey && !parseQuantity(value) && !/^(null|undefined|none|nil|true|false|yes|no)$/i.test(value)) {
-        const valueStart = cat.index + cat[0].lastIndexOf("`" + value);
+        const valueStart = cat.index + cat[0].lastIndexOf("`" + cat[1]);
         claims.push({
           ...common, id: `${file.path}:${a}`, kind: "enum", rel: "=", value, raw: value, numStart: a, numEnd: a + value.length,
           ticks: ticks.filter((t) => t.start !== valueStart), mentionPos: toks.filter((t) => t.end <= valueStart).length,
@@ -409,6 +435,12 @@ function about(tick) { return { ticks: [tick], toks: [...tick.tokens], subject: 
 function ownerOf(ticks, named, s, m) {
   const first = ticks.find((t) => !t.plain);
   return first && first !== named && /^\W*$/.test(s.slice(0, first.start)) && /^\s+is\b/.test(s.slice(first.end)) && /\(\s*defaults?\b[^()]*$/i.test(s.slice(0, m.start)) && /^`?\s*\)\s*\.?$/.test(s.slice(m.end)) ? first : named;
+}
+
+/** "`--http-listen-port`: address for metrics (default: 9090)": an option list item. */
+function listItem(ticks, s, m) {
+  const first = ticks.find((t) => !t.plain);
+  return first && first.end <= m.start && /^\W*$/.test(s.slice(0, first.start)) && /^\s*(?:[:—–-]|\()/.test(s.slice(first.end)) && /\bdefaults?\b(?:\s+(?:is|to|value|of))*\s*[:=]?\s*["'`(:]*$/i.test(s.slice(first.end, m.start)) ? about(first) : null;
 }
 
 /** "`3MB` for `per_stream_rate_limit` and `15MB` for `per_stream_rate_limit_burst`" */

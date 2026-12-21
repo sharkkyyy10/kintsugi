@@ -108,3 +108,45 @@ test("real drift that must stay flagged", () => {
   assert.deepEqual(loud({ "pkg/reader.go": "const fetchMaxBytes = 100_000_000 // 100MiB\n" }), ["contradicted@pkg/reader.go:1"], "loki: 100 MB is not 100 MiB");
   assert.deepEqual(loud({ "tools/gen/config.go": 'f.IntVar(&c.HTTPListenPort, "http-listen-port", 3100, "HTTP port")\n', "tools/gen/README.md": '- `--http-listen-port`: HTTP listen address (default: ":9090")\n' }), ["contradicted@tools/gen/README.md:1"], "loki stream-generator");
 });
+
+test("only a plain requirement is a requirement", () => {
+  const pkg = { "package.json": '{"engines":{"node":">=20.19"}}' };
+  for (const s of ["v3 (Apr 2019): 17x decrease in pkg size; requires Node.js 8.16+", "Piscina supports broadcast communication via BroadcastChannel(Node v18+).", "Node.js 17+: ECONNREFUSED issue with IPv6 and localhost", "From 0.6.1 onward, Node.js 12+ is required.", "msnodesqlv8 6 needs Node.js 18 or later.", "CI tests Node.js 18.x and Node.js 19.x.", "For this reason, Node version 16.14.0 or higher is now required."]) quiet({ ...pkg, "README.md": s + "\n" });
+  for (const s of ["Requires Node.js 12 or newer.", "Gunicorn requires Node.js 14 or newer.", "To start using it, install Node.js 18 or above.", "Works in browsers, Deno and Node.js 18+.", "Node.js version 14.x or newer"]) assert.deepEqual(loud({ ...pkg, "README.md": s + "\n" }), ["contradicted@README.md:1"], s);
+});
+
+test("a comment that explains a constant does not restate it", () => {
+  quiet({ "a.go": "const maxPointers = 126 // the root label is not a pointer, hence the -2 to exclude it\n" });
+  quiet({ "a.go": "// scram_iterations defaults to 4096; this ceiling is ~2500x that.\nconst maxScramIterations = 10000000\n" });
+  quiet({ "a.go": "// For 10k nodes this will give a max timeout of 120 seconds\nconst MaxTimeoutMult = 6\n" });
+  quiet({ "a.go": "const MaxBytesPerCycle = 5000000000 // 5 Gb\n" });
+});
+
+test("one class under two module paths, and escaped pipes in a cell (rq, agenda)", () => {
+  quiet({ "d.py": "DEFAULT_WORKER_CLASS = 'rq.Worker'\n", "README.md": "`worker_class`: defaults to `rq.worker.Worker`.\n" });
+  quiet({ "values.yaml": "strategy: trailing\n", "README.md": "| Option | Type | Default |\n|---|---|---|\n| `strategy` | `'trailing'` \\| `'leading'` | `'trailing'` |\n" });
+});
+
+test("histories, tooling folders and expressions are not claims", () => {
+  for (const p of ["docs/news/1.x.rst", "docs/whats_new.md", ".changeset/a.md", ".claude/skills/x/SKILL.md", ".c8rc.json", "tsconfig.json"]) assert.equal(classify(p).type, "skip", p);
+  quiet({ "a.go": "const MaxIdleConns = 100\n", "README.md": "The default `max_idle_conns` increases from `16` to `100`.\n" });
+  quiet({ "a.py": "FAILOVER_DELAY_SECONDS = 12\n", "README.md": "The wait (`failover_attempts` * `failover_delay`) defaults to 120 seconds.\n" });
+});
+
+test("a page named after a component is judged by that component (fiber middleware)", () => {
+  const mw = { "middleware/csrf/config.go": "var ConfigDefault = Config{\n\tIdleTimeout: 10 * time.Minute,\n}\n", "middleware/session/config.go": "var ConfigDefault = Config{\n\tIdleTimeout: 30 * time.Minute,\n}\n" };
+  quiet({ ...mw, "docs/middleware/session.md": "| Property | Default |\n|---|---|\n| IdleTimeout | `30 * time.Minute` |\n\nThe `IdleTimeout` (default 30 minutes) is a sliding window.\n" });
+  assert.deepEqual(loud({ ...mw, "docs/middleware/session.md": "The `IdleTimeout` (default 10 minutes) is a sliding window.\n" }), ["contradicted@docs/middleware/session.md:1"]);
+});
+
+test("offsets, status codes and shown arithmetic are not settings", () => {
+  quiet({ "s.py": "DEFAULT_BROWSER_WAIT_SECONDS = 25\n", "README.md": "The browser wait is clamped to 3 seconds below `--browser-wait`.\n" });
+  quiet({ "a.ts": "export const RETRY_AFTER = 30;\n", "README.md": "Past it, the retry after is `503` with `Retry-After`.\n" });
+  quiet({ "t.py": "SEEDS_PER_FAMILY = 24\n", "README.md": "Frozen splits: 24 seeds per family (72 instances).\n" });
+});
+
+test("a nested README speaks for the manifest beside it, and sample configs are examples", () => {
+  quiet({ "pkg/pyproject.toml": '[project]\nrequires-python = ">=3.11"\n', "pkg/router/README.md": "Requires Python 3.14 or later.\n" });
+  assert.deepEqual(loud({ "pkg/pyproject.toml": '[project]\nrequires-python = ">=3.11"\n', "pkg/README.md": "Requires Python 3.9 or later.\n" }), ["contradicted@pkg/README.md:1"]);
+  assert.equal(classify("sample_conf/config.json").reason, "example");
+});

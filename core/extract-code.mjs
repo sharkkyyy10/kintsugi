@@ -395,6 +395,7 @@ function isPublic(lang, name, line) {
 function buildFact(name, ev, raw, at, timeScales, extra = {}) {
   const kt = keyTokens(name);
   if (!kt.tokens.length || namesNothing(kt.tokens)) return null;
+  if (ev.kind === "number" && /^_?(?:bytes_?(?:per|in)_?)?(?:[kmgt]i?b|(?:kilo|mega|giga|kibi|mebi|gibi)bytes?|second|minute|hour|day|week)s?$/i.test(name)) return null; // MIB = 1048576 defines a unit
   if (ev.kind === "number" && !kt.unitHint && kt.tokens.some((t) => CODE_NAME.test(t))) return null;
   if ((ev.kind === "number" && (ev.value === 0 || ev.value === -1)) || (ev.kind === "time" && ev.seconds <= 0)) return null; // 0 and -1 mean "off", "auto" or "unlimited"
   const base = { key: name, tokens: kt.tokens, role: kt.role, raw, ...at, cls: "code", weight: weightOf("code"), isDefault: true, public: extra.public !== false };

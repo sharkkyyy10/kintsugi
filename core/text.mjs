@@ -89,12 +89,13 @@ export function splitIdentifier(name) {
  */
 export function keyTokens(name) {
   const parts = splitIdentifier(name);
+  const ratio = parts.includes("per"); // FILETIMES_PER_MILLISECOND counts, it does not last
   let unitHint = null;
   let role = null;
   const tokens = [];
   parts.forEach((p, i) => {
     const s = singularize(p);
-    if (i === parts.length - 1 && parts.length > 1 && NAME_UNITS[s] !== undefined && !(s === "s" && parts.length < 2)) {
+    if (i === parts.length - 1 && parts.length > 1 && !ratio && NAME_UNITS[s] !== undefined && !(s === "s" && parts.length < 2)) {
       unitHint = NAME_UNITS[s];
       return;
     }
