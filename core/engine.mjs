@@ -1,7 +1,7 @@
 // The engine: bind claims to quantities, decide, explain, repair. Pure.
 
 import { keyTokens, canon, isStop, sameName, coreName } from "./text.mjs";
-import { formatQuantity, formatVersion, tidy, VERSION_INF } from "./units.mjs";
+import { formatQuantity, formatVersion, tidy, VERSION_INF, lookupUnit } from "./units.mjs";
 import { overlaps, culprits, enumCulprits, negativeCycle, posterior } from "./solve.mjs";
 import { CODE_EXT } from "./extract-code.mjs";
 import { variables, dimension, decideRule, dimText } from "./interval.mjs";
@@ -210,6 +210,12 @@ function bindClaims(Q, files) {
         q = { qkey: k, tokens: [...kt.tokens].sort(), names: new Set([claim.explicitKey]), facts: [], claims: [], role: kt.role, kinds: new Set([claim.kind]), declared: true };
         Q.set(k, q);
         index();
+      }
+      // lever 6: a bare figure keyed to `read_timeout_ms` is milliseconds; keyed to `timeout`, any of the usual scales
+      if (!claim.unit && claim.kind === "number" && !claim.word && (qKind(q) === "time" || qKind(q) === "data")) {
+        const hint = keyTokens(claim.explicitKey).unitHint, u = hint && lookupUnit(hint, { compact: true });
+        if (u && u.kind === qKind(q)) Object.assign(claim, { kind: u.kind, lo: claim.lo * u.factor, hi: claim.hi * u.factor, claimLo: claim.claimLo * u.factor, claimHi: claim.claimHi * u.factor, unit: u, unitFromName: true, unitFromContext: true }); // the repair keeps a bare number in the name's unit
+        else if (!hint) Object.assign(claim, { kind: qKind(q), scales: qKind(q) === "time" ? [1, 1e-3, 60] : [1] });
       }
       const hidden = claim.cls === "table" && q.tokens.length === 1 && q.facts.length && q.facts.every((f) => f.public === false);
       if (!hidden && (kindsCompatible(claim, qKind(q)) || claim.scales)) { attach(q, claim, "explicit"); continue; }

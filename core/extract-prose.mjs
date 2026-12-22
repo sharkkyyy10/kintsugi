@@ -15,6 +15,7 @@ const NUMBER_WORDS = {
 const SKIP_SENTENCE = [
   /\b(used to|previously|formerly|was changed|were changed|changed from|no longer|deprecated|legacy|prior to|old default|in older versions|until v?\d|before v?\d)/i,
   /\b(e\.g\.|for example|for instance|such as|example:|you (?:can|may|could|might)|can be (?:set|configured|changed|increased|decreased|adjusted|overridden)|set (?:it|this|that|them) to|if you|consider|we (?:\w+ )?recommend|is recommended|try setting)/i,
+  /\b(?:if|when|unless)\s+(?:true|false|set|enabled|disabled|given|specified|provided|present)\b[^.]*\bdefaults?\b/i, // "bytes : bool — If true, … default unit_divisor to 1024"
   /^\W*(?:if|when|whenever|unless)\b[^,]{0,80},/i, // "If true, … default `unit_divisor` to 1024": a condition, not the default
   /^\s*(?:set|use|run|increase|decrease|raise|lower|reduce|change|scale|pass|specify|choose|pick|try)\b(?![^.]*\bdefaults? to\b)/i, // an instruction, not a statement ("Set size defaults to 100" is a statement)
   /(?!)/, // (kept so indices below stay stable)
@@ -326,9 +327,10 @@ function backtickIdents(sentence) {
   }
   // identifiers written in plain text: camelCase, PascalCase with an inner capital, UPPER_SNAKE
   const masked = sentence.replace(/`[^`]*`/g, (x) => " ".repeat(x.length));
-  for (const m of masked.matchAll(/\b([a-z]+[A-Z][A-Za-z0-9]*|[A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*|[A-Z][A-Z0-9]*_[A-Z0-9_]+)\b/g)) {
+  for (const m of masked.matchAll(/\b([a-z]+[A-Z][A-Za-z0-9]*|[A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*|[A-Z][A-Z0-9]*_[A-Z0-9_]+|[a-z][a-z0-9]*(?:_[a-z0-9]+)+)\b/g)) {
     if (/^(JavaScript|TypeScript|GitHub|GitLab|PostgreSQL|MySQL|MongoDB|NodeJS|WebSocket|WebSockets|OAuth|iOS|macOS|YouTube|LinkedIn|PayPal|OpenAPI|GraphQL|PowerShell|VSCode|IntelliJ|JetBrains|DevOps|NoSQL|SQLite|DynamoDB|BigQuery|CloudFlare|DigitalOcean|WordPress|JavaDoc|PyPI|npmJS)$/.test(m[1])) continue;
-    out.push({ name: m[1], start: m.index, end: m.index + m[1].length, tokens: keyTokens(m[1]).tokens, plain: true });
+    // snake_case and camelCase are unmistakably identifiers even without backticks ("**timeout_ms** (default: 30)")
+    out.push({ name: m[1], start: m.index, end: m.index + m[1].length, tokens: keyTokens(m[1]).tokens, role: keyTokens(m[1]).role, plain: true, ident: /_/.test(m[1]) && /[a-z]/.test(m[1]) || /^[a-z]+[A-Z]/.test(m[1]) });
   }
   return out;
 }
@@ -393,7 +395,7 @@ export function claimsFromSegment(seg, file, ctx = {}) {
       const pos = toks.findIndex((t) => t.start >= m.end);
       const before = toks.filter((t) => t.end <= m.start).length;
       const nextTok = !m.unit && pos >= 0 ? toks[pos] : null;
-      const named = ticks.filter((t) => !t.plain && t.end <= m.start && !/=/.test(s.slice(t.start, t.end))).pop();
+      const named = ticks.filter((t) => (!t.plain || t.ident) && t.end <= m.start && !/=/.test(s.slice(t.start, t.end))).pop();
       if (named && /\bdefaults?\b/i.test(s.slice(named.end)) && mentions.filter((x) => x.start > named.end).length > 1 && !/\bdefaults?\b[^,;()]{0,16}$/i.test(s.slice(named.end, m.start)) && !/^[^,;()]{0,12}\bby default\b/i.test(s.slice(m.end)) && !ticks.some((t) => !t.plain && t !== named && t.start > named.end)) continue; // "an integer from 1 to 9, default 5": only the default is the value
       const subject = named && STATES_VALUE.test(s.slice(named.end, m.start)) ? about(ownerOf(ticks, named, s, m)) : listItem(ticks, s, m) || forName(ticks, s, m);
       claims.push({
@@ -448,7 +450,7 @@ function ownerOf(ticks, named, s, m) {
 
 /** "`--http-listen-port`: address for metrics (default: 9090)": an option list item. */
 function listItem(ticks, s, m) {
-  const first = ticks.find((t) => !t.plain);
+  const first = ticks.find((t) => !t.plain || t.ident);
   return first && first.end <= m.start && /^\W*$/.test(s.slice(0, first.start)) && /^\s*(?:[:—–-]|\()/.test(s.slice(first.end)) && /\bdefaults?\b(?:\s+(?:is|to|value|of))*\s*[:=]?\s*["'`(:]*$/i.test(s.slice(first.end, m.start)) ? about(first) : null;
 }
 

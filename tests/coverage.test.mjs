@@ -98,3 +98,12 @@ test("labelling round: phrases, cut values, type tests, neighbours and condition
   quiet({ "pkg/market.ts": "export interface Q {\n  /** @default 7 */\n  days?: number;\n}\n", "pkg/chip.ts": "export function chip(days = 90) {}\n" });
   quiet({ "tqdm/std.py": "def tqdm(unit_divisor=1000):\n    pass\n", "README.rst": "If true, will count bytes, and default ``unit_scale`` to True, ``unit_divisor`` to 1024.\n" });
 });
+
+test("fix round: plain snake_case names state their defaults, and list-item conditions are conditions", () => {
+  const code = { "pkg/cfg.py": "def connect(read_timeout_ms=5000):\n    pass\n" };
+  const r = run({ ...code, "README.md": "- **read_timeout_ms** (default: 3000) — how long to wait for a reply.\n" });
+  assert.deepEqual(loud(r), ["contradicted@README.md:1"]);
+  assert.equal(r.diagnostics[0].fix.newText, "5000", "the repair writes the author's bare number, in milliseconds");
+  quiet({ ...code, "README.md": "- **read_timeout_ms** (default: 5000) — how long to wait for a reply.\n" });
+  quiet({ "tqdm/std.py": "def tqdm(unit_divisor=1000):\n    pass\n", "README.rst": "* bytes  : bool, optional\n    If true, will count bytes, and default ``unit_scale`` to True, ``unit_divisor`` to 1024.\n" });
+});
