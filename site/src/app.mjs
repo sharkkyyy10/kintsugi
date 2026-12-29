@@ -1,6 +1,6 @@
 import { extractFile, analyze, applyFixes, classify, mend, knownIdentifiersOf } from "./core/index.mjs";
 import { DEMO } from "./demo.mjs";
-import { seams, summary, crackItems, benchTable, benchLede, esc, mendHtml } from "./view.mjs";
+import { seams, summary, crackItems, benchTable, benchLede, esc, mendHtml, survivalSvg, survivalLede } from "./view.mjs";
 
 const $ = (id) => document.getElementById(id);
 let files = new Map(Object.entries(DEMO));
@@ -94,6 +94,9 @@ fetch("/data/bench.json").then((r) => (r.ok ? r.json() : null)).then((data) => {
   if (!data) { $("bench-lede").textContent = "The benchmark has not been published yet."; return; }
   $("bench-lede").textContent = benchLede(data);
   $("bench").innerHTML = benchTable(data);
+  const hl = data.totals && data.totals.halfLife;
+  $("halflife-lede").textContent = survivalLede(hl);
+  $("halflife").innerHTML = survivalSvg(hl);
 }).catch(() => { $("bench-lede").textContent = "The benchmark could not be loaded."; });
 
 run();

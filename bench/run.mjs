@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Benchmark: real repositories, three measurements, one JSON + Markdown report.
 //
-//   1. HEAD flags, scored against hand labels in bench/labels.json (precision).
+//   1. HEAD flags, scored against labels in bench/labels.json, made by reading each cited file (precision).
 //   2. Mutation recall: change one documented value in code/config and see whether the docs
 //      that restated it get flagged. Compared with a raw-number baseline (a doc figure is "fine"
 //      if the same literal appears in any code or config file), the approach of number auditors.

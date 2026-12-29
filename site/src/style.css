@@ -106,3 +106,5 @@ footer { padding-top: 3rem; padding-bottom: 4rem; color: var(--ink-soft); }
 .mended .anat { font: .9rem/1.45 var(--sans); color: var(--ink-soft); padding-left: 1.1rem; }
 .mended .anat li { margin: .25rem 0; }
 .mended .phantom code { background: var(--slip); }
+
+.km-fig svg{width:100%;max-width:640px;height:auto}.km-fig text{font-size:11px;fill:currentColor;opacity:.7}.km{stroke:#c8a24a;stroke-width:2.5}

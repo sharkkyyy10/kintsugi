@@ -1,5 +1,9 @@
 # Kintsugi
 
+Live demo: https://kintsugi.shantpaulchanditala.workers.dev
+
+![kintsugi](https://kintsugi.shantpaulchanditala.workers.dev/badge?repo=sharkkyyy10/kintsugi)
+
 Your docs make promises about your code. Kintsugi finds the ones that broke, names the commit that broke them, and writes the repair.
 
 ```text

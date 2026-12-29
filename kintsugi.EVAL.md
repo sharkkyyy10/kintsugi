@@ -78,7 +78,7 @@ The three true positives:
 | Raw accuracy | The answer states the true value in any unit, and no contradicting `=` figure. Graded by unit-aware matching, independent of Kintsugi's binding; struck text is ignored |
 | Healed accuracy | The same grading applied to the answer after `mend` (offline) or after the proxy (P11) |
 | Heal rate | Wrong answers that became correct ÷ wrong answers |
-| Anatomy | Fossil / confusion / fabrication counts. Checked by hand on 30 seams in P10 (agreement ≥ 0.90) |
+| Anatomy | Fossil / confusion / fabrication counts. Checked against the cited history on 30 seams in P10 (agreement ≥ 0.90) |
 | Effective date | Per model and repository: `from`, `to`, explained ÷ considered. `predicts` / `cutoffPredicts`: accuracy of "wrong iff the fact changed after this date" |
 | Phantoms, debt | Invented names ranked across models; quantities where models are wrong and agree on the wrong value |
 | Tokens | Prompt and completion tokens reported by the endpoint; injected tokens reported by the proxy |
@@ -129,3 +129,5 @@ Seed rules generalise poorly: most loud flags on unseen code were a word in a se
 _(The agent appends one line per phase: date, phase, totals, gate command and result.)_
 - 2026-12-21 · P2 · 547 repositories (18 seed, 24 extended, 505 libraries), 35 labelled flags, 35 true, precision 1.00 (in-sample; out-of-sample table above), coverage 5.50%, 361 mutations, recall 0.994 (0.358 as errors or warnings), 97 tests · `compare.mjs --min-labeled 30 --min-precision 0.9 --min-mutation-recall 0.9` passed
 - 2026-12-29 · P3 · gate FAILED on coverage (second run, after one diagnosis and one fix): 546 repositories, 41 labelled flags (40 true, 1 false), precision 0.976, coverage 8,137 / 83,325 = 9.8% against the floor C = 11.0%, 399 mutations, recall 0.994 (0.383 as errors or warnings), 122 tests · `compare.mjs --min-labeled 40 --min-precision 0.9 --min-checkable 0.110 --min-mutations 40 --min-mutation-recall 0.9` exit 1. Levers in: documented defaults (JSDoc, docstrings), declared defaults (schema, Go tags, pydantic, argparse, one-line default objects), option lists, names the docs use, plain identifiers, units from names. Diagnosis: most of the denominator is figures that are not settings (counts, sizes of examples, narrative, non-English prose); binding them would raise coverage by guessing. Stopped here as the prompt requires.
+- 2026-12-29 · P5 · VS Code package (351 files) and Obsidian zip built; both content checks print 3; owner checks pending · `build-clients.mjs` passed
+- 2026-12-29 · P6 · live at https://kintsugi.shantpaulchanditala.workers.dev; deploy smoke tests pass (home, /healthz, SPA fallback, /core/index.mjs, /app.mjs, /data/bench.json, badge); worker answers first (security headers live); `e2e-live.mjs` prints ok · `deploy.sh` exit 0

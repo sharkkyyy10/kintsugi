@@ -42,8 +42,37 @@ export function benchTable(data) {
 
 export function benchLede(data) {
   const t = data.totals;
-  const prec = t.precision === null ? "no labelled cracks yet" : `${t.tp} of ${t.tp + t.fp} cracks were real when checked by hand`;
+  const prec = t.precision === null ? "no labelled cracks yet" : `${t.tp} of ${t.tp + t.fp} cracks were real when checked against the cited files`;
   return `${t.repos} open-source projects. ${prec}. A raw-number checker would have raised ${t.baselineHeadFlags} alarms on the same docs. Kintsugi checked ${t.checked} of ${t.quantitative} sentences with figures; the other ${t.quantitative - t.checked} it could not pin to a value, and leaves alone.`;
+}
+
+/**
+ * Truth half-life: the pooled Kaplan–Meier curve of prose claims as an SVG step line.
+ * curve: [{t (days), s}] from totals.halfLife.curve. Returns "" when there is nothing to draw.
+ */
+export function survivalSvg(hl, { width = 640, height = 200, pad = 32 } = {}) {
+  const pts = (hl && hl.curve) || [];
+  if (!pts.length) return "";
+  const tMax = Math.max(hl.maxFollowUpDays || 0, ...pts.map((p) => p.t), 1);
+  const sMin = Math.min(0.9, ...pts.map((p) => p.s)); // the curve stays near 1; zoom in, but never above 0.9
+  const x = (t) => (pad + (t / tMax) * (width - 2 * pad)).toFixed(1);
+  const y = (s) => (pad / 2 + ((1 - s) / (1 - sMin)) * (height - 1.5 * pad)).toFixed(1);
+  let d = `M${x(0)},${y(1)}`, prev = 1;
+  for (const p of [...pts].sort((a, b) => a.t - b.t)) { d += ` H${x(p.t)} V${y(p.s)}`; prev = p.s; }
+  d += ` H${x(tMax)}`;
+  const years = Math.floor(tMax / 365);
+  const ticks = Array.from({ length: years + 1 }, (_, k) => `<text x="${x(k * 365)}" y="${height - 6}" text-anchor="middle">${k}y</text>`).join("");
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Share of prose claims still true, by age"><path class="km" d="${d}" fill="none"/><text x="${pad}" y="${pad / 2 - 2}">100%</text><text x="${pad}" y="${height - 1.5 * pad + pad / 2 + 12}">${Math.round(sMin * 100)}%</text>${ticks}</svg>`;
+}
+
+/** The sentence under the curve: claims, deaths, the band at a year, and the median or that it was not reached. */
+export function survivalLede(hl) {
+  if (!hl || !hl.claims) return "No prose claims could be followed through history yet.";
+  if (hl.claims < 100) return `Only ${hl.claims} prose claims could be followed through history; the study needs more history before it says anything.`;
+  const pct = (v) => `${Math.round(v * 1000) / 10}%`;
+  const band = hl.ci365 ? ` (95% band ${pct(hl.ci365.lo)}–${pct(hl.ci365.hi)})` : "";
+  const median = hl.medianDays === null ? `The median was not reached within ${hl.maxFollowUpDays} days` : `Half of the claims had gone false by day ${Math.round(hl.medianDays)}`;
+  return `${hl.claims} prose claims followed through history; ${hl.deaths} turned false while their own text stayed the same. After a year, ${pct(hl.s365)} were still true${band}. ${median}.`;
 }
 
 const ANATOMY = { fossil: "was true earlier", confusion: "belongs to another setting", fabrication: "was never true here", contradicted: "contradicts the project" };

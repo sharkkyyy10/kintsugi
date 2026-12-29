@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import worker, { badge, badgeSvg } from "../worker/index.js";
-import { seams, summary, crackItems, benchTable, benchLede } from "../site/src/view.mjs";
+import { seams, summary, crackItems, benchTable, benchLede, survivalSvg, survivalLede } from "../site/src/view.mjs";
 import { DEMO } from "../site/src/demo.mjs";
 import { extractFile, analyze } from "../core/index.mjs";
 
@@ -29,6 +29,17 @@ test("benchmark rendering", () => {
   const data = { totals: { repos: 2, tp: 3, fp: 0, precision: 1, baselineHeadFlags: 40, checked: 5, quantitative: 50 }, results: [{ repo: "x", facts: 3, checked: 2, quantitative: 9, flags: 1, baselineHeadFlags: 4 }] };
   assert.match(benchTable(data), /<td>x<\/td>/);
   assert.match(benchLede(data), /3 of 3 cracks were real/);
+});
+
+test("truth half-life: a step line through every death, and an honest sentence", () => {
+  const hl = { claims: 120, deaths: 2, medianDays: null, s365: 0.98, ci365: { lo: 0.95, hi: 1 }, maxFollowUpDays: 730, curve: [{ t: 100, s: 0.99 }, { t: 400, s: 0.97 }] };
+  const svg = survivalSvg(hl, { width: 640, height: 200, pad: 32 });
+  const d = /<path class="km" d="([^"]+)"/.exec(svg)[1];
+  assert.match(d, /^M32\.0,16\.0 H\d+\.\d V\d+\.\d H\d+\.\d V\d+\.\d H608\.0$/, "starts at 100%, steps at each death, runs to the end of follow-up");
+  assert.equal((d.match(/V/g) || []).length, 2);
+  assert.match(survivalLede(hl), /120 prose claims .* 2 turned false .* 98% were still true \(95% band 95%–100%\)\. The median was not reached within 730 days\./);
+  assert.match(survivalLede({ ...hl, claims: 40 }), /Only 40 prose claims .* needs more history/);
+  assert.equal(survivalSvg({ curve: [] }), "");
 });
 
 test("worker: health, badges, security headers, SPA fallback", async () => {
