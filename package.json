@@ -1,6 +1,6 @@
 {
   "name": "kintsugi",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Find the cracks between your docs, configs and code, date them, and repair them.",
   "type": "module",
   "license": "MIT",
