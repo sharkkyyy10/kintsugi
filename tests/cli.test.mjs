@@ -126,3 +126,9 @@ test("heal --no-ledger keeps no fracture memory and inoculates nobody (for clean
     assert.equal(seen[1].messages.length, 1, "the second request carries no inoculation note");
   } finally { child.kill(); up.close(); }
 });
+
+test("review 3: --flag=false means false", () => {
+  const dir = repoWithHistory([{ date: "2024-01-01T00:00:00Z", message: "init", files: { "a.py": "MAX_RETRIES = 3\n" } }]); dirs.push(dir);
+  assert.equal(run(["regressions", dir, "--experimental=false"]).status, 2);
+  assert.equal(run(["regressions", dir, "--experimental=true"]).status, 0);
+});

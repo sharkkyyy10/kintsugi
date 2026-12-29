@@ -49,6 +49,8 @@ test("kill tests are shown exactly as recorded, negative results included", () =
   const html = killTestsHtml({ tests: [{ name: "A", phase: "P1", outcome: "pass", measured: "3 < 4" }, { name: "B", phase: "P2", outcome: "negative", measured: "none" }] });
   assert.match(html, /<li class="kt pass"><strong>A<\/strong> <span class="n">P1 · passed<\/span><br>3 &lt; 4<\/li>/);
   assert.match(html, /class="kt neg"><strong>B<\/strong> <span class="n">P2 · negative result/);
+  assert.match(killTestsHtml({ tests: [{ name: "C", phase: "P3", outcome: "inconclusive", measured: "n=2" }] }), /P3 · inconclusive/, "an unknown outcome is shown as written, not as negative");
+  assert.equal(killTestsHtml(null), "");
   const recorded = JSON.parse(readFileSync(join(ROOT, "bench", "killtests.json"), "utf8"));
   assert.ok(recorded.tests.every((t) => ["pass", "negative"].includes(t.outcome) && t.measured));
 });

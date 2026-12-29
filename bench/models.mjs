@@ -74,19 +74,24 @@ export async function ask(model, prompt) {
   if (key) headers.authorization = `Bearer ${key}`;
   const res = await fetch(`${model.url.replace(/\/$/, "")}/chat/completions`, { method: "POST", headers, body: JSON.stringify({ ...(model.extra || {}), model: model.model, temperature: 0, messages: [{ role: "user", content: prompt }] }), signal: AbortSignal.timeout(Number(process.env.KINTSUGI_ASK_TIMEOUT_MS || 180000)) }); // a stuck request fails this question, not the run
   if (!res.ok) throw new Error(`${model.name}: HTTP ${res.status}`);
-  if ((model.extra || {}).stream) { // "?stream=true": read the event stream, as a chat client would (splice-and-resume needs it)
+  if ((model.extra || {}).stream && /text\/event-stream/.test(res.headers.get("content-type") || "")) { // "?stream=true": read the stream as a chat client would
     let text = "", buf = "";
     const dec = new TextDecoder();
+    const event = (block) => {
+      const data = block.split("\n").filter((l) => l.startsWith("data:")).map((l) => l.slice(5).replace(/^ /, "")).join("\n");
+      if (!data || data.trim() === "[DONE]") return;
+      const j = JSON.parse(data); // a malformed event fails this question loudly instead of shortening its answer
+      if (j.error) throw new Error(`${model.name}: ${j.error.message || JSON.stringify(j.error)}`);
+      const d = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+      if (d) text += d;
+    };
     for await (const chunk of res.body) {
-      buf += dec.decode(chunk, { stream: true });
+      buf = (buf + dec.decode(chunk, { stream: true })).replace(/\r\n?/g, "\n");
       let i;
-      while ((i = buf.indexOf("\n\n")) >= 0) {
-        const data = buf.slice(0, i).split("\n").filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join("");
-        buf = buf.slice(i + 2);
-        if (!data || data === "[DONE]") continue;
-        try { const d = JSON.parse(data).choices?.[0]?.delta?.content; if (d) text += d; } catch { /* a comment or keep-alive line */ }
-      }
+      while ((i = buf.indexOf("\n\n")) >= 0) { event(buf.slice(0, i)); buf = buf.slice(i + 2); }
     }
+    buf = (buf + dec.decode()).replace(/\r\n?/g, "\n");
+    if (buf.trim()) event(buf); // a last event with no blank line after it
     return { text, usage: null, ms: Date.now() - t0 };
   }
   const j = await res.json();

@@ -41,7 +41,7 @@ export function takeSentences(buf) {
   return [out, buf.slice(cut)];
 }
 
-/** p50 and p95 of the healing time per checked sentence, in milliseconds (nearest rank). */
+/** p50 and p95 of the healing time per checked text (a sentence on a stream, a whole answer otherwise), in milliseconds (nearest rank). */
 export function timingOf(ms) {
   if (!ms.length) return { n: 0, p50: 0, p95: 0 };
   const s = [...ms].sort((a, b) => a - b), at = (q) => s[Math.min(s.length - 1, Math.ceil(q * s.length) - 1)];

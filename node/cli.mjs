@@ -40,14 +40,16 @@ usage: kintsugi <command> [path] [options]
   version | help
 `;
 
+const BOOLEAN_FLAGS = ["write", "staged", "json", "no-color", "quiet", "clean", "no-history", "experimental", "no-ledger"];
+
 function parseArgs(argv) {
   const args = { _: [], flags: {} };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith("--")) {
       const [k, v] = a.slice(2).split("=");
-      if (v !== undefined) args.flags[k] = v;
-      else if (["write", "staged", "json", "no-color", "quiet", "clean", "no-history", "experimental", "no-ledger"].includes(k)) args.flags[k] = true;
+      if (v !== undefined) args.flags[k] = BOOLEAN_FLAGS.includes(k) ? !/^(false|0|no|off)$/i.test(v) : v; // --no-ledger=false means false
+      else if (BOOLEAN_FLAGS.includes(k)) args.flags[k] = true;
       else args.flags[k] = argv[++i];
     } else args._.push(a);
   }

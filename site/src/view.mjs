@@ -96,7 +96,8 @@ export function expectHtml(data) {
 
 /** Kill tests with their outcome, exactly as recorded in bench/killtests.json. */
 export function killTestsHtml(data) {
-  const items = (data.tests || []).map((t) => `<li class="kt ${t.outcome === "pass" ? "pass" : "neg"}"><strong>${esc(t.name)}</strong> <span class="n">${esc(t.phase)} · ${t.outcome === "pass" ? "passed" : "negative result"}</span><br>${esc(t.measured)}</li>`).join("");
+  const word = { pass: "passed", negative: "negative result" };
+  const items = ((data && data.tests) || []).map((t) => `<li class="kt ${t.outcome === "pass" ? "pass" : "neg"}"><strong>${esc(t.name)}</strong> <span class="n">${esc(t.phase)} · ${esc(word[t.outcome] || t.outcome || "no outcome recorded")}</span><br>${esc(t.measured)}</li>`).join("");
   return items ? `<ul class="kts">${items}</ul>` : "";
 }
 

@@ -79,3 +79,20 @@ test("model client can read an event stream, so splicing proxies are measured as
     assert.equal((await ask(m, "q")).text, "The TTL is 15 minutes.");
   } finally { srv.close(); }
 });
+
+test("review 3: event streams with CRLF, a last event without a blank line, and error events", async () => {
+  const { createServer } = await import("node:http");
+  const { ask } = await import("../bench/models.mjs");
+  const bodies = [
+    `data: ${JSON.stringify({ choices: [{ delta: { content: "4" } }] })}\r\n\r\ndata: ${JSON.stringify({ choices: [{ delta: { content: "2" } }] })}`,
+    `data: ${JSON.stringify({ error: { message: "model not found" } })}\n\n`,
+  ];
+  let k = 0;
+  const srv = createServer((req, res) => { res.writeHead(200, { "content-type": "text/event-stream" }); res.end(bodies[k++]); });
+  await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
+  try {
+    const [m] = parseModels(`s=http://127.0.0.1:${srv.address().port}/v1#x?stream=true`);
+    assert.equal((await ask(m, "q")).text, "42");
+    await assert.rejects(ask(m, "q"), /model not found/);
+  } finally { srv.close(); }
+});

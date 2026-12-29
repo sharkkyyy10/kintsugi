@@ -71,3 +71,18 @@ test("browser extension: a public repository is read through GitHub only, docs f
   assert.ok(asked.every((u) => u.startsWith("https://api.github.com/") || u.startsWith("https://raw.githubusercontent.com/")));
   await assert.rejects(readRepository("not a repo", { fetchImpl: fake }), /owner\/name/);
 });
+
+test("review 3: repository names, empty repositories, branch names with slashes, unchanged trees", async () => {
+  const { readRepository } = await import("../clients/browser/src/project.mjs");
+  const urls = [];
+  const fake = (tree, status = 200) => async (u) => { urls.push(u); if (u.endsWith("/repos/acme/tool")) return { ok: true, json: async () => ({ default_branch: "release/v1" }) }; if (u.includes("/git/trees/")) return { ok: status === 200, status, json: async () => tree }; return { ok: true, text: async () => "x" }; };
+  const p = await readRepository("https://github.com/acme/tool.git/", { fetchImpl: fake({ sha: "s1", tree: [{ type: "blob", path: "README.md", size: 1 }] }) });
+  assert.equal(p.repo, "acme/tool");
+  assert.ok(urls.some((u) => u.includes("/acme/tool/release/v1/README.md")), "a slash in a branch name stays a path separator");
+  for (const bad of ["acme/..", "../..", "./x"]) await assert.rejects(readRepository(bad, { fetchImpl: fake({}) }), /owner\/name/);
+  await assert.rejects(readRepository("acme/tool", { fetchImpl: fake({}, 409) }), /empty/);
+  urls.length = 0;
+  const again = await readRepository("acme/tool", { fetchImpl: fake({ sha: "s1", tree: [] }), previous: p });
+  assert.equal(again, p, "an unchanged tree is not read again");
+  assert.ok(!urls.some((u) => u.startsWith("https://raw.githubusercontent.com/")));
+});
