@@ -94,6 +94,12 @@ export function expectHtml(data) {
   return `<h3>Names models invent</h3>${ph ? `<ol>${ph}</ol>` : "<p>None in this run.</p>"}<h3>Values models get wrong the same way</h3>${debt ? `<ol>${debt}</ol>` : "<p>None in this run.</p>"}`;
 }
 
+/** Kill tests with their outcome, exactly as recorded in bench/killtests.json. */
+export function killTestsHtml(data) {
+  const items = (data.tests || []).map((t) => `<li class="kt ${t.outcome === "pass" ? "pass" : "neg"}"><strong>${esc(t.name)}</strong> <span class="n">${esc(t.phase)} · ${t.outcome === "pass" ? "passed" : "negative result"}</span><br>${esc(t.measured)}</li>`).join("");
+  return items ? `<ul class="kts">${items}</ul>` : "";
+}
+
 const ANATOMY = { fossil: "was true earlier", confusion: "belongs to another setting", fabrication: "was never true here", contradicted: "contradicts the project" };
 
 /** A mended answer as HTML: struck original, gold repair, and where each truth came from. */

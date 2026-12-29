@@ -1,0 +1,9 @@
+{
+  "note": "Each kill test ends in a pass or a published negative result. Numbers as measured; details in kintsugi.EVAL.md.",
+  "tests": [
+    { "name": "Crack anatomy is right", "phase": "P10", "outcome": "pass", "measured": "Agreement on 30 sampled seams: 27/30 by the literal rule, 30/30 read as a maintainer would (the 3 differences are coincidental values in unrelated settings)." },
+    { "name": "Knowledge date beats the published cutoff", "phase": "P12", "outcome": "negative", "measured": "Not shown: no (model, repository) pair had the 10 changed facts the test needs (the most was 4), and only one of the three models publishes a cutoff." },
+    { "name": "World-speed memory", "phase": "P13", "outcome": "pass", "measured": "Fewest stale facts at all three budgets: 310 / 244 / 151 against 315 / 248 / 164 for age decay and fixed TTL (5,175 replayed lookups)." },
+    { "name": "Reverse repair", "phase": "P14", "outcome": "negative", "measured": "No candidates on the 42-repository extended corpus; the command is experimental." }
+  ]
+}

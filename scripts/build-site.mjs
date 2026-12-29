@@ -21,4 +21,6 @@ if (existsSync(models)) {
   summary.sizes = existsSync(sizesFile) ? JSON.parse(readFileSync(sizesFile, "utf8")) : {};
   writeFileSync(join(DIST, "data", "models.json"), JSON.stringify(summary) + "\n");
 }
+const kill = join(ROOT, "bench", "killtests.json");
+if (existsSync(kill)) copyFileSync(kill, join(DIST, "data", "killtests.json"));
 console.log(`site built: ${DIST}`);

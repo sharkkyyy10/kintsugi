@@ -1,11 +1,11 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import worker, { badge, badgeSvg } from "../worker/index.js";
-import { seams, summary, crackItems, benchTable, benchLede, survivalSvg, survivalLede, modelsTable, expectHtml, modelLabel } from "../site/src/view.mjs";
+import { seams, summary, crackItems, benchTable, benchLede, survivalSvg, survivalLede, modelsTable, expectHtml, modelLabel, killTestsHtml } from "../site/src/view.mjs";
 import { DEMO } from "../site/src/demo.mjs";
 import { extractFile, analyze } from "../core/index.mjs";
 
@@ -43,6 +43,14 @@ test("model results name no model: a letter and a size only", () => {
   assert.match(ex, /SESSION_TTL<\/code> <span class="n">2 of 2 answers wrong, 100% of them saying 30 minutes/);
   assert.doesNotMatch(ex, /<code>Z</);
   assert.equal(modelLabel(2, {}, "x"), "model C");
+});
+
+test("kill tests are shown exactly as recorded, negative results included", () => {
+  const html = killTestsHtml({ tests: [{ name: "A", phase: "P1", outcome: "pass", measured: "3 < 4" }, { name: "B", phase: "P2", outcome: "negative", measured: "none" }] });
+  assert.match(html, /<li class="kt pass"><strong>A<\/strong> <span class="n">P1 · passed<\/span><br>3 &lt; 4<\/li>/);
+  assert.match(html, /class="kt neg"><strong>B<\/strong> <span class="n">P2 · negative result/);
+  const recorded = JSON.parse(readFileSync(join(ROOT, "bench", "killtests.json"), "utf8"));
+  assert.ok(recorded.tests.every((t) => ["pass", "negative"].includes(t.outcome) && t.measured));
 });
 
 test("truth half-life: a step line through every death, and an honest sentence", () => {
