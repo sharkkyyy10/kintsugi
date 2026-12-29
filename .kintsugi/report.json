@@ -1,39 +1,22 @@
 {
   "tool": "kintsugi",
   "version": "1.0.0",
-  "generatedAt": "2026-12-29T12:40:59.810Z",
+  "generatedAt": "2026-12-29T12:43:59.438Z",
   "root": "kintsugi",
-  "cracks": 2,
+  "cracks": 0,
   "errors": 0,
-  "truth": 0.3333333333333333,
+  "truth": 1,
   "coverage": {
     "files": 51,
-    "sentences": 677,
-    "quantitative": 59,
-    "claims": 106,
-    "bound": 9,
-    "checked": 3,
-    "flagged": 2,
+    "sentences": 675,
+    "quantitative": 57,
+    "claims": 104,
+    "bound": 7,
+    "checked": 1,
+    "flagged": 0,
     "facts": 34,
-    "checkable": 0.05084745762711865
+    "checkable": 0.017543859649122806
   },
   "gaps": 13,
-  "diagnostics": [
-    {
-      "path": "core/extract-defaults.mjs",
-      "line": 4,
-      "severity": "info",
-      "code": "contradicted",
-      "message": "Says 50 min, but timeout is 30 s / 500 min (core/extract-code.mjs:290, core/extract-defaults.mjs:108).",
-      "pWrong": 0.580175
-    },
-    {
-      "path": "core/extract-defaults.mjs",
-      "line": 72,
-      "severity": "info",
-      "code": "contradicted",
-      "message": "Says 50 min, but timeout is 30 s / 500 min (core/extract-code.mjs:290, core/extract-defaults.mjs:108).",
-      "pWrong": 0.580175
-    }
-  ]
+  "diagnostics": []
 }

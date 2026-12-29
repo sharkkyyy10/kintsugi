@@ -1,7 +1,7 @@
 // Defaults written down next to the thing they describe. Pure.
 //
 //   claims  a doc comment that states the default of a named option: JSDoc "@default 10000" above a property,
-//           "@param {number} [opts.timeout=3000]", Python ":param timeout: … (default: 30)", Google style
+//           "@param {number} [opts.timeout=…]", Python ":param timeout: … (default: 30)", Google style
 //           "timeout (int): … Defaults to 30.", NumPy style "timeout : int, default 30".
 //   facts   a default the code declares: JSON Schema / OpenAPI "default" beside a property, Go struct tags
 //           default:"30s" and envDefault:"30s", pydantic Field(default=30), dataclass field(default=30),
@@ -69,7 +69,7 @@ export function documentedDefaults(file, lang) {
       const d = new RegExp(String.raw`@default(?:Value)?\s+` + VALUE).exec(m[1]);
       if (d) push(claim(file, m[2], d[1], m.index + 3 + d.index + d[0].lastIndexOf(d[1])));
     }
-    // @param {number} [options.timeout=3000]
+    // @param {number} [options.timeout=…]
     for (const m of t.matchAll(/@param\s+(?:\{[^}\n]*\}\s*)?\[([A-Za-z_$][\w$.]*)\s*=\s*([^\]]+?)\s*\]/g)) {
       const name = m[1].split(".").pop();
       push(claim(file, name, m[2].replace(/^["'`]|["'`]$/g, ""), m.index + m[0].lastIndexOf(m[2]), { documentedDefault: "function" })); // a @param belongs to its function
