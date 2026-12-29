@@ -91,13 +91,13 @@ Its context tool returns one verified value per quantity, never two that disagre
 
 ## The mathematics
 
-Each of these is implemented in `core/`, tested against an independent brute-force answer in `tests/math.test.mjs`, and measured on the 18 pinned repositories in `bench/`.
+Each of these is implemented in `core/`, tested against an independent brute-force answer in `tests/math.test.mjs`, and measured on the pinned repositories in `bench/`.
 
 | Question | Method | Measured |
 |---|---|---|
 | Which source is wrong, and how sure? | Log-odds weights from measured competence (Nitzan–Paroush); exact posterior over the elementary cells of the value line. The maximum-weight stabbing region is the MAP estimate. | Docs right 11/14, comments 15/16 at HEAD; P(wrong) agrees with brute-force Bayes in 300 random cases |
-| How fast do docs really rot? | Aalen–Johansen cumulative incidence, with “edited” as a competing risk to “drifted” | 2-year rot 5.0%, not the 9.8% that 1 − Kaplan–Meier claims; 62 of 97 claims were edited before anything else happened |
-| Which memories to re-check? | Beta posterior of P(value changes \| file touched), shrunk to its kind; P(stale) = 1 − ∏(β+j)/(α+β+j); greedy top-B is optimal | Stale facts served at a 10% budget: 191, vs 209 (file hash), 237 (forgetting curve), 237 (TTL). Wins at 5% and 20% too, using no future data |
+| How fast do docs really rot? | Aalen–Johansen cumulative incidence, with “edited” as a competing risk to “drifted” | On 546 repositories (up to 2,000 commits each): 8,028 claims followed, 2,822 edited before anything else happened; 2-year rot 3.6%, not the 4.9% that 1 − Kaplan–Meier claims (on the 18 seed repositories: 5.0% vs 9.8%) |
+| Which memories to re-check? | World-speed memory: certain while the source blob is unchanged, re-checked by measured hazard. Also tested: a Beta posterior of P(value changes \| file touched), whose greedy top-B is optimal under its own model | 5,175 replayed lookups on the 18 seed repositories. Stale facts served at 5% / 10% / 20% re-check budgets: world-speed 310 / 244 / 151, against 315 / 248 / 164 for both age decay and fixed TTL (1.6%, 1.6% and 7.9% fewer). The posterior policy served 330 / 269 / 177: it lost at every budget and over-predicted staleness (527 predicted, 420 observed). Negative result, kept as measured |
 | Does a documented formula hold? | Interval arithmetic: exact when every name occurs once (Moore), branch-and-bound otherwise; units type-checked as an abelian group | Proves `x − x < 0.5` on [0, 1], where naive intervals fail; refuses `timeout + retries` as a unit error |
 | When did a model last see the project? | Profile likelihood over snapshot time with the model's accuracy profiled out | A date plus a support interval that widens honestly with noisy answers |
 | Do errors snowball? | Branching process over checkable sentences: ρ = p₁ − p₀, expected cascade 1/(1 − ρ), arrest = (p₁ − p_H)/(p₁ − p₀) | Live in the proxy; offline in `bench/models.mjs` |
@@ -107,6 +107,8 @@ Each of these is implemented in `core/`, tested against an independent brute-for
 Put `<!-- kintsugi:ignore -->` before a paragraph, `<!-- kintsugi:ignore-file -->` anywhere in a file, or `kintsugi:ignore` in a code comment. `<!-- kintsugi: SESSION_TTL -->` binds the next sentence to a named value.
 
 ## Limits
+
+World-speed memory's certainty needs provenance: each memory stores the path and git blob it came from. That stored provenance is the advantage being measured, not a free lunch.
 
 Kintsugi checks figures, units, versions and named values. Probabilities assume sources err independently. Copies of one sentence in several files are not independent, so P(wrong) is an upper bound on certainty there. It leaves alone any sentence it cannot pin to a quantity, and every report says how many that was. Changelogs, translations, tests and examples are skipped.
 

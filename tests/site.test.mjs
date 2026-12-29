@@ -91,6 +91,10 @@ test("browser: playground finds, repairs and clears the cracks", { skip: !chrome
     await page.goto("http://127.0.0.1:8798/", { waitUntil: "networkidle0" });
     assert.match(await page.$eval("#summary", (e) => e.textContent), /7 cracks/);
     assert.equal(await page.$$eval("#mirror mark.crack", (m) => m.length) > 0, true);
+    // the truth half-life section draws the published curve and states its numbers
+    await page.waitForFunction(() => document.querySelector("#halflife path.km") && !/Loading/.test(document.getElementById("halflife-lede").textContent));
+    assert.match(await page.$eval("#halflife-lede", (e) => e.textContent), /prose claims followed through history; \d+ turned false/);
+    assert.match(await page.$eval("#halflife path.km", (e) => e.getAttribute("d")), /^M[\d.]+,[\d.]+( H[\d.]+ V[\d.]+)+ H[\d.]+$/);
     await page.click("#repair");
     await page.waitForFunction(() => /^1 crack/.test(document.getElementById("summary").textContent));
     await page.click("#reset");
