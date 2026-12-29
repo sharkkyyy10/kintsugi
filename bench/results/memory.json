@@ -1,37 +1,38 @@
 {
   "budgets": {
     "0.05": {
-      "asks": 4798,
-      "staleIfNever": 368,
-      "world": 269,
-      "decay": 284,
-      "ttl": 284,
-      "bayes": 259,
-      "oracle": 169,
-      "brier": 0.061802972109008834,
-      "expectedStale": 397.2143992546126
+      "asks": 5175,
+      "staleIfNever": 420,
+      "world": 310,
+      "decay": 315,
+      "ttl": 315,
+      "bayes": 330,
+      "oracle": 207,
+      "brier": 0.07914504837023162,
+      "expectedStale": 526.6509945032041
     },
     "0.10": {
-      "asks": 4798,
-      "staleIfNever": 368,
-      "world": 209,
-      "decay": 237,
-      "ttl": 237,
-      "bayes": 191,
-      "oracle": 56,
-      "brier": 0.061802972109008834,
-      "expectedStale": 397.2143992546126
+      "asks": 5175,
+      "staleIfNever": 420,
+      "world": 244,
+      "decay": 248,
+      "ttl": 248,
+      "bayes": 269,
+      "oracle": 90,
+      "brier": 0.07914504837023162,
+      "expectedStale": 526.6509945032041
     },
     "0.20": {
-      "asks": 4798,
-      "staleIfNever": 368,
-      "world": 123,
-      "decay": 156,
-      "ttl": 156,
-      "bayes": 108,
-      "oracle": 0,
-      "brier": 0.061802972109008834,
-      "expectedStale": 397.2143992546126
+      "asks": 5175,
+      "staleIfNever": 420,
+      "world": 151,
+      "decay": 164,
+      "ttl": 164,
+      "bayes": 177,
+      "oracle": 16,
+      "brier": 0.07914504837023162,
+      "expectedStale": 526.6509945032041
     }
-  }
+  },
+  "repos": 18
 }

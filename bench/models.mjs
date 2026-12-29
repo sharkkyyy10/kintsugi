@@ -72,7 +72,7 @@ async function ask(model, prompt) {
   const headers = { "content-type": "application/json" };
   const key = process.env[`KINTSUGI_MODEL_KEY_${model.name.toUpperCase().replace(/[^A-Z0-9]/g, "_")}`];
   if (key) headers.authorization = `Bearer ${key}`;
-  const res = await fetch(`${model.url.replace(/\/$/, "")}/chat/completions`, { method: "POST", headers, body: JSON.stringify({ model: model.model, temperature: 0, messages: [{ role: "user", content: prompt }] }), signal: AbortSignal.timeout(Number(process.env.KINTSUGI_ASK_TIMEOUT_MS || 180000)) }); // a stuck request fails this question, not the run
+  const res = await fetch(`${model.url.replace(/\/$/, "")}/chat/completions`, { method: "POST", headers, body: JSON.stringify({ ...(model.extra || {}), model: model.model, temperature: 0, messages: [{ role: "user", content: prompt }] }), signal: AbortSignal.timeout(Number(process.env.KINTSUGI_ASK_TIMEOUT_MS || 180000)) }); // a stuck request fails this question, not the run
   if (!res.ok) throw new Error(`${model.name}: HTTP ${res.status}`);
   const j = await res.json();
   return { text: (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "", usage: j.usage || null, ms: Date.now() - t0 };
@@ -82,7 +82,10 @@ export function parseModels(spec) {
   return String(spec || "").split(",").filter(Boolean).map((s) => {
     const m = /^([^=]+)=(.+)#(.+)$/.exec(s.trim());
     if (!m) throw new Error(`bad model spec "${s}" (expected name=baseUrl#model)`);
-    return { name: m[1], url: m[2], model: m[3] };
+    // "m3=http://…/v1#model?reasoning_effort=none": request fields after "?" go into every request for that model
+    const [model, query] = m[3].split("?");
+    const extra = Object.fromEntries(new URLSearchParams(query || ""));
+    return { name: m[1], url: m[2], model, ...(query ? { extra } : {}) };
   });
 }
 

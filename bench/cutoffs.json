@@ -1,0 +1,8 @@
+{
+  "m1": "2023-12-01",
+  "_sources": {
+    "m1": "Model card: \"The pretraining data has a cutoff of December 2023.\"",
+    "m2": "No training cutoff is published on the model card or in the technical report; left out of the cutoff comparison.",
+    "m3": "No training cutoff is published on the model card; left out of the cutoff comparison."
+  }
+}

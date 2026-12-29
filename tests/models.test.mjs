@@ -41,6 +41,7 @@ test("grading is independent of the engine's binding", () => {
   assert.equal(grade("I don't know.", q).answered, false);
   assert.equal(grade("It is ~~30 minutes~~ **15 minutes**.", q).correct, true, "struck figures do not count");
   assert.deepEqual(parseModels("a=http://x/v1#m1,b=http://y/v1#m2").map((m) => m.model), ["m1", "m2"]);
+  assert.deepEqual(parseModels("c=http://z/v1#q:latest?reasoning_effort=none")[0], { name: "c", url: "http://z/v1", model: "q:latest", extra: { reasoning_effort: "none" } });
 });
 
 test("benchmark: stale model is dated, fossils counted, healing measured", async () => {
