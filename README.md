@@ -108,6 +108,8 @@ Put `<!-- kintsugi:ignore -->` before a paragraph, `<!-- kintsugi:ignore-file --
 
 ## Limits
 
+Knowledge date: not shown to beat published cutoffs. Measured on three local models over 42 repositories: no (model, repository) pair had the 10 changed facts the test needs (the most was 4), and only one model publishes a cutoff. `kintsugi knows` still dates a model's picture of a project, without that claim.
+
 World-speed memory's certainty needs provenance: each memory stores the path and git blob it came from. That stored provenance is the advantage being measured, not a free lunch.
 
 Kintsugi checks figures, units, versions and named values. Probabilities assume sources err independently. Copies of one sentence in several files are not independent, so P(wrong) is an upper bound on certainty there. It leaves alone any sentence it cannot pin to a quantity, and every report says how many that was. Changelogs, translations, tests and examples are skipped.
