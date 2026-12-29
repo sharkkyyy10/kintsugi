@@ -106,3 +106,23 @@ test("regressions stays behind --experimental until it is shown to work", () => 
   assert.match(no.stderr + no.stdout, /experimental/);
   assert.equal(run(["regressions", dir, "--experimental"]).status, 0);
 });
+
+test("heal --no-ledger keeps no fracture memory and inoculates nobody (for clean measurements)", async () => {
+  const { createServer } = await import("node:http");
+  const { spawn } = await import("node:child_process");
+  const dir = repoWithHistory([{ date: "2024-01-01T00:00:00Z", message: "init", files: { "src/a.ts": "export const SESSION_TTL_SECONDS = 900;\n" } }]); dirs.push(dir);
+  const seen = [];
+  const up = createServer(async (req, res) => { let b = ""; for await (const c of req) b += c; seen.push(JSON.parse(b)); res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify({ choices: [{ message: { role: "assistant", content: "The session TTL is 30 minutes." } }] })); });
+  await new Promise((ok) => up.listen(0, "127.0.0.1", ok));
+  const port = 18000 + Math.floor(Math.random() * 1000);
+  const child = spawn(process.execPath, [BIN, "heal", dir, "--upstream", `http://127.0.0.1:${up.address().port}`, "--protocol", "chat", "--no-ledger", "--no-history", "--port", String(port)], { stdio: "ignore" });
+  try {
+    for (let i = 0; i < 50; i++) { try { if ((await fetch(`http://127.0.0.1:${port}/kintsugi/health`)).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 100)); }
+    for (let k = 0; k < 2; k++) {
+      const r = await (await fetch(`http://127.0.0.1:${port}/v1/chat/completions`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ model: "m", messages: [{ role: "user", content: "What is the session TTL?" }] }) })).json();
+      assert.equal(r.kintsugi.seams.length, 1, "still mends");
+    }
+    assert.ok(!existsSync(join(dir, ".git", "kintsugi", "ledger.json")), "no ledger written");
+    assert.equal(seen[1].messages.length, 1, "the second request carries no inoculation note");
+  } finally { child.kill(); up.close(); }
+});

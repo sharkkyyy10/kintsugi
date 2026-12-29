@@ -47,7 +47,7 @@ function parseArgs(argv) {
     if (a.startsWith("--")) {
       const [k, v] = a.slice(2).split("=");
       if (v !== undefined) args.flags[k] = v;
-      else if (["write", "staged", "json", "no-color", "quiet", "clean", "no-history", "experimental"].includes(k)) args.flags[k] = true;
+      else if (["write", "staged", "json", "no-color", "quiet", "clean", "no-history", "experimental", "no-ledger"].includes(k)) args.flags[k] = true;
       else args.flags[k] = argv[++i];
     } else args._.push(a);
   }
@@ -376,13 +376,13 @@ export async function main(argv, io = { out: (s) => process.stdout.write(s + "\n
         const root = resolve(args._[1] || ".");
         const ws = new Workspace(root).load();
         const upstream = args.flags.upstream || process.env.KINTSUGI_UPSTREAM;
-        if (!upstream) throw usage("usage: kintsugi heal [path] --upstream https://api.example.com --protocol chat|messages [--prefill none|messages|vllm] [--port 8788]");
+        if (!upstream) throw usage("usage: kintsugi heal [path] --upstream https://api.example.com --protocol chat|messages [--prefill none|messages|vllm] [--port 8788] [--no-ledger]");
         const provider = PROTOCOL_ALIASES[String(args.flags.protocol || "chat").toLowerCase()];
         if (!provider) throw usage(`--protocol must be one of ${Object.keys(PROTOCOL_ALIASES).join(", ")} (chat = /v1/chat/completions, messages = /v1/messages)`);
         const history = isRepo(root) && !args.flags["no-history"] ? factHistory(chronofold(repoTop(root), { max: 400 })) : null;
         const server = createHealer({
           base: ws.extracted(), blobs: ws.blobs(), history, known: knownIdentifiersOf([...ws.texts()].map(([path, t]) => ({ path, text: t }))),
-          ledger: Ledger.open(root), upstream, provider, prefill: args.flags.prefill || (provider === "messages" ? "messages" : "none"),
+          ledger: args.flags["no-ledger"] ? null : Ledger.open(root), upstream, provider, prefill: args.flags.prefill || (provider === "messages" ? "messages" : "none"),
           style: args.flags.clean ? "clean" : "gold",
         });
         const port = Number(args.flags.port) || 8788;
