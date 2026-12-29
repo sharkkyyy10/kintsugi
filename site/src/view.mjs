@@ -30,7 +30,7 @@ export function summary(result) {
 }
 
 export function crackItems(result) {
-  return result.diagnostics.map((d, i) => `<li class="${esc(d.severity)}"><button class="loc" type="button" data-i="${i}">${esc(d.path)}:${d.line + 1}</button> ${esc(d.message)}${d.pWrong != null ? ` <span class="odds" title="Exact posterior from every source, weighted by how often that kind of source is right">P(wrong) ${esc(pctOdds(d.pWrong))}</span>` : ""}${d.fix ? `<span class="fix">Repair: “${esc(d.fix.newText)}”</span>` : ""}</li>`).join("");
+  return result.diagnostics.map((d, i) => `<li class="${esc(d.severity)}"><button class="loc" type="button" data-i="${i}">${esc(d.path)}:${d.line + 1}</button> ${esc(d.message)}${d.pWrong != null ? ` <span class="odds" title="A score from every source, weighted by how often that kind of source is right. Not yet shown to be a calibrated probability: see “The odds” below.">wrong-score ${esc(pctOdds(d.pWrong))}</span>` : ""}${d.fix ? `<span class="fix">Repair: “${esc(d.fix.newText)}”</span>` : ""}</li>`).join("");
 }
 
 export function benchTable(data) {
@@ -99,6 +99,23 @@ export function killTestsHtml(data) {
   const word = { pass: "passed", negative: "negative result" };
   const items = ((data && data.tests) || []).map((t) => `<li class="kt ${t.outcome === "pass" ? "pass" : "neg"}"><strong>${esc(t.name)}</strong> <span class="n">${esc(t.phase)} · ${esc(word[t.outcome] || t.outcome || "no outcome recorded")}</span><br>${esc(t.measured)}</li>`).join("");
   return items ? `<ul class="kts">${items}</ul>` : "";
+}
+
+/** "The odds": competing risks, memory re-checks and calibration, from committed result files only. */
+export function oddsHtml({ bench, memory, calibration }) {
+  const pct = (x, d = 1) => (x == null ? "n/a" : `${(x * 100).toFixed(d)}%`);
+  const parts = [];
+  const cr = bench && bench.totals && bench.totals.competingRisks;
+  if (cr && cr.at && cr.at["730"]) parts.push(`<p>Docs rot slower than naive survival analysis says. Of ${bench.totals.halfLife ? bench.totals.halfLife.claims : "the"} prose claims followed, ${cr.edits} were edited before anything else happened. Counting editing as a competing way out, ${pct(cr.at["365"].drift)} went false within a year and ${pct(cr.at["730"].drift)} within two; naive 1 − Kaplan–Meier says ${pct(cr.at["365"].naiveDrift)} and ${pct(cr.at["730"].naiveDrift)}.</p>`);
+  if (memory && memory.budgets) {
+    const rows = Object.entries(memory.budgets).map(([b, t]) => `<tr><td>${pct(Number(b), 0)}</td><td class="num">${t.world}</td><td class="num">${t.decay}</td><td class="num">${t.ttl}</td><td class="num">${t.bayes}</td><td class="num">${t.oracle}</td></tr>`).join("");
+    parts.push(`<p>Which memories to re-check, on ${Object.values(memory.budgets)[0].asks} replayed lookups: stale facts served at each re-check budget.</p><div class="tablewrap"><table><thead><tr><th>Budget</th><th class="num">World-speed</th><th class="num">Age decay</th><th class="num">Fixed TTL</th><th class="num">Posterior</th><th class="num">Oracle floor</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+  }
+  if (calibration && calibration.n) {
+    const bins = (calibration.table || []).map((b) => `<li>scores ${pct(b.lo, 0)}–${pct(b.hi, 0)}: ${b.n} cracks, average score ${pct(b.meanP, 0)}, ${pct(b.observed, 0)} real</li>`).join("");
+    parts.push(`<p>The wrong-score is the exact posterior under its model. On the ${calibration.n} labelled cracks that carry one, it averaged ${pct(calibration.meanP)} while ${pct(calibration.precision)} were real (Brier ${calibration.brier.toFixed(3)}). That is too few to call it a calibrated probability, so it is shown as a score.</p>${bins ? `<ul>${bins}</ul>` : ""}`);
+  }
+  return parts.join("");
 }
 
 const ANATOMY = { fossil: "was true earlier", confusion: "belongs to another setting", fabrication: "was never true here", contradicted: "contradicts the project" };

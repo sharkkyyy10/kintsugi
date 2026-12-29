@@ -21,6 +21,7 @@ if (existsSync(models)) {
   summary.sizes = existsSync(sizesFile) ? JSON.parse(readFileSync(sizesFile, "utf8")) : {};
   writeFileSync(join(DIST, "data", "models.json"), JSON.stringify(summary) + "\n");
 }
+for (const f of ["memory.json", "calibration.json"]) { const p = join(ROOT, "bench", "results", f); if (existsSync(p)) copyFileSync(p, join(DIST, "data", f)); }
 const kill = join(ROOT, "bench", "killtests.json");
 if (existsSync(kill)) copyFileSync(kill, join(DIST, "data", "killtests.json"));
 console.log(`site built: ${DIST}`);

@@ -30,6 +30,24 @@
       "phase": "P14",
       "outcome": "negative",
       "measured": "No candidates on the 42-repository extended corpus; the command is experimental."
+    },
+    {
+      "name": "The odds are honest",
+      "phase": "P18",
+      "outcome": "negative",
+      "measured": "Only 23 labelled cracks carry a probability (40 needed). On those, the average score was 89.4% and 95.7% were real (Brier 0.060). Refitting the competences made it worse and was not kept, so the site calls it a score."
+    },
+    {
+      "name": "Splicing arrests snowballing",
+      "phase": "P18",
+      "outcome": "negative",
+      "measured": "No measurable snowballing on these models and prompts: after a clean sentence 66.7% [35\u201388] cracked, after a crack 85.3% [70\u201394]; the intervals overlap. After a splice 86.4% [67\u201395], so splicing did not lower it."
+    },
+    {
+      "name": "Posterior re-check policy beats world-speed memory",
+      "phase": "P18",
+      "outcome": "negative",
+      "measured": "It served more stale facts at every budget: 330 / 269 / 177 against 310 / 244 / 151, and over-predicted staleness (527 predicted, 420 seen)."
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "n": 23,
+  "meanP": 0.8935135026376652,
+  "precision": 0.9565217391304348,
+  "gap": 0.06300823649276965,
+  "brier": 0.06044723117322058,
+  "table": [
+    {
+      "lo": 0.8,
+      "hi": 1,
+      "n": 20,
+      "meanP": 0.927540528033315,
+      "observed": 0.95
+    }
+  ],
+  "counts": {
+    "doc": {
+      "right": 74,
+      "wrong": 15
+    },
+    "comment": {
+      "right": 142,
+      "wrong": 3
+    },
+    "table": {
+      "right": 251,
+      "wrong": 4
+    },
+    "note": {
+      "right": 24,
+      "wrong": 0
+    }
+  },
+  "flags": 23,
+  "refit": {
+    "n": 20,
+    "meanP": 0.88,
+    "precision": 0.95,
+    "gap": 0.07,
+    "brier": 0.0741,
+    "kept": false,
+    "why": "the refit dropped 3 real cracks in option tables and widened the gap; the published competences were kept"
+  }
+}

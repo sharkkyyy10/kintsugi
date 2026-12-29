@@ -22,7 +22,7 @@ It reads code, config, manifests, Markdown, LaTeX, reStructuredText, code commen
 ## What it checks
 
 - **Values with units, across files.** `SESSION_TTL_MS = 15 * 60 * 1000`, `ttl: 15m` and “sessions last 15 minutes” are one quantity. Duration constructors from Go, Rust, Java, C#, Kotlin and Python are evaluated; a bare number is read in the unit that explains the docs.
-- **Which side is wrong, with odds.** Every source is weighted by how often that kind of source is right, measured on real repositories. Every crack comes with the exact probability that the flagged sentence is the wrong one (`P(wrong) 95%`).
+- **Which side is wrong, with odds.** Every source is weighted by how often that kind of source is right, measured on real repositories. Every crack comes with a score for how likely the flagged sentence is the wrong one (`P(wrong) 95%` in the command line). It is the exact posterior under the stated model, but it has not yet been shown to be calibrated on enough labelled cracks, so the site calls it a score.
 - **Runtime versions.** README requirements against `engines`, `requires-python`, `go.mod` and `rust-version`; CI matrices, Dockerfiles and `.nvmrc` against the declared minimum.
 - **Rules you wrote down.** “The request timeout must be shorter than the session TTL” and “`READ_TIMEOUT` × `MAX_RETRIES` must be less than `REQUEST_DEADLINE_MS`” are checked against the real values, with units. Put rules you want enforced in `.kintsugi/rules.md`.
 - **History.** One pass over git history dates every false sentence and says whether it went stale or was wrong when written.
@@ -97,12 +97,12 @@ Each of these is implemented in `core/`, tested against an independent brute-for
 
 | Question | Method | Measured |
 |---|---|---|
-| Which source is wrong, and how sure? | Log-odds weights from measured competence (Nitzan–Paroush); exact posterior over the elementary cells of the value line. The maximum-weight stabbing region is the MAP estimate. | Docs right 11/14, comments 15/16 at HEAD; P(wrong) agrees with brute-force Bayes in 300 random cases |
+| Which source is wrong, and how sure? | Log-odds weights from measured competence (Nitzan–Paroush); exact posterior over the elementary cells of the value line. The maximum-weight stabbing region is the MAP estimate. | P(wrong) agrees with brute-force Bayes in 300 random cases. Calibration on the 23 labelled cracks that carry it: mean 89.4% against 95.7% real (gap 6.3%, Brier 0.060); the test needs 40, so it is reported as a score. A refit of the competences from 513 labelled and confirmed claims made it worse (gap 7.0%, 3 real cracks lost) and was not kept |
 | How fast do docs really rot? | Aalen–Johansen cumulative incidence, with “edited” as a competing risk to “drifted” | On 546 repositories (up to 2,000 commits each): 8,028 claims followed, 2,822 edited before anything else happened; 2-year rot 3.6%, not the 4.9% that 1 − Kaplan–Meier claims (on the 18 seed repositories: 5.0% vs 9.8%) |
 | Which memories to re-check? | World-speed memory: certain while the source blob is unchanged, re-checked by measured hazard. Also tested: a Beta posterior of P(value changes \| file touched), whose greedy top-B is optimal under its own model | 5,175 replayed lookups on the 18 seed repositories. Stale facts served at 5% / 10% / 20% re-check budgets: world-speed 310 / 244 / 151, against 315 / 248 / 164 for both age decay and fixed TTL (1.6%, 1.6% and 7.9% fewer). The posterior policy served 330 / 269 / 177: it lost at every budget and over-predicted staleness (527 predicted, 420 observed). Negative result, kept as measured |
 | Does a documented formula hold? | Interval arithmetic: exact when every name occurs once (Moore), branch-and-bound otherwise; units type-checked as an abelian group | Proves `x − x < 0.5` on [0, 1], where naive intervals fail; refuses `timeout + retries` as a unit error |
 | When did a model last see the project? | Profile likelihood over snapshot time with the model's accuracy profiled out | A date plus a support interval that widens honestly with noisy answers |
-| Do errors snowball? | Branching process over checkable sentences: ρ = p₁ − p₀, expected cascade 1/(1 − ρ), arrest = (p₁ − p_H)/(p₁ − p₀) | Live in the proxy; offline in `bench/models.mjs` |
+| Do errors snowball? | Branching process over checkable sentences: ρ = p₁ − p₀, expected cascade 1/(1 − ρ), arrest = (p₁ − p_H)/(p₁ − p₀) | Streamed through the proxy on 10 projects. Model C: p₀ 66.7% [35–88], p₁ 85.3% [70–94], so no measurable snowballing (the intervals overlap); after a splice 86.4% [67–95], so splicing did not measurably arrest cracks (arrest −0.06). Model A gave too few chained sentences to measure. Negative results |
 
 ## Silencing
 
@@ -114,7 +114,7 @@ Knowledge date: not shown to beat published cutoffs. Measured on three local mod
 
 World-speed memory's certainty needs provenance: each memory stores the path and git blob it came from. That stored provenance is the advantage being measured, not a free lunch.
 
-Kintsugi checks figures, units, versions and named values. Probabilities assume sources err independently. Copies of one sentence in several files are not independent, so P(wrong) is an upper bound on certainty there. It leaves alone any sentence it cannot pin to a quantity, and every report says how many that was. Changelogs, translations, tests and examples are skipped.
+Kintsugi checks figures, units, versions and named values. Scores assume sources err independently; a sentence copied into several files counts once. It leaves alone any sentence it cannot pin to a quantity, and every report says how many that was. Changelogs, translations, tests and examples are skipped.
 
 ## Development
 

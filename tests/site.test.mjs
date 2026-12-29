@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import worker, { badge, badgeSvg } from "../worker/index.js";
-import { seams, summary, crackItems, benchTable, benchLede, survivalSvg, survivalLede, modelsTable, expectHtml, modelLabel, killTestsHtml } from "../site/src/view.mjs";
+import { seams, summary, crackItems, benchTable, benchLede, survivalSvg, survivalLede, modelsTable, expectHtml, modelLabel, killTestsHtml, oddsHtml } from "../site/src/view.mjs";
 import { DEMO } from "../site/src/demo.mjs";
 import { extractFile, analyze } from "../core/index.mjs";
 
@@ -53,6 +53,18 @@ test("kill tests are shown exactly as recorded, negative results included", () =
   assert.equal(killTestsHtml(null), "");
   const recorded = JSON.parse(readFileSync(join(ROOT, "bench", "killtests.json"), "utf8"));
   assert.ok(recorded.tests.every((t) => ["pass", "negative"].includes(t.outcome) && t.measured));
+});
+
+test("the odds come only from the result files", () => {
+  const html = oddsHtml({
+    bench: { totals: { halfLife: { claims: 8028 }, competingRisks: { edits: 2822, at: { 365: { drift: 0.0258, naiveDrift: 0.031 }, 730: { drift: 0.0359, naiveDrift: 0.0489 } } } } },
+    memory: { budgets: { "0.05": { asks: 5175, world: 310, decay: 315, ttl: 315, bayes: 330, oracle: 207 } } },
+    calibration: { n: 23, meanP: 0.894, precision: 0.957, brier: 0.0604, table: [{ lo: 0.8, hi: 1, n: 20, meanP: 0.928, observed: 0.95 }] },
+  });
+  assert.match(html, /8028 prose claims .* 2822 were edited .* 2\.6% went false within a year and 3\.6% within two; naive 1 − Kaplan–Meier says 3\.1% and 4\.9%/);
+  assert.match(html, /<td>5%<\/td><td class="num">310<\/td><td class="num">315<\/td><td class="num">315<\/td><td class="num">330<\/td><td class="num">207<\/td>/);
+  assert.match(html, /23 labelled cracks .* averaged 89\.4% while 95\.7% were real \(Brier 0\.060\)\. That is too few/);
+  assert.equal(oddsHtml({}), "");
 });
 
 test("truth half-life: a step line through every death, and an honest sentence", () => {

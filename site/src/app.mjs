@@ -1,6 +1,6 @@
 import { extractFile, analyze, applyFixes, classify, mend, knownIdentifiersOf } from "./core/index.mjs";
 import { DEMO } from "./demo.mjs";
-import { seams, summary, crackItems, benchTable, benchLede, esc, mendHtml, survivalSvg, survivalLede, modelsTable, expectHtml, killTestsHtml } from "./view.mjs";
+import { seams, summary, crackItems, benchTable, benchLede, esc, mendHtml, survivalSvg, survivalLede, modelsTable, expectHtml, killTestsHtml, oddsHtml } from "./view.mjs";
 
 const $ = (id) => document.getElementById(id);
 let files = new Map(Object.entries(DEMO));
@@ -106,6 +106,8 @@ fetch("/data/models.json").then((r) => (r.ok ? r.json() : null)).then((data) => 
   $("models").innerHTML = modelsTable(data, data.sizes);
   $("expect").innerHTML = expectHtml(data);
 }).catch(() => {});
+Promise.all(["bench", "memory", "calibration"].map((n) => fetch(`/data/${n}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+  .then(([bench, memory, calibration]) => { $("odds").innerHTML = oddsHtml({ bench, memory, calibration }) || "<p>Not published yet.</p>"; });
 fetch("/data/killtests.json").then((r) => (r.ok ? r.json() : null)).then((data) => { if (data) $("killtests").innerHTML = killTestsHtml(data); }).catch(() => {});
 
 run();
