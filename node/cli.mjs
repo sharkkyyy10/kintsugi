@@ -11,6 +11,7 @@ import { mend, knownIdentifiersOf } from "../core/mend.mjs";
 import { effectiveDate } from "../core/knowers.mjs";
 import { factHistory } from "./history.mjs";
 import { probableRegressions } from "./reverse.mjs";
+import { lineage } from "./lineage.mjs";
 import { Ledger } from "./ledger.mjs";
 import { extractFile } from "../core/extract.mjs";
 import { analyze } from "../core/engine.mjs";
@@ -34,6 +35,7 @@ usage: kintsugi <command> [path] [options]
   mend <answer|-> [path] repair an AI answer in gold, with the anatomy of each crack   --json --clean
   knows <answers…> [--repo path]  when a model's picture of the project was taken (effective date)
   regressions [path] --experimental   values that probably changed by accident (unproven: see kintsugi.EVAL.md)
+  lineage [path] --experimental   lines one commit moved together and that have since come apart   --max N --json
   demand <models.json>   names models invent (phantom demand) and values they all get wrong (expectation debt)
   heal [path]            healing proxy for any model   --upstream URL --protocol chat|messages|openai|anthropic|ollama|vllm … --prefill none|messages|vllm --port N
   lsp | mcp              language server / MCP server on stdio
@@ -152,7 +154,7 @@ export const PROTOCOL_ALIASES = {
 export async function main(argv, io = { out: (s) => process.stdout.write(s + "\n"), err: (s) => process.stderr.write(s + "\n") }) {
   const args = parseArgs(argv);
   let cmd = args._[0] || "check";
-  if (!["check", "fix", "why", "history", "halflife", "coverage", "gaps", "pack", "graph", "report", "hook", "lsp", "mcp", "version", "help", "mend", "knows", "regressions", "heal", "demand"].includes(cmd)) {
+  if (!["check", "fix", "why", "history", "halflife", "coverage", "gaps", "pack", "graph", "report", "hook", "lsp", "mcp", "version", "help", "mend", "knows", "regressions", "lineage", "heal", "demand"].includes(cmd)) {
     if (existsSync(cmd)) { args._.unshift("check"); cmd = "check"; } else { io.err(HELP); return 2; }
   }
   const out = [];
@@ -355,6 +357,22 @@ export async function main(argv, io = { out: (s) => process.stdout.write(s + "\n
           out.push(dim(`      held for ${g.stableDays} days; changed in ${g.changedIn.sha.slice(0, 7)} “${g.changedIn.subject}”, which never mentions it; ${g.witnesses.length} source${g.witnesses.length === 1 ? "" : "s"} still say ${g.was}`));
           if (g.fix) out.push(dim(`      fix: restore ${g.fix.newText}`));
         }
+        flush();
+        return 0;
+      }
+      case "lineage": {
+        if (!args.flags.experimental) throw usage("lineage is experimental: its hints come from history alone (see kintsugi.EVAL.md). Run it with --experimental.");
+        const root = resolve(args._[1] || ".");
+        if (!isRepo(root)) throw usage("lineage needs a git repository");
+        const l = await lineage(repoTop(root), { max: Number(args.flags.max) || 5000 });
+        if (args.flags.json) { out.push(JSON.stringify(l, null, 2)); flush(); return 0; }
+        for (const a of l.apart) {
+          const [left, moved] = a.behind === "doc" ? [a.doc, a.code] : [a.code, a.doc];
+          out.push(`${yellow("left behind?")} ${gold(`${left.path}:${left.line + 1}`)}  still ${left.value}, but ${moved.path}:${moved.line + 1} is ${moved.value} now`);
+          out.push(dim(`      ${left.text.slice(0, 160)}`));
+          out.push(dim(`      commit ${a.tied.commit.slice(0, 7)} moved both to ${a.tied.value} together`));
+        }
+        out.push(dim(`${l.apart.length} left behind · ${l.agree} of ${l.alive} pairs tied by history still agree`));
         flush();
         return 0;
       }

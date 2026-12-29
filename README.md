@@ -69,6 +69,7 @@ Agents get the same healing over MCP: `kintsugi_mend` checks a draft before it i
 | `kintsugi heal` | Healing proxy for any model (chat or messages protocol) |
 | `kintsugi knows <answers…>` | When a model's picture of the project was taken |
 | `kintsugi regressions --experimental` | Values that probably changed by accident (unproven) |
+| `kintsugi lineage --experimental` | Doc and code lines that one commit moved together and that have since come apart: links proved by history, no name needed |
 | `kintsugi lsp` / `kintsugi mcp` | Language server / MCP server on stdio |
 
 ## Editors and agents

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-29",
+  "truth": "a commit that moves the same figure in one doc line and one code line proves the link; a code line that keeps the old figure in that commit is a decoy",
+  "linker": {
+    "judges": 3,
+    "explore": { "repositories": 546, "pairs": 102, "decoys": 267, "tries": [
+      { "name": "mean log-odds", "right": 3, "accepted": 3, "truePairs": 58 },
+      { "name": "fused, 95% calibration target", "right": 11, "accepted": 12, "truePairs": 58 },
+      { "name": "fused, 90% calibration target", "right": 32, "accepted": 34, "truePairs": 58 } ] },
+    "frozenOnFresh": { "repositories": 510, "repositoriesWithPairs": 60, "pairs": 138, "decoys": 266, "right": 59, "accepted": 63, "precision": 0.937, "precision95": [0.848, 0.975], "recall": 0.428, "recall95": [0.348, 0.511],
+      "onlyLinesWithDecoys": { "lines": 78, "right": 41, "accepted": 45 }, "truePartnerRemoved": { "candidates": 266, "wronglyLinked": 12 } }
+  },
+  "birthCertificates": { "repositories": 546, "candidates": 649, "heldAtBirth": 195, "flags": 8, "right": 4, "neededFlags": 15, "neededPrecision": 0.8, "passed": false },
+  "lineageCommand": { "explore": { "repositories": 546, "pairsAlive": 154, "hints": 5, "right": 5 }, "fresh": { "repositories": 510, "pairsAlive": 137, "hints": 3, "right": 2 } }
+}
