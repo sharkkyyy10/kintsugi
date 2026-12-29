@@ -1,0 +1,15 @@
+{
+  "files": {
+    "docs/README.md": "# Project X\n\n## Runtime Requirements\n\nThis project requires Node.js 18 or later to run.\n",
+    "src/package.json": "{\n  \"name\": \"project-x\",\n  \"engines\": {\n    \"node\": \">=16.0.0\"\n  }\n}\n"
+  },
+  "expect": [
+    {
+      "path": "docs/README.md",
+      "line": 5,
+      "code": "contradicted"
+    }
+  ],
+  "status": "known-miss",
+  "note": "README requires Node.js 18 but engines.node allows 16."
+}

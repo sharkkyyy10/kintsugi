@@ -1,0 +1,8 @@
+{
+  "files": {
+    "src/constants.js": "module.exports = { timeout: 5000, retries: 3 };",
+    "docs/changelog.md": "## v1.2.0\n\n- Increased timeout to 10 seconds.\n- Reduced retries to 2."
+  },
+  "expect": [],
+  "note": "A changelog records history, not the present."
+}

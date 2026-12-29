@@ -1,0 +1,7 @@
+{
+  "files": {
+    "src/config/app.json": "{\"version\": \"2.1.0\", \"mode\": \"production\"}",
+    "docs/release-notes.md": "# Release Notes v2.1.0\n\nThis release updates the app to version 2.1.0 and switches the mode to production.\n\n**Note**: The previous version 2.0.0 was in development mode."
+  },
+  "expect": []
+}

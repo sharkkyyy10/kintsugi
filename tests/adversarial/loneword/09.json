@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/FAQ.md": "# FAQ\n\n**Q: Why is my `port` not working?**\nA: Ensure no other service is using that `port`.\n\n**Q: What is the default `timeout`?**\nA: It is 30 seconds. For milliseconds, multiply by 1000.",
+    "src/utils.js": "// Utility helpers\nconst DEFAULT_TIMEOUT = 30000; // milliseconds\nconst DEFAULT_PORT = 8080;\n\nmodule.exports = { DEFAULT_TIMEOUT, DEFAULT_PORT };"
+  },
+  "expect": [],
+  "note": "30 seconds and 30000 ms agree."
+}

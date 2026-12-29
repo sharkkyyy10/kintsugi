@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nThe `timeout` setting defaults to **2^31** milliseconds for long-running tasks.",
+    "src/config.js": "const TIMEOUT = 2147483647; // 2^31 ms default"
+  },
+  "expect": []
+}

@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/api.md": "# API Reference\n\nThe `TimeoutError` class is used to signal when an operation exceeds its limit.\n\n### Constants\n\n- `ERR_TIMEOUT`: A string constant representing the error code. Its value is literally the string `'ERR_TIMEOUT'`.\n\n### Usage\n\n```js\nif (err === 'ERR_TIMEOUT') {\n  console.log('Operation timed out');\n}\n```\n\nNote: The constant `ERR_TIMEOUT` holds the value `'ERR_TIMEOUT'`.",
+    "src/errors.js": "// Error codes\nexport const ERR_TIMEOUT = 'ERR_TIMEOUT';\n\n// Helper to check timeout\nexport function isTimeout(err) {\n  return err === 'ERR_TIMEOUT';\n}\n"
+  },
+  "expect": []
+}

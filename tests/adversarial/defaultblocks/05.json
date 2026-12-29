@@ -1,0 +1,14 @@
+{
+  "files": {
+    "docs/README.md": "# README\n\nThe default `retryCount` is 3.\n\nExample config:\n```json\n{\"retryCount\": 5}\n```",
+    "src/config.js": "const retryCount = 5;\nmodule.exports = { retryCount };"
+  },
+  "expect": [
+    {
+      "path": "docs/README.md",
+      "line": 3,
+      "code": "contradicted"
+    }
+  ],
+  "note": "The flag sits on the doc sentence, which is where the engine reports."
+}

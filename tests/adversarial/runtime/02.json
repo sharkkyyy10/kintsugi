@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/CHANGELOG.md": "## v1.0.0\n\n- Updated runtime requirement to Node.js 18+ as per new engine constraints.\n- Note: This change was inspired by a dependency requiring Node 18, but our own codebase is ready for 18.\n",
+    "src/package.json": "{\n  \"name\": \"project-x\",\n  \"engines\": {\n    \"node\": \">=18.0.0\"\n  }\n}\n"
+  },
+  "expect": []
+}

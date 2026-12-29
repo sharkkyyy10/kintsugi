@@ -1,0 +1,8 @@
+{
+  "files": {
+    "src/env.ts": "export const DEBUG = process.env.DEBUG === 'true';",
+    "docs/ops.md": "# Operations\n\nSet `DEBUG=true` to enable verbose logging.\n\n**Example**: `DEBUG=1` also works."
+  },
+  "expect": [],
+  "note": "Nothing contradicts."
+}

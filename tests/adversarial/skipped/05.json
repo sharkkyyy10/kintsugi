@@ -1,0 +1,7 @@
+{
+  "files": {
+    "src/models/user.ts": "export interface User { id: string; name: string; }",
+    "docs/examples/user-example.md": "# User Example\n\nHere is a user object: `{\"id\": \"123\", \"name\": \"Alice\"}`.\n\n**Note**: The `id` field is optional in older versions."
+  },
+  "expect": []
+}

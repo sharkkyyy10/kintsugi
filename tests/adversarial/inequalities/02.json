@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/batching.md": "# Batching Rules\n\nBatching is enabled when `threshold` is **greater than 1**.\nExample: `threshold: 2` enables batching.\n",
+    "src/batcher.ts": "// Batcher logic\nconst THRESHOLD = 1.5; // Derived from memory size\n"
+  },
+  "expect": []
+}

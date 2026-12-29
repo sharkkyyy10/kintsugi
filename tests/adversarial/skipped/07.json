@@ -1,0 +1,7 @@
+{
+  "files": {
+    "src/package.json": "{\"name\": \"my-app\", \"version\": \"1.0.0\"}",
+    "docs/CONTRIBUTING.md": "# Contributing\n\nPlease submit PRs for version 1.0.0.\n\n**Example**: Fix the typo in `README.md`."
+  },
+  "expect": []
+}

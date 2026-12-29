@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/config.md": "# Configuration\n\nThe `MAX_RETRIES` constant controls retry logic.\n\n### Table of Values\n\n| Constant | Value | Description |\n|----------|-------|-------------|\n| `MAX_RETRIES` | 3 | Number of retries |\n\n### Example\n\n```js\nconst MAX_RETRIES = 3;\n```\n\nNote: The constant holds the integer 3.",
+    "src/config.js": "// Configuration\nexport const MAX_RETRIES = '3';\n"
+  },
+  "expect": [],
+  "note": "String '3' against integer 3: types are out of scope."
+}

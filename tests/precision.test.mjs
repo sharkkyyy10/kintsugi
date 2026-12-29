@@ -254,3 +254,21 @@ test("a check is not a rule, and 'more … than' inside a long sentence is not a
   quiet({ ...code, "docs/b.md": "The `ingest` description tells the agent what each option costs (`contextual`: one more call per chunk; `llm_verified`: up to `max_llm_pairs` checks, one more than before).\n" });
   assert.deepEqual(loud({ ...code, "docs/c.md": "`stream_heartbeat_interval` is greater than `task_silence_timeout`.\n" }), ["invariant-violated@docs/c.md:1"]);
 });
+
+// From the adversarial lanes (P8): a backticked option followed by its stated limit names its subject.
+test("adversarial: '`max_retries` configuration must be at most 5' states that option's limit", () => {
+  assert.deepEqual(loud({ "src/config.ts": "export const MAX_RETRIES = 10;\n", "docs/api.md": "# API Limits\n\nThe `max_retries` configuration must be **at most 5** to ensure stability.\n" }), ["contradicted@docs/api.md:3"]);
+  quiet({ "src/config.ts": "export const MAX_RETRIES = 5;\n", "docs/api.md": "The `max_retries` configuration must be at most 5 to ensure stability.\n" });
+  quiet({ "src/config.ts": "export const MAX_RETRIES = 10;\n", "docs/api.md": "Example: `max_retries: 6` is invalid.\n" });
+});
+
+test("adversarial: 'The default `retryCount` is 3' is loud when the project defines that name once", () => {
+  assert.deepEqual(loud({ "src/config.js": "const retryCount = 5;\nmodule.exports = { retryCount };\n", "docs/README.md": "# README\n\nThe default `retryCount` is 3.\n" }), ["contradicted@docs/README.md:3"]);
+  quiet({ "src/a.js": "const retryCount = 5;\n", "src/b.js": "const retryCount = 3;\n", "docs/README.md": "The default `retryCount` is 3.\n" });
+  quiet({ "src/config.js": "const retryCount = 5;\n", "docs/README.md": "The `retryCount` is 3 in this example.\n" });
+});
+
+test("adversarial: 'The `MAX_RETRIES` constant is set to 5' names its subject past the type word", () => {
+  assert.deepEqual(loud({ "src/lib/utils.ts": "export const MAX_RETRIES = 3;\n", "docs/api.md": "# API Reference\n\nThe `MAX_RETRIES` constant is set to 5 to ensure robustness for long-running tasks.\n" }), ["contradicted@docs/api.md:3"]);
+  quiet({ "src/lib/utils.ts": "export const MAX_RETRIES = 5;\n", "docs/api.md": "The `MAX_RETRIES` constant is set to 5 to ensure robustness.\n" });
+});

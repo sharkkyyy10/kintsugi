@@ -1,0 +1,7 @@
+{
+  "files": {
+    "src/index.html": "<title>App v1.0</title>",
+    "docs/translations/en-US.md": "# English\n\nWelcome to App v1.0.\n\n**Example**: The app displays a welcome message."
+  },
+  "expect": []
+}

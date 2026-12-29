@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# README\n\nThe default `maxItems` is 50.\n\nExample config:\n```json\n{\"maxItems\": 100}\n```",
+    "src/config.js": "const config = { maxItems: 50 };\nmodule.exports = config;"
+  },
+  "expect": []
+}

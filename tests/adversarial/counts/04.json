@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Data Pipeline\n\nThe pipeline processes **10 records** per batch.\n\n### Batch Settings\n\n- `batch_size`: 10\n- `max_records`: 100\n\nThe `batch_size` defines how many records are processed in a single run.\n",
+    "src/pipeline.js": "// Pipeline configuration\nconst batch_size = 10;\nconst max_records = 100;\n// batch_size is the count of records per batch\n"
+  },
+  "expect": []
+}

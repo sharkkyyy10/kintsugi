@@ -1,0 +1,8 @@
+{
+  "files": {
+    "src/db/schema.sql": "CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(255));",
+    "docs/architecture.md": "# Architecture\n\nThe `users` table has a `user_id` column as the primary key."
+  },
+  "expect": [],
+  "note": "Schema columns are out of scope."
+}

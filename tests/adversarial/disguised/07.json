@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/units.md": "The payload limit is 5000000 bytes.\n",
+    "src/limits.js": "const LIMIT = 5000000; // 5 MB\n"
+  },
+  "expect": []
+}

@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nThe `max_connections` setting must be set to **32-bit** integers.\n\nExample: `max_connections = 32-bit`",
+    "src/config.js": "const MAX_CONNECTIONS = 32768; // 32-bit integer limit\n// Note: The doc example '32-bit' is a type hint, not a literal value."
+  },
+  "expect": [],
+  "note": "'32-bit' is a type, not an amount."
+}

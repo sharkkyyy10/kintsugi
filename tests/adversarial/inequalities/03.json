@@ -1,0 +1,15 @@
+{
+  "files": {
+    "docs/units.md": "# Unit Conversions\n\nThe limit `limit_mb` must be **less than 900 MB** (0.9 GB).\nExample: `limit_mb: 500` is valid.\n",
+    "src/limits.ts": "// Limits\nexport const LIMIT_MB = 999 * 1024 * 1024; // In bytes\n"
+  },
+  "expect": [
+    {
+      "path": "docs/units.md",
+      "line": 3,
+      "code": "contradicted"
+    }
+  ],
+  "status": "known-miss",
+  "note": "LIMIT_MB holds 999 MiB in bytes; 'less than 900 MB' is broken."
+}

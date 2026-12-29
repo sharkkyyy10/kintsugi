@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nThe `scale_factor` is recommended to be **~2x** the base value for high-load clusters.",
+    "src/config.js": "const SCALE_FACTOR = 2.0; // Recommended ~2x multiplier\n// Note: The doc says '~2x', but the code uses exactly 2.0. This is a minor drift."
+  },
+  "expect": [],
+  "note": "'~2x' is approximate and agrees with 2.0."
+}

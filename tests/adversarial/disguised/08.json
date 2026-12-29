@@ -1,0 +1,9 @@
+{
+  "files": {
+    "docs/notes.md": "See `src/shared.js` for the global timeout.\n",
+    "src/shared.js": "const GLOBAL_TIMEOUT = 30000; // 30 seconds\n",
+    "src/main.js": "// Override: use 15 minutes\nconst TIMEOUT = 15 * 60 * 1000;\n"
+  },
+  "expect": [],
+  "note": "The doc states no figure."
+}

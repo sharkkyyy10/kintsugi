@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# README\n\nThe default `bufferSize` is 1024 bytes.\n\nSee `src/buffer.js` for the actual implementation.",
+    "src/buffer.js": "const bufferSize = 1024; // 1KB\nmodule.exports = { bufferSize };"
+  },
+  "expect": []
+}

@@ -1,0 +1,15 @@
+{
+  "files": {
+    "docs/api.md": "# API\n\nThe `ERR_TIMEOUT` constant is the error code.\n\n### Value\n\n- `ERR_TIMEOUT`: The string `'ERR_TIMEOUT'`.",
+    "src/errors.js": "// Errors\nexport const ERR_TIMEOUT = 'TIMEOUT';\n"
+  },
+  "expect": [
+    {
+      "path": "docs/api.md",
+      "line": 7,
+      "code": "contradicted"
+    }
+  ],
+  "status": "known-miss",
+  "note": "String constants: the doc says 'ERR_TIMEOUT', the code says 'TIMEOUT'."
+}

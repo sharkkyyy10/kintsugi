@@ -1,0 +1,14 @@
+{
+  "files": {
+    "docs/api.md": "# API Reference\n\nThe `TIMEOUT_MS` constant defines the timeout duration.\n\n### Values\n\n- `TIMEOUT_MS`: 5000 (five thousand milliseconds).\n\n### Example\n\n```js\nconst TIMEOUT_MS = 5000;\n```\n\nNote: The value is 5000.",
+    "src/api.js": "// API constants\nexport const TIMEOUT_MS = 5;\n"
+  },
+  "expect": [
+    {
+      "path": "docs/api.md",
+      "line": 7,
+      "code": "contradicted"
+    }
+  ],
+  "note": "The flag sits on the doc sentence, which is where the engine reports."
+}

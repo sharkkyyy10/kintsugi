@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Alpha\n\nThis project manages **5 servers** for the main cluster.\n\n### Configuration\n\n- `server_count`: 5\n- `replicas`: 2\n\nNote: The `server_count` variable tracks the total number of active servers. The `replicas` field is a derived value calculated as `server_count / 2` for load balancing.\n",
+    "src/config.js": "// Configuration constants\nconst server_count = 5;\nconst replicas = 2;\n// replicas is derived from server_count\n"
+  },
+  "expect": []
+}

@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Metrics Collector\n\nThe collector gathers **20 metrics** per node.\n\n### Metric Settings\n\n- `metrics_per_node`: 20\n- `collection_interval`: 10\n\nThe `metrics_per_node` variable counts the number of metrics collected.\n",
+    "src/metrics.js": "// Metrics collector config\nconst metrics_per_node = 20; // count of metrics\nconst collection_interval = 10; // seconds\n// metrics_per_node is the count of metrics\n"
+  },
+  "expect": []
+}

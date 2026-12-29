@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/INSTALL.md": "# Installation\n\nConfigure the database connection:\n\n```yaml\nhost: localhost\nport: 5432\n```\n\nThis `port` is the PostgreSQL default. Do not change it unless using a custom image.",
+    "src/db.js": "// Database connection\nconst { Client } = require('pg');\nconst config = require('./config');\n\nconst client = new Client({\n  host: config.host,\n  port: config.port, // This is the DB port, not the app port\n  database: config.db\n});"
+  },
+  "expect": [],
+  "note": "The code holds no value for port."
+}

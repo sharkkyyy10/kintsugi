@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# API Gateway\n\nThe gateway handles **100 requests** per second.\n\n### Rate Limits\n\n- `requests_per_second`: 100\n- `burst_limit`: 200\n\nThe `requests_per_second` metric is measured in requests/sec.\n",
+    "src/rate-limiter.js": "// Rate limiter config\nconst requests_per_second = 100; // requests/sec\nconst burst_limit = 200; // requests/sec\n// requests_per_second is the count of requests handled per second\n"
+  },
+  "expect": []
+}

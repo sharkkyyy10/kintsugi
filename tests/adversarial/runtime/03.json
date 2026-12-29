@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/FAQ.md": "### Q: What version of Node.js do I need?\n\nA: You need Node.js 18 or later. Older versions like 16 or 14 are not supported.\n",
+    "src/package.json": "{\n  \"name\": \"project-x\",\n  \"engines\": {\n    \"node\": \">=18.0.0\"\n  }\n}\n"
+  },
+  "expect": []
+}

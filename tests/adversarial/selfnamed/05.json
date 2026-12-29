@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/legacy.md": "# Legacy Constants\n\nThe `OLD_TIMEOUT` constant was used in v1.0.\n\n### Value\n\n- `OLD_TIMEOUT`: 5000 milliseconds.\n\n### Migration\n\nIn v2.0, we renamed it to `TIMEOUT_MS` but kept the value.",
+    "src/legacy.js": "// Legacy constants\nexport const OLD_TIMEOUT = 5000;\n"
+  },
+  "expect": []
+}

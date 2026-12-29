@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/CONFIG.md": "# Configuration\n\nThe default value for `timeout` is 30 seconds.\n\nExample usage:\n```json\n{\"timeout\": 30}\n```",
+    "src/index.js": "const timeout = 30000; // 30 seconds\nmodule.exports = { timeout };"
+  },
+  "expect": []
+}

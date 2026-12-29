@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nThe `redis_version` should be **Redis 8** for optimal performance.",
+    "src/config.js": "const REDIS_VERSION = '8'; // Target Redis version"
+  },
+  "expect": []
+}

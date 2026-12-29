@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/conditions.md": "# Conditional Limits\n\nIf `debug` is true, `max_items` can be **up to 100**.\nIf `debug` is false, `max_items` must be **at most 50**.\n",
+    "src/app.ts": "// App\nconst DEBUG = true;\nconst MAX_ITEMS = 105; // Set once\n"
+  },
+  "expect": [],
+  "note": "Both bounds are conditional on `debug`; conditions stay quiet by design."
+}

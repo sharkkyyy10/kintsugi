@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nThe `tls_version` must be set to **TLS 1.2** for security compliance.",
+    "src/config.js": "const TLS_VERSION = 1.2; // Required TLS version"
+  },
+  "expect": []
+}

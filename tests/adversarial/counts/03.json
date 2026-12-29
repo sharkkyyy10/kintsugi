@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/CHANGES.md": "## Version 1.0\n\nInitial release supporting **2 workers** per node.\n\n## Version 1.1\n\nUpdated to support **4 workers** per node.\n",
+    "src/version.js": "// Current version config\nconst workers_per_node = 4;\n// Note: This was updated in v1.1 from 2 workers\n"
+  },
+  "expect": []
+}

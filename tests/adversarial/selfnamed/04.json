@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/notes.md": "# Implementation Notes\n\nThe `NONE_VALUE` constant represents the absence of data.\n\n### Usage\n\n```js\nif (data === NONE_VALUE) {\n  // No data provided\n}\n```\n\nNote: `NONE_VALUE` is equivalent to `null`.",
+    "src/data.js": "// Data constants\nexport const NONE_VALUE = null;\n"
+  },
+  "expect": []
+}

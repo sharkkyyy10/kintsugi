@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# User Management\n\nThe system supports **50 users** by default.\n\n### User Limits\n\n- `default_user_count`: 50\n- `max_user_count`: 1000\n\nThe `default_user_count` is the initial number of users created.\n",
+    "src/users.js": "// User management config\nconst default_user_count = 50;\nconst max_user_count = 1000;\n// default_user_count tracks the number of users\n"
+  },
+  "expect": []
+}

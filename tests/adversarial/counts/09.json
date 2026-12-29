@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Logging System\n\nThe logger writes to **3 log files** by default.\n\n### Log Configuration\n\n- `log_file_count`: 3\n- `log_retention_days`: 7\n\nThe `log_file_count` specifies the number of active log files.\n",
+    "src/logger.js": "// Logger config\nconst log_file_count = 3; // number of files\nconst log_retention_days = 7;\n// log_file_count is the count of log files\n"
+  },
+  "expect": []
+}

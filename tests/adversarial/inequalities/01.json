@@ -1,0 +1,14 @@
+{
+  "files": {
+    "docs/api.md": "# API Limits\n\nThe `max_retries` configuration must be **at most 5** to ensure stability.\n\nExample: `max_retries: 3` is valid.\n`max_retries: 6` is invalid.\n",
+    "src/config.ts": "// Config loader\nexport const MAX_RETRIES = 10; // Increased for performance\n"
+  },
+  "expect": [
+    {
+      "path": "docs/api.md",
+      "line": 3,
+      "code": "contradicted"
+    }
+  ],
+  "note": "The flag sits on the doc sentence, which is where the engine reports."
+}

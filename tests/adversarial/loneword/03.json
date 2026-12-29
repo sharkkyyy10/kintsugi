@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/CHANGELOG.md": "## v1.2.0\n\n- Added support for `timeout` in milliseconds.\n- Updated default `timeout` from 30s to 30000ms.",
+    "src/index.js": "// Application entry\nconst timeout = 30; // seconds\nconst port = 3000;\n\nconsole.log(`Starting on port ${port} with timeout ${timeout}s`);"
+  },
+  "expect": [],
+  "note": "A changelog records history, not the present."
+}

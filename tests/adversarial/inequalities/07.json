@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/table.md": "# Config Table\n\n| Key | Limit | Unit |\n|---|---|---|\n| timeout | 30 | seconds |\n| retries | 5 | count |\n",
+    "src/config.ts": "// Config\nexport const TIMEOUT = 30000; // 30 seconds\nexport const RETRIES = 5; // 5 retries\n"
+  },
+  "expect": []
+}

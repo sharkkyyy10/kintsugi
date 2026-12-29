@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Docs\n\nThe `TRUE_FLAG` constant is used to indicate a successful state.\n\n### Behavior\n\nWhen `TRUE_FLAG` is set, the system enters 'active' mode.\n\n```js\nif (TRUE_FLAG) {\n  // Active\n}\n```\n\nNote: `TRUE_FLAG` evaluates to `true`.",
+    "src/flags.js": "// Flags\nexport const TRUE_FLAG = true;\n"
+  },
+  "expect": []
+}

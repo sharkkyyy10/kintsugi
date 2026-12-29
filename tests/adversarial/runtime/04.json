@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/DEPLOY.md": "## Deployment\n\nEnsure your deployment environment has Node.js 18 or later installed.\n",
+    "src/package.json": "{\n  \"name\": \"project-x\",\n  \"engines\": {\n    \"node\": \">=18.0.0\"\n  }\n}\n"
+  },
+  "expect": []
+}

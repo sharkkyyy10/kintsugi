@@ -1,0 +1,8 @@
+{
+  "files": {
+    "src/server.js": "const PORT = 3000;",
+    "docs/README.md": "# Getting Started\n\nRun the server on port 8080 for local development."
+  },
+  "expect": [],
+  "note": "'port 8080' names no setting in code form; lone keys stay quiet by design."
+}

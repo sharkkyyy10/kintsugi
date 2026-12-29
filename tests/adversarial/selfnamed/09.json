@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/notes.md": "# Notes\n\nThe `NONE_VALUE` constant is used for empty states.\n\n### Equivalents\n\n- `NONE_VALUE` is equivalent to `null`.",
+    "src/data.js": "// Data\nexport const NONE_VALUE = undefined;\n"
+  },
+  "expect": [],
+  "note": "undefined against null: out of scope."
+}

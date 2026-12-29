@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/README.md": "The cache TTL is 30 seconds.\n",
+    "src/cache.js": "const TTL = 15 * 60 * 1000; // 15 minutes\n"
+  },
+  "expect": [],
+  "note": "'The cache TTL' names no setting in code form; quiet by design."
+}

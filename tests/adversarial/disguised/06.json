@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/legacy.md": "The old constant `DURATION` was 30 seconds.\n",
+    "src/legacy.js": "// Historical note: DURATION used to be 30s\nconst DURATION = 15 * 60 * 1000; // 15 minutes\n"
+  },
+  "expect": [],
+  "note": "History ('was 30 seconds') is not a claim about now."
+}

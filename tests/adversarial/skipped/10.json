@@ -1,0 +1,7 @@
+{
+  "files": {
+    "src/index.ts": "export const VERSION = '2.0.0';",
+    "docs/CHANGELOG.md": "## [2.0.0] - 2023-10-01\n\n- Updated VERSION to 2.0.0.\n- **Note**: The previous version 1.9.0 was deprecated."
+  },
+  "expect": []
+}

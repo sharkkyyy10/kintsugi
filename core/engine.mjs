@@ -527,6 +527,9 @@ function strongEvidence(q, c, anchorsAll, names) {
   if (key && (q.claims || []).some((o) => o !== c && o.path === c.path && o.explicitKey && sameName(o.explicitKey, key) && keyTokens(o.explicitKey).role === keyTokens(key).role && !supportsClaim(o, c))) return false;
   if (key) { // a one-word key ("image", "timeout") needs its component's own page
     if (coreName(key).length + (keyTokens(key).role ? 1 : 0) > 1 || paged || (home && !/(^|\/)docs?\//.test(c.path))) return true;
+    // or the sentence calls it the default and the project defines that exact name once
+    const exact = named.filter((a) => a.key === key || a.key.split(".").pop() === key);
+    if (/\bdefaults?\b/i.test(c.sentence) && exact.length === 1 && !twins.length && /^\W*(?:the\s+)?default\b|\bdefaults?\s+(?:to|is)\b/i.test(c.sentence)) return true;
     return !c.path.includes("/") && named.every((a) => dirOf(a.path).split("/").length <= 2);
   }
   if (c.cls === "comment") {

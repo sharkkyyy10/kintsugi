@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/api.md": "The API endpoint `/health` performs a quick check every 30 seconds.\n",
+    "src/health.js": "const INTERVAL = 15 * 60 * 1000; // 15 minutes\nsetInterval(check, INTERVAL);"
+  },
+  "expect": [],
+  "note": "The doc never names INTERVAL; an unnamed figure stays quiet by design."
+}

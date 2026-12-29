@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/EXAMPLES.md": "# Examples\n\nHere is a sample config for testing:\n```json\n{\"maxItems\": 100}\n```\n\nThis is just an example, not the default.",
+    "src/config.js": "const config = { maxItems: 100 };\nmodule.exports = config;"
+  },
+  "expect": [],
+  "note": "The example block says it is not the default, and the values agree anyway."
+}

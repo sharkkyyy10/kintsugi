@@ -1,0 +1,14 @@
+{
+  "files": {
+    "src/lib/utils.ts": "export const MAX_RETRIES = 3;",
+    "docs/api.md": "# API Reference\n\nThe `MAX_RETRIES` constant is set to 5 to ensure robustness for long-running tasks."
+  },
+  "expect": [
+    {
+      "path": "docs/api.md",
+      "line": 3,
+      "code": "contradicted"
+    }
+  ],
+  "note": "Caught since the rule fix for 'The `X` constant is set to 5'."
+}

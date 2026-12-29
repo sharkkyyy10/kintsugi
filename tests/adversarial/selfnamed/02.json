@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/config.md": "# Configuration Guide\n\nThe `MAX_RETRIES` constant defines the maximum number of retry attempts.\n\n### Default Values\n\n- `MAX_RETRIES`: 3 attempts.\n\n### Example\n\n```js\nconst MAX_RETRIES = 3;\n```\n\nThis ensures the system does not retry indefinitely.",
+    "src/config.js": "// Configuration constants\nexport const MAX_RETRIES = 3;\n"
+  },
+  "expect": []
+}

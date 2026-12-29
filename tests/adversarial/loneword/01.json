@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nOur default timeout is 30 seconds.\n\nNote: The `port` setting below refers to our internal service port.\n\n```yaml\ntimeout: 30\nport: 8080\n```\n\nSee the `worker` module for its own timeout configuration.",
+    "src/config.js": "// Default settings\nconst timeout = 30; // seconds\nconst port = 8080;\n\n// The worker module uses a different timeout\nmodule.exports = { timeout, port };"
+  },
+  "expect": []
+}

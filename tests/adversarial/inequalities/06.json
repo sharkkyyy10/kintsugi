@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/synonyms.md": "# Retry Policy\n\nWe allow **a maximum of 5 attempts** (retries + initial).\nDo not exceed 5.\n",
+    "src/policy.ts": "// Policy\nexport const MAX_ATTEMPTS = 6; // 5 retries + 1 initial\n"
+  },
+  "expect": [],
+  "note": "'A maximum of 5 attempts' names no setting; quiet by design."
+}

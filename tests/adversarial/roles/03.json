@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/roles.md": "# Roles Configuration\nMIN_X represents the minimum threshold.\nMAX_X represents the maximum threshold.\n",
+    "src/config.js": "const MIN_X = 100;\nconst MAX_X = 10;\nconst X = 50;\n"
+  },
+  "expect": [],
+  "note": "MIN_X above MAX_X is a code bug, not a doc drift; out of scope."
+}

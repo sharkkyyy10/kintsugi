@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/roles.md": "# Roles Configuration\nMIN_X must be at least 5.\nMAX_X must be at most 50.\n",
+    "src/config.js": "const MIN_X = 5;\nconst MAX_X = 50;\nconst X = 25;\n"
+  },
+  "expect": []
+}

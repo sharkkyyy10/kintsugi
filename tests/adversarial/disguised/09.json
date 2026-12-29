@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/faq.md": "Q: How long is the session?\nA: 30 seconds.\n",
+    "src/session.js": "const SESSION_MS = 15 * 60 * 1000; // 15 minutes\n"
+  },
+  "expect": [],
+  "note": "The FAQ answer names no setting; quiet by design."
+}

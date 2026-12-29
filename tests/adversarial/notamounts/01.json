@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nThe `max_connections` setting must be set to **32-bit** integers to ensure compatibility with the legacy server.\n\nExample: `max_connections = 32-bit`",
+    "src/config.js": "const MAX_CONNECTIONS = 32768; // 32-bit integer limit"
+  },
+  "expect": []
+}

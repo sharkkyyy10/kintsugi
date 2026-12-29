@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# README\n\nThe default `timeout` is 30 seconds.\n\nExample config:\n```json\n{\"timeout\": 30}\n```",
+    "src/config.js": "const timeout = 30000; // 30 seconds\nmodule.exports = { timeout };"
+  },
+  "expect": []
+}

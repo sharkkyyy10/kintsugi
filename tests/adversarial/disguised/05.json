@@ -1,0 +1,15 @@
+{
+  "files": {
+    "docs/tables.md": "| Setting | Value |\n|---|---|\n| Timeout | 30s |\n",
+    "src/timeout.js": "const TIMEOUT = 15000; // 15 seconds\n"
+  },
+  "expect": [
+    {
+      "path": "docs/tables.md",
+      "line": 3,
+      "code": "contradicted"
+    }
+  ],
+  "status": "known-miss",
+  "note": "A table row 'Timeout | 30s' against TIMEOUT = 15000 with a '15 seconds' comment."
+}

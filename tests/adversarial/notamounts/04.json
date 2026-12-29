@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nThe `protocol` must be **MQTT 5** to support the latest features.",
+    "src/config.js": "const PROTOCOL_VERSION = 'MQTT 5'; // Required protocol"
+  },
+  "expect": []
+}

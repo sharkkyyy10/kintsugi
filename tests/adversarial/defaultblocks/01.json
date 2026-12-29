@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Default Blocks\n\nThis project uses a default configuration.\n\n**Example Config** (not default):\n```json\n{\"maxItems\": 100}\n```\n\n**Default Config** (default):\n```json\n{\"maxItems\": 50}\n```\n\nNote: The example in the docs shows 100, but the default is 50.",
+    "src/config.js": "const config = { maxItems: 50 };\nmodule.exports = config;"
+  },
+  "expect": []
+}

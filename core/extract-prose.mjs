@@ -43,7 +43,7 @@ const FEATURE_OF_VERSION = /^\s*(?:and (?:later|newer|above|up)|or (?:later|newe
 /** "Echo v4 requires Go 1.26", "`@azure/identity` needs Node 22": another release or another package. */
 const OTHER_SUBJECT = /\bv\d+(?:\.[\dx]+)*\s+(?:requires?|needs?|supports?)\b|\w[^`.]*`[^`]*[@/][^`]*`[^.]*\b(?:requires?|needs?)\b/i; // "Current `@azure/identity` releases need …": a package named inside the sentence, not as its subject
 /** Text between a backticked name and the figure that states its value: " (default ", ": ", " defaults to ". */
-const STATES_VALUE = /^\s*(?:\((?:[^()`]{0,60}[\s:=,])?|[:—–-]\s+(?:[^.;:`()]{0,40}\bdefaults?\b[^.;:`()]{0,12}\s|(?:[A-Za-z]+\s+){0,2})?|,?\s*(?:which\s+)?(?:defaults?|is|are|has a default)\b(?:[^.;,`()]{0,40}\s)?)`?$/i;
+const STATES_VALUE = /^\s*(?:\((?:[^()`]{0,60}[\s:=,])?|[:—–-]\s+(?:[^.;:`()]{0,40}\bdefaults?\b[^.;:`()]{0,12}\s|(?:[A-Za-z]+\s+){0,2})?|,?\s*(?:(?:constant|variable|option|setting|parameter|field)\s+)?(?:which\s+)?(?:defaults?|is|are|has a default)\b(?:[^.;,`()]{0,40}\s)?|\s+(?:(?:configuration|option|setting|value|parameter)\s+)?(?:(?:must|should|can|may|will)\s+)?(?:be|stay|remain|is|are)\s+(?:limited to|capped at|at most|at least|up to|no more than|less than|under|below|over|more than)\s+(?:a (?:maximum|minimum) of\s+)?)`?$/i; // also "`max_retries` configuration must be at most 5"
 /** "`Streams` are replicated only when `mode` is `x`": a condition, not a statement of the value. */
 const CONDITION_BEFORE = /\b(?:when|whenever|if|unless|while|where|until|once|because)\b[^.;]*$/i;
 /**

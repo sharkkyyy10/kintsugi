@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Storage System\n\nThe system uses **3 disks** for redundancy.\n\n### Disk Layout\n\n- `primary_disk`: 500GB\n- `secondary_disk`: 500GB\n- `backup_disk`: 500GB\n\nTotal disks: 3.\n",
+    "src/storage.js": "// Storage config\nconst primary_disk = 500; // in GB\nconst secondary_disk = 500; // in GB\nconst backup_disk = 500; // in GB\n// Total disk count is 3\n"
+  },
+  "expect": []
+}

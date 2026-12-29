@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/CONFIG.md": "# Configuration\n\n| Setting | Default | Description |\n|---------|---------|-------------|\n| timeout | 30s | Request timeout |\n| port | 8080 | HTTP server port |\n| retries | 3 | Retry count |\n\nNote: `timeout` is in seconds. The `retries` value is a count.",
+    "src/server.js": "// Server setup\nconst timeout = 30; // seconds\nconst port = 8080;\nconst retries = 3;\n\napp.use((req, res, next) => {\n  setTimeout(next, timeout * 1000);\n});"
+  },
+  "expect": []
+}

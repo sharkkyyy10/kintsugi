@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/README.md": "# README\n\nThe `TRUE_FLAG` constant enables the feature.\n\n### Logic\n\n```js\nif (TRUE_FLAG) {\n  // Feature enabled\n}\n```\n\nNote: `TRUE_FLAG` is a boolean `true`.",
+    "src/flags.js": "// Flags\nexport const TRUE_FLAG = 'true';\n"
+  },
+  "expect": [],
+  "note": "String 'true' against boolean true: types are out of scope."
+}

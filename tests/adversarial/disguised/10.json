@@ -1,0 +1,8 @@
+{
+  "files": {
+    "docs/derived.md": "The refresh rate is 30 seconds.\n",
+    "src/derived.js": "const BASE = 15; // 15 seconds\nconst REFRESH = BASE * 60 * 1000; // 15 minutes\n"
+  },
+  "expect": [],
+  "note": "'The refresh rate' names no setting; quiet by design."
+}

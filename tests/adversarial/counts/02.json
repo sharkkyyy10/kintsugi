@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/ARCHITECTURE.md": "# Architecture\n\nThe system supports **3 ports** for external communication: HTTP, HTTPS, and WebSocket.\n\n### Network Settings\n\n- `http_port`: 80\n- `https_port`: 443\n- `ws_port`: 8080\n\nTotal configured ports: 3.\n",
+    "src/network.js": "// Network configuration\nconst http_port = 80;\nconst https_port = 443;\nconst ws_port = 8080;\n// Total ports count is 3\n"
+  },
+  "expect": []
+}

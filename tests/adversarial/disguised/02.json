@@ -1,0 +1,14 @@
+{
+  "files": {
+    "docs/config.md": "The service lifetime is set to 15 minutes (900 seconds).\n",
+    "src/config.js": "const LIFETIME_MS = 900; // 15 minutes\n"
+  },
+  "expect": [
+    {
+      "path": "src/config.js",
+      "line": 1,
+      "code": "contradicted"
+    }
+  ],
+  "note": "The comment says 15 minutes but LIFETIME_MS is 900 ms: a real drift the fixture missed."
+}

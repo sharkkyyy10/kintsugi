@@ -1,0 +1,7 @@
+{
+  "files": {
+    "docs/README.md": "# Project Config\n\nThe `http_status` for missing resources should be **HTTP 404**.",
+    "src/config.js": "const NOT_FOUND_STATUS = 404; // Standard HTTP 404"
+  },
+  "expect": []
+}
