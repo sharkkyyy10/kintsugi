@@ -247,6 +247,8 @@ test("proxy: non-streaming answers carry their seams; vLLM-style prefill flags; 
     assert.ok(spliced && spliced.add_generation_prompt === false);
     const stats = await (await fetch(`${h.url}/kintsugi/stats`)).text();
     assert.doesNotMatch(stats, /secret-123/);
+    const timing = JSON.parse(stats).timing; // P11: time spent healing each checked sentence
+    assert.ok(timing.n > 0 && typeof timing.p50 === "number" && typeof timing.p95 === "number" && timing.p95 >= timing.p50 && timing.p50 >= 0, JSON.stringify(timing));
     assert.doesNotMatch(JSON.stringify(h.ledger.data), /secret-123/);
   } finally { h.server.close(); h.up.server.close(); }
 });

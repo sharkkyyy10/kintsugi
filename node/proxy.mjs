@@ -41,6 +41,13 @@ export function takeSentences(buf) {
   return [out, buf.slice(cut)];
 }
 
+/** p50 and p95 of the healing time per checked sentence, in milliseconds (nearest rank). */
+export function timingOf(ms) {
+  if (!ms.length) return { n: 0, p50: 0, p95: 0 };
+  const s = [...ms].sort((a, b) => a - b), at = (q) => s[Math.min(s.length - 1, Math.ceil(q * s.length) - 1)];
+  return { n: s.length, p50: Math.round(at(0.5) * 100) / 100, p95: Math.round(at(0.95) * 100) / 100 };
+}
+
 /** One short verified note for the facts this model has broken before and the prompt now touches. */
 export function inoculation(ledger, model, prompt) {
   if (!ledger) return null;
@@ -67,8 +74,11 @@ export function createHealer(opts) {
   const stats = { requests: 0, sentences: 0, checked: 0, seams: 0, splices: 0, inoculations: 0, injectedTokens: 0, seamsLog: [] };
   const transitions = newCounts();
 
+  const timings = []; // milliseconds spent in heal() per checked text, kept for the last 5,000
   const heal = (text, model) => {
+    const t0 = performance.now();
     const r = mend(o.base, text, { history: o.history, blobs: o.blobs, known: o.known, style: "clean" });
+    if (r.checked) { timings.push(performance.now() - t0); if (timings.length > 5000) timings.shift(); }
     stats.checked += r.checked;
     if (r.seams.length) {
       stats.seams += r.seams.length;
@@ -249,7 +259,7 @@ export function createHealer(opts) {
     try {
       const url = new URL(req.url, "http://127.0.0.1");
       if (req.method === "GET" && url.pathname === "/kintsugi/health") { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify({ ok: true, provider: o.provider, prefill: o.prefill })); return; }
-      if (req.method === "GET" && url.pathname === "/kintsugi/stats") { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify({ ...stats, seamsLog: stats.seamsLog.slice(-50), transitions, cascade: cascade(transitions) })); return; }
+      if (req.method === "GET" && url.pathname === "/kintsugi/stats") { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify({ ...stats, seamsLog: stats.seamsLog.slice(-50), transitions, cascade: cascade(transitions), timing: timingOf(timings) })); return; }
       const route = o.provider === "chat" ? /\/chat\/completions$/ : /\/messages$/;
       if (req.method !== "POST" || !route.test(url.pathname)) { res.writeHead(404, { "content-type": "application/json" }); res.end(JSON.stringify({ error: "not a healed route" })); return; }
       const chunks = [];
