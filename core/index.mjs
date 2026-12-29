@@ -12,4 +12,4 @@ export { maskSentence } from "./text.mjs";
 export { mend, renderGold, anatomy, phantoms, knownIdentifiersOf } from "./mend.mjs";
 export { effectiveDate, agentDelta, snapshotSeen, memoryTrust, recheckOrder, survivalFromCurves, dateSupport, pStale } from "./knowers.mjs";
 export { phantomDemand, expectationDebt } from "./demand.mjs";
-export const VERSION = "2.0.0";
+export const VERSION = "2.1.0";

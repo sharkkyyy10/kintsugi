@@ -1,21 +1,21 @@
 {
   "tool": "kintsugi",
-  "version": "2.0.0",
-  "generatedAt": "2026-12-29T18:28:33.462Z",
+  "version": "2.1.0",
+  "generatedAt": "2026-12-29T18:45:50.630Z",
   "root": "kintsugi",
   "cracks": 0,
   "errors": 0,
   "truth": 1,
   "coverage": {
     "files": 51,
-    "sentences": 706,
-    "quantitative": 67,
-    "claims": 156,
+    "sentences": 714,
+    "quantitative": 71,
+    "claims": 179,
     "bound": 8,
     "checked": 1,
     "flagged": 0,
     "facts": 34,
-    "checkable": 0.014925373134328358
+    "checkable": 0.014084507042253521
   },
   "gaps": 13,
   "diagnostics": []

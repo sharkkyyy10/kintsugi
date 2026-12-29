@@ -1,7 +1,7 @@
 {
   "id": "kintsugi",
   "name": "Kintsugi",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "minAppVersion": "1.5.0",
   "description": "Find notes that contradict each other or your code and config, and repair them.",
   "author": "sharkkyyy10",

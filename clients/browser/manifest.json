@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Kintsugi",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Mend a selected answer against a project: false figures struck, the truth in gold, with the file it came from.",
   "permissions": [
     "contextMenus",
