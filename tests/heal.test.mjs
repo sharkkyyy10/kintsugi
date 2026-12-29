@@ -9,7 +9,7 @@ import { Workspace } from "../node/workspace.mjs";
 import { chronofold, factHistory } from "../node/history.mjs";
 import { probableRegressions } from "../node/reverse.mjs";
 import { Ledger } from "../node/ledger.mjs";
-import { createHealer, takeSentences, inoculation } from "../node/proxy.mjs";
+import { createHealer, takeSentences, inoculation, repeatsOfMended } from "../node/proxy.mjs";
 import { mend, knownIdentifiersOf, phantoms } from "../core/mend.mjs";
 import { effectiveDate, agentDelta, snapshotSeen, memoryTrust, recheckOrder, survivalFromCurves } from "../core/knowers.mjs";
 import { phantomDemand, expectationDebt } from "../core/demand.mjs";
@@ -223,6 +223,8 @@ test("proxy (messages protocol, prefill): splice and resume stops the snowball; 
     assert.match(out, /signed out after 15 minutes/, "the model continued from the repaired text");
     assert.doesNotMatch(out, /signed out after 30 minutes/);
     assert.equal(h.up.seen.length, 2, "one splice: a second upstream call with the repaired partial answer");
+    assert.equal(h.server.kintsugi.repeatsAfterSplice, 0, "after the splice, no sentence says the mended value again");
+    assert.equal(h.server.kintsugi.splicedResponses, 1);
     assert.equal(h.up.seen[1].messages.at(-1).role, "assistant");
     assert.match(h.up.seen[1].messages.at(-1).content, /Sessions expire after 15 minutes\.$/);
     assert.equal(h.ledger.fracturesFor("m2").length, 1, "the crack is remembered for this model");
@@ -304,4 +306,9 @@ test("a dotted path whose every part exists in the project is not a phantom (nod
   const known = knownIdentifiersOf([{ path: "lib/config.ts", text: "export const MULTI_DB_DEFAULTS = { gracePeriod: 60_000, healthCheck: { numProbes: 3 } };\n" }, { path: "sqs.py", text: "broker_transport_options = {'wait_time_seconds': 10}\n" }]);
   const p = phantoms("Set `MULTI_DB_DEFAULTS.gracePeriod`, `MULTI_DB_DEFAULTS.healthCheck.numProbes` and `broker_transport_options.wait_time_seconds`, or `MULTI_DB_DEFAULTS.warmupDelay`.", known);
   assert.deepEqual(p.map((x) => x.name), ["MULTI_DB_DEFAULTS.warmupDelay"]);
+});
+
+test("a mended value said again later in the same answer is counted (per answer, not per session)", () => {
+  assert.equal(repeatsOfMended([{ quantity: "ttl", said: "30 minutes", spliced: true }, { quantity: "ttl", said: "30 minutes" }, { quantity: "ttl", said: "20 minutes" }, { quantity: "port", said: "30 minutes" }]), 1);
+  assert.equal(repeatsOfMended([{ quantity: "ttl", said: "30 minutes" }, { quantity: "ttl", said: "30 minutes" }]), 0, "without a splice nothing was mended in the model's context");
 });

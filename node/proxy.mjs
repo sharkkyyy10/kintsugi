@@ -41,6 +41,21 @@ export function takeSentences(buf) {
   return [out, buf.slice(cut)];
 }
 
+/**
+ * Seams of one answer in order: [{ quantity, said, spliced }]. Counts later seams that say a value already
+ * spliced away in this same answer: the model repeated a figure it had been given the repair for.
+ */
+export function repeatsOfMended(order) {
+  const mended = new Set();
+  let n = 0;
+  for (const s of order) {
+    const k = `${s.quantity}|${s.said}`;
+    if (mended.has(k)) n++;
+    if (s.spliced) mended.add(k);
+  }
+  return n;
+}
+
 /** p50 and p95 of the healing time per checked text (a sentence on a stream, a whole answer otherwise), in milliseconds (nearest rank). */
 export function timingOf(ms) {
   if (!ms.length) return { n: 0, p50: 0, p95: 0 };
@@ -71,7 +86,7 @@ export function inoculation(ledger, model, prompt) {
  */
 export function createHealer(opts) {
   const o = { provider: "chat", prefill: opts.provider === "messages" ? "messages" : "none", style: "gold", maxSplices: 3, fetchImpl: fetch, ...opts };
-  const stats = { requests: 0, sentences: 0, checked: 0, seams: 0, splices: 0, inoculations: 0, injectedTokens: 0, seamsLog: [] };
+  const stats = { requests: 0, sentences: 0, checked: 0, seams: 0, splices: 0, inoculations: 0, injectedTokens: 0, splicedResponses: 0, repeatsAfterSplice: 0, seamsLog: [] };
   const transitions = newCounts();
 
   const timings = []; // milliseconds spent in heal() per checked text, kept for the last 5,000
@@ -175,6 +190,7 @@ export function createHealer(opts) {
     let finish = null;
     let current = body;
     const chain = []; // checkable sentences of this response, in order: { cracked, spliced }
+    const order = []; // seams of this response, in order, for repeatsOfMended
     while (true) {
       const up = await upstreamRequest(path, { ...current, stream: true }, req.headers);
       if (!up.ok) {
@@ -196,6 +212,7 @@ export function createHealer(opts) {
           if (r.checked) chain.push({ cracked: r.seams.length > 0, spliced: false });
           if (!r.seams.length) { emit(sentence); emitted += sentence; continue; }
           allSeams.push(...r.seams);
+          order.push(...r.seams.map((s) => ({ quantity: s.quantity, said: s.said, spliced: o.prefill !== "none" && splices < o.maxSplices })));
           const fixed = goldText(sentence, r);
           emit(fixed);
           emitted += o.style === "gold" ? r.mended : fixed;
@@ -216,12 +233,14 @@ export function createHealer(opts) {
         const r = maybeCheckable(pending) ? heal(pending, model) : { seams: [] };
         if (r.checked) chain.push({ cracked: r.seams.length > 0, spliced: false });
         allSeams.push(...r.seams);
+        order.push(...r.seams.map((s) => ({ quantity: s.quantity, said: s.said, spliced: false })));
         emit(goldText(pending, r));
         emitted += pending;
       }
       break;
     }
     countTransitions(chain, transitions);
+    if (splices) { stats.splicedResponses++; stats.repeatsAfterSplice += repeatsOfMended(order); }
     emit(footnote(allSeams));
     if (provider === "chat") {
       sse({ id, object: "chat.completion.chunk", created: Math.floor(Date.now() / 1000), model, choices: [{ index: 0, delta: {}, finish_reason: (finish && finish.finish) || "stop" }] });
