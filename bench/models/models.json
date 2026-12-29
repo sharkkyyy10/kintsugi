@@ -2405,121 +2405,13 @@
   "healer": null,
   "phantoms": [
     {
-      "name": "updates.open-pull-requests-limit",
-      "models": 2,
-      "mentions": 5,
-      "score": 5.169925001442312
-    },
-    {
-      "name": "body.validations.min_length",
-      "models": 2,
-      "mentions": 2,
-      "score": 3.169925001442312
-    },
-    {
-      "name": "broker_transport_options.wait_time_seconds",
-      "models": 2,
-      "mentions": 2,
-      "score": 3.169925001442312
-    },
-    {
-      "name": "DefaultCSRFConfig.TokenLength",
-      "models": 2,
-      "mentions": 2,
-      "score": 3.169925001442312
-    },
-    {
-      "name": "DefaultRateLimiterMemoryStoreConfig.ExpiresIn",
-      "models": 2,
-      "mentions": 2,
-      "score": 3.169925001442312
-    },
-    {
-      "name": "licenses.confidence-threshold",
-      "models": 2,
-      "mentions": 2,
-      "score": 3.169925001442312
-    },
-    {
-      "name": "MULTI_DB_DEFAULTS.gracePeriod",
-      "models": 2,
-      "mentions": 2,
-      "score": 3.169925001442312
-    },
-    {
-      "name": "MULTI_DB_DEFAULTS.healthCheck.numProbes",
-      "models": 2,
-      "mentions": 2,
-      "score": 3.169925001442312
-    },
-    {
-      "name": "transport_option.connect_timeout",
-      "models": 2,
-      "mentions": 2,
-      "score": 3.169925001442312
-    },
-    {
-      "name": "circuitBreaker.minRequestCount",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
-      "name": "circuitBreaker.windowTime",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
-      "name": "defaultConnectOptions.protocolVersion",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
-      "name": "DefaultCSRFConfig.CookieMaxAge",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
       "name": "libprotobuf-c",
       "models": 1,
       "mentions": 1,
       "score": 1
     },
     {
-      "name": "maxmemory-policy",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
-      "name": "MULTI_DB_DEFAULTS.failureDetector",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
-      "name": "registry.stopDelay",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
-      "name": "services.dragonfly.environment.HEALTHCHECK_PORT",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
       "name": "SO_LINGER_SEC",
-      "models": 1,
-      "mentions": 1,
-      "score": 1
-    },
-    {
-      "name": "tracking.shutdownTimeout",
       "models": 1,
       "mentions": 1,
       "score": 1
@@ -10517,5 +10409,6 @@
       "seams": [],
       "error": null
     }
-  ]
+  ],
+  "phantomsNote": "Re-filtered after the run with the corrected rule (a dotted path is known when every part exists), against all 42 benchmark repositories."
 }

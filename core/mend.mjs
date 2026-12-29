@@ -51,9 +51,10 @@ export function phantoms(answerText, knownIdentifiers) {
   const add = (name) => {
     const n = name.replace(/^--?/, "").replace(/\(\)$/, "");
     if (n.length < 3 || !/[_-]|[a-z][A-Z]/.test(n) || /^https?:/.test(n) || /\.\w{1,4}$/.test(n)) return;
-    if (knownIdentifiers.has(n) || knownIdentifiers.has(n.toLowerCase())) return;
-    const norm = splitIdentifier(n).join("_");
-    if (knownIdentifiers.has(norm)) return;
+    const knows = (x) => knownIdentifiers.has(x) || knownIdentifiers.has(x.toLowerCase()) || knownIdentifiers.has(splitIdentifier(x).join("_"));
+    if (knows(n)) return;
+    // a dotted path is known when every part exists: MULTI_DB_DEFAULTS.gracePeriod, broker_transport_options.wait_time_seconds
+    if (n.includes(".") && n.split(".").every((part) => part && knows(part))) return;
     out.set(n, (out.get(n) || 0) + 1);
   };
   for (const m of answerText.matchAll(/`([^`\n]{2,80})`/g)) for (const part of m[1].split(/[^\w.$-]+/)) if (part) add(part);

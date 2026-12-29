@@ -10,7 +10,7 @@ import { chronofold, factHistory } from "../node/history.mjs";
 import { probableRegressions } from "../node/reverse.mjs";
 import { Ledger } from "../node/ledger.mjs";
 import { createHealer, takeSentences, inoculation } from "../node/proxy.mjs";
-import { mend, knownIdentifiersOf } from "../core/mend.mjs";
+import { mend, knownIdentifiersOf, phantoms } from "../core/mend.mjs";
 import { effectiveDate, agentDelta, snapshotSeen, memoryTrust, recheckOrder, survivalFromCurves } from "../core/knowers.mjs";
 import { phantomDemand, expectationDebt } from "../core/demand.mjs";
 import { extractFile } from "../core/extract.mjs";
@@ -298,4 +298,10 @@ test("vendor names are accepted as aliases for the two wire shapes", async () =>
   const { PROTOCOL_ALIASES } = await import("../node/cli.mjs");
   for (const v of ["openai", "ollama", "vllm", "llama.cpp", "openrouter", "chat"]) assert.equal(PROTOCOL_ALIASES[v], "chat", v);
   for (const v of ["anthropic", "messages"]) assert.equal(PROTOCOL_ALIASES[v], "messages", v);
+});
+
+test("a dotted path whose every part exists in the project is not a phantom (node-redis, kombu)", () => {
+  const known = knownIdentifiersOf([{ path: "lib/config.ts", text: "export const MULTI_DB_DEFAULTS = { gracePeriod: 60_000, healthCheck: { numProbes: 3 } };\n" }, { path: "sqs.py", text: "broker_transport_options = {'wait_time_seconds': 10}\n" }]);
+  const p = phantoms("Set `MULTI_DB_DEFAULTS.gracePeriod`, `MULTI_DB_DEFAULTS.healthCheck.numProbes` and `broker_transport_options.wait_time_seconds`, or `MULTI_DB_DEFAULTS.warmupDelay`.", known);
+  assert.deepEqual(p.map((x) => x.name), ["MULTI_DB_DEFAULTS.warmupDelay"]);
 });
