@@ -34,6 +34,7 @@ usage: kintsugi <command> [path] [options]
   mend <answer|-> [path] repair an AI answer in gold, with the anatomy of each crack   --json --clean
   knows <answers…> [--repo path]  when a model's picture of the project was taken (effective date)
   regressions [path]     values that probably changed by accident (the docs and history disagree)
+  demand <models.json>   names models invent (phantom demand) and values they all get wrong (expectation debt)
   heal [path]            healing proxy for any model   --upstream URL --protocol chat|messages|openai|anthropic|ollama|vllm … --prefill none|messages|vllm --port N
   lsp | mcp              language server / MCP server on stdio
   version | help
@@ -149,7 +150,7 @@ export const PROTOCOL_ALIASES = {
 export async function main(argv, io = { out: (s) => process.stdout.write(s + "\n"), err: (s) => process.stderr.write(s + "\n") }) {
   const args = parseArgs(argv);
   let cmd = args._[0] || "check";
-  if (!["check", "fix", "why", "history", "halflife", "coverage", "gaps", "pack", "graph", "report", "hook", "lsp", "mcp", "version", "help", "mend", "knows", "regressions", "heal"].includes(cmd)) {
+  if (!["check", "fix", "why", "history", "halflife", "coverage", "gaps", "pack", "graph", "report", "hook", "lsp", "mcp", "version", "help", "mend", "knows", "regressions", "heal", "demand"].includes(cmd)) {
     if (existsSync(cmd)) { args._.unshift("check"); cmd = "check"; } else { io.err(HELP); return 2; }
   }
   const out = [];
@@ -350,6 +351,21 @@ export async function main(argv, io = { out: (s) => process.stdout.write(s + "\n
           out.push(dim(`      held for ${g.stableDays} days; changed in ${g.changedIn.sha.slice(0, 7)} “${g.changedIn.subject}”, which never mentions it; ${g.witnesses.length} source${g.witnesses.length === 1 ? "" : "s"} still say ${g.was}`));
           if (g.fix) out.push(dim(`      fix: restore ${g.fix.newText}`));
         }
+        flush();
+        return 0;
+      }
+      case "demand": {
+        const file = args._[1];
+        if (!file || !existsSync(file)) throw usage("demand needs a models.json from bench/models.mjs");
+        const report = JSON.parse(readFileSync(file, "utf8"));
+        const phantoms = report.phantoms || [], debt = (report.debt || []).filter((d) => d.wrong > 0);
+        if (args.flags.json) { out.push(JSON.stringify({ phantoms, debt }, null, 2)); flush(); return 0; }
+        out.push(gold("Phantom demand") + dim("  names models expect that the project does not have"));
+        if (!phantoms.length) out.push(dim("  none"));
+        for (const p of phantoms.slice(0, Number(args.flags.top) || 20)) out.push(`  ${p.name}  ${dim(`${p.models} model${p.models === 1 ? "" : "s"}, ${p.mentions} mention${p.mentions === 1 ? "" : "s"}`)}`);
+        out.push("", gold("Expectation debt") + dim("  values models get wrong, and wrong the same way"));
+        if (!debt.length) out.push(dim("  none"));
+        for (const d of debt.slice(0, Number(args.flags.top) || 20)) out.push(`  ${d.name || d.qkey}  ${dim(`${d.wrong} of ${d.total} wrong, ${Math.round(d.consensus * 100)}% agree on ${d.consensusValue ?? "?"}; debt ${d.debt.toFixed(2)}`)}`);
         flush();
         return 0;
       }

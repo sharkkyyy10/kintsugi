@@ -1,6 +1,6 @@
 import { extractFile, analyze, applyFixes, classify, mend, knownIdentifiersOf } from "./core/index.mjs";
 import { DEMO } from "./demo.mjs";
-import { seams, summary, crackItems, benchTable, benchLede, esc, mendHtml, survivalSvg, survivalLede } from "./view.mjs";
+import { seams, summary, crackItems, benchTable, benchLede, esc, mendHtml, survivalSvg, survivalLede, modelsTable, expectHtml } from "./view.mjs";
 
 const $ = (id) => document.getElementById(id);
 let files = new Map(Object.entries(DEMO));
@@ -98,5 +98,13 @@ fetch("/data/bench.json").then((r) => (r.ok ? r.json() : null)).then((data) => {
   $("halflife-lede").textContent = survivalLede(hl);
   $("halflife").innerHTML = survivalSvg(hl);
 }).catch(() => { $("bench-lede").textContent = "The benchmark could not be loaded."; });
+
+// ---- model benchmark (published from P10 on)
+fetch("/data/models.json").then((r) => (r.ok ? r.json() : null)).then((data) => {
+  if (!data) return;
+  $("models-sec").hidden = false;
+  $("models").innerHTML = modelsTable(data, data.sizes);
+  $("expect").innerHTML = expectHtml(data);
+}).catch(() => {});
 
 run();

@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import worker, { badge, badgeSvg } from "../worker/index.js";
-import { seams, summary, crackItems, benchTable, benchLede, survivalSvg, survivalLede } from "../site/src/view.mjs";
+import { seams, summary, crackItems, benchTable, benchLede, survivalSvg, survivalLede, modelsTable, expectHtml, modelLabel } from "../site/src/view.mjs";
 import { DEMO } from "../site/src/demo.mjs";
 import { extractFile, analyze } from "../core/index.mjs";
 
@@ -29,6 +29,20 @@ test("benchmark rendering", () => {
   const data = { totals: { repos: 2, tp: 3, fp: 0, precision: 1, baselineHeadFlags: 40, checked: 5, quantitative: 50 }, results: [{ repo: "x", facts: 3, checked: 2, quantitative: 9, flags: 1, baselineHeadFlags: 4 }] };
   assert.match(benchTable(data), /<td>x<\/td>/);
   assert.match(benchLede(data), /3 of 3 cracks were real/);
+});
+
+test("model results name no model: a letter and a size only", () => {
+  const data = { models: [{ name: "m1", asked: 120, rawAccuracy: 0.25, healedAccuracy: 0.5, fossil: 3, confusion: 4, fabrication: 20 }, { name: "m2", asked: 110, rawAccuracy: 0.2, healedAccuracy: 0.4, fossil: 1, confusion: 2, fabrication: 30 }],
+    phantoms: [{ name: "retryJitterMs", models: 2, mentions: 4 }], debt: [{ name: "SESSION_TTL", wrong: 2, total: 2, consensus: 1, consensusValue: "30 minutes" }, { name: "Z", wrong: 0, total: 2 }] };
+  const html = modelsTable(data, { m1: "8B", m2: "7B" });
+  assert.match(html, /model A \(8B parameters\)<\/td><td class="num">120<\/td><td class="num">25%<\/td><td class="num">50%/);
+  assert.match(html, /model B \(7B parameters\)/);
+  assert.doesNotMatch(html, /m1|m2/);
+  const ex = expectHtml(data);
+  assert.match(ex, /<code>retryJitterMs<\/code> <span class="n">2 models, 4 mentions/);
+  assert.match(ex, /SESSION_TTL<\/code> <span class="n">2 of 2 answers wrong, 100% of them saying 30 minutes/);
+  assert.doesNotMatch(ex, /<code>Z</);
+  assert.equal(modelLabel(2, {}, "x"), "model C");
 });
 
 test("truth half-life: a step line through every death, and an honest sentence", () => {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Build the static site: page files + the engine (copied verbatim) + the latest benchmark.
-import { cpSync, mkdirSync, rmSync, existsSync, readdirSync, copyFileSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync, existsSync, readdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,4 +13,12 @@ cpSync(join(ROOT, "site", "src"), DIST, { recursive: true });
 for (const f of readdirSync(join(ROOT, "core"))) if (f.endsWith(".mjs")) copyFileSync(join(ROOT, "core", f), join(DIST, "core", f));
 const bench = join(ROOT, "bench", "results", "results.json");
 if (existsSync(bench)) copyFileSync(bench, join(DIST, "data", "bench.json"));
+// the model benchmark without its per-question records, and the sizes the page labels models with (never their names)
+const models = join(ROOT, "bench", "models", "models.json");
+if (existsSync(models)) {
+  const { records, ...summary } = JSON.parse(readFileSync(models, "utf8"));
+  const sizesFile = join(ROOT, "bench", "models", "sizes.json");
+  summary.sizes = existsSync(sizesFile) ? JSON.parse(readFileSync(sizesFile, "utf8")) : {};
+  writeFileSync(join(DIST, "data", "models.json"), JSON.stringify(summary) + "\n");
+}
 console.log(`site built: ${DIST}`);

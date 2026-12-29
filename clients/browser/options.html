@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kintsugi options</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#1f1d1a}input{font:inherit;padding:4px 8px;width:60%}button{font:inherit}.note{opacity:.75;font-size:13px}</style></head>
+<body>
+<h1>Kintsugi</h1>
+<p>Choose the project that selected answers are mended against.</p>
+<form id="repo-form"><label for="repo">Public GitHub repository</label><br><input id="repo" placeholder="owner/name" autocomplete="off"> <button>Use it</button></form>
+<p><label for="files">Or files from disk</label><br><input id="files" type="file" multiple webkitdirectory></p>
+<p id="status" role="status"></p>
+<p class="note">Nothing is sent anywhere except requests to GitHub for the repository you name. Up to 400 files are read and kept in this browser.</p>
+<script type="module" src="options.js"></script>
+</body></html>

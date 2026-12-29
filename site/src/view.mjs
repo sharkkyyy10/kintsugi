@@ -75,6 +75,25 @@ export function survivalLede(hl) {
   return `${hl.claims} prose claims followed through history; ${hl.deaths} turned false while their own text stayed the same. After a year, ${pct(hl.s365)} were still true${band}. ${median}.`;
 }
 
+const LETTERS = "ABCDEFGH";
+/** "model A (8B parameters)": the site never names a model, only its letter and size. */
+export const modelLabel = (i, sizes, name) => `model ${LETTERS[i] || i + 1}${sizes && sizes[name] ? ` (${sizes[name]} parameters)` : ""}`;
+
+/** Raw versus healed accuracy, and the anatomy of the wrong answers, per model. */
+export function modelsTable(data, sizes = {}) {
+  const pct = (x) => (x == null ? "n/a" : `${Math.round(x * 1000) / 10}%`);
+  const head = `<thead><tr><th>Model</th><th class="num">Questions</th><th class="num">Right, raw</th><th class="num">Right, healed</th><th class="num">Fossils</th><th class="num">Confusions</th><th class="num">Fabrications</th></tr></thead>`;
+  const body = (data.models || []).map((m, i) => `<tr><td>${esc(modelLabel(i, sizes, m.name))}</td><td class="num">${m.asked}</td><td class="num">${pct(m.rawAccuracy)}</td><td class="num">${pct(m.healedAccuracy)}</td><td class="num">${m.fossil}</td><td class="num">${m.confusion}</td><td class="num">${m.fabrication}</td></tr>`).join("");
+  return head + `<tbody>${body}</tbody>`;
+}
+
+/** What models expect: the five names most often invented, and the five values most often wrong the same way. */
+export function expectHtml(data) {
+  const ph = (data.phantoms || []).slice(0, 5).map((p) => `<li><code>${esc(p.name)}</code> <span class="n">${p.models} model${p.models === 1 ? "" : "s"}, ${p.mentions} mention${p.mentions === 1 ? "" : "s"}</span></li>`).join("");
+  const debt = (data.debt || []).filter((d) => d.wrong > 0).slice(0, 5).map((d) => `<li><code>${esc(d.name || d.qkey)}</code> <span class="n">${d.wrong} of ${d.total} answers wrong${d.consensusValue ? `, ${Math.round(d.consensus * 100)}% of them saying ${esc(d.consensusValue)}` : ""}</span></li>`).join("");
+  return `<h3>Names models invent</h3>${ph ? `<ol>${ph}</ol>` : "<p>None in this run.</p>"}<h3>Values models get wrong the same way</h3>${debt ? `<ol>${debt}</ol>` : "<p>None in this run.</p>"}`;
+}
+
 const ANATOMY = { fossil: "was true earlier", confusion: "belongs to another setting", fabrication: "was never true here", contradicted: "contradicts the project" };
 
 /** A mended answer as HTML: struck original, gold repair, and where each truth came from. */

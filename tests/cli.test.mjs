@@ -85,3 +85,16 @@ test("kintsugi's own repository has no cracks", () => {
   const r = run(["check", root, "--fail-on", "warning"]);
   assert.equal(r.status, 0, r.stdout);
 });
+
+test("demand: phantom names and expectation debt from a model benchmark report", () => {
+  const dir = writeProject({ "models.json": JSON.stringify({ phantoms: [{ name: "retryJitterMs", models: 2, mentions: 5, score: 4 }], debt: [{ qkey: "ttl+session", name: "SESSION_TTL", models: 2, wrong: 2, total: 2, wrongRate: 1, consensus: 1, consensusValue: "30 minutes", debt: 1 }, { qkey: "x", name: "X", wrong: 0, total: 2, consensus: 0, debt: 0 }] }) });
+  dirs.push(dir);
+  const r = run(["demand", join(dir, "models.json")]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /retryJitterMs\s+2 models, 5 mentions/);
+  assert.match(r.stdout, /SESSION_TTL\s+2 of 2 wrong, 100% agree on 30 minutes; debt 1\.00/);
+  assert.doesNotMatch(r.stdout, /\bX\b  /, "a value nobody gets wrong is no debt");
+  const j = JSON.parse(run(["demand", join(dir, "models.json"), "--json"]).stdout);
+  assert.equal(j.debt.length, 1);
+  assert.equal(run(["demand", join(dir, "missing.json")]).status, 2);
+});

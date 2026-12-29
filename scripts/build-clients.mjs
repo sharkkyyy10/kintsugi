@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Package the editor clients into dist/: a VS Code .vsix and an Obsidian plugin zip.
-// usage: node scripts/build-clients.mjs [vscode] [obsidian]
+// usage: node scripts/build-clients.mjs [vscode] [obsidian] [browser]
 import { cpSync, mkdirSync, rmSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,5 +42,20 @@ if (all || want.includes("obsidian")) {
   if (existsSync("/usr/bin/zip") || process.platform !== "win32") {
     try { execFileSync("zip", ["-qr", join(DIST, `kintsugi-obsidian-${version}.zip`), "kintsugi"], { cwd: join(DIST, "obsidian") }); } catch { console.log("zip not available; plugin folder is in dist/obsidian/kintsugi"); }
   }
+}
+if (all || want.includes("browser")) {
+  const dir = join(ROOT, "clients", "browser");
+  const out = join(DIST, "browser", "kintsugi");
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  for (const [src, dst] of [["background.mjs", "background.js"], ["options.mjs", "options.js"]]) {
+    execFileSync(npx, ["--yes", "esbuild@0.24", join(dir, "src", src), "--bundle", "--format=esm", "--platform=browser", "--target=chrome120", `--outfile=${join(out, dst)}`], { stdio: "inherit" });
+  }
+  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+  manifest.version = version;
+  writeFileSync(join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+  cpSync(join(dir, "options.html"), join(out, "options.html"));
+  cpSync(join(ROOT, "LICENSE"), join(out, "LICENSE"));
+  try { execFileSync("zip", ["-qr", join(DIST, `kintsugi-browser-${version}.zip`), "kintsugi"], { cwd: join(DIST, "browser") }); } catch { console.log("zip not available; the extension folder is in dist/browser/kintsugi"); }
 }
 console.log("clients built in dist/");
