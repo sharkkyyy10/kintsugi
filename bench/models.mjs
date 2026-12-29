@@ -67,13 +67,28 @@ export function grade(text, question) {
   return { right, wrong, correct: right && !wrong, answered: ms.length > 0 };
 }
 
-async function ask(model, prompt) {
+export async function ask(model, prompt) {
   const t0 = Date.now();
   const headers = { "content-type": "application/json" };
   const key = process.env[`KINTSUGI_MODEL_KEY_${model.name.toUpperCase().replace(/[^A-Z0-9]/g, "_")}`];
   if (key) headers.authorization = `Bearer ${key}`;
   const res = await fetch(`${model.url.replace(/\/$/, "")}/chat/completions`, { method: "POST", headers, body: JSON.stringify({ ...(model.extra || {}), model: model.model, temperature: 0, messages: [{ role: "user", content: prompt }] }), signal: AbortSignal.timeout(Number(process.env.KINTSUGI_ASK_TIMEOUT_MS || 180000)) }); // a stuck request fails this question, not the run
   if (!res.ok) throw new Error(`${model.name}: HTTP ${res.status}`);
+  if ((model.extra || {}).stream) { // "?stream=true": read the event stream, as a chat client would (splice-and-resume needs it)
+    let text = "", buf = "";
+    const dec = new TextDecoder();
+    for await (const chunk of res.body) {
+      buf += dec.decode(chunk, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const data = buf.slice(0, i).split("\n").filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join("");
+        buf = buf.slice(i + 2);
+        if (!data || data === "[DONE]") continue;
+        try { const d = JSON.parse(data).choices?.[0]?.delta?.content; if (d) text += d; } catch { /* a comment or keep-alive line */ }
+      }
+    }
+    return { text, usage: null, ms: Date.now() - t0 };
+  }
   const j = await res.json();
   return { text: (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "", usage: j.usage || null, ms: Date.now() - t0 };
 }
@@ -84,7 +99,7 @@ export function parseModels(spec) {
     if (!m) throw new Error(`bad model spec "${s}" (expected name=baseUrl#model)`);
     // "m3=http://…/v1#model?reasoning_effort=none": request fields after "?" go into every request for that model
     const [model, query] = m[3].split("?");
-    const extra = Object.fromEntries(new URLSearchParams(query || ""));
+    const extra = Object.fromEntries([...new URLSearchParams(query || "")].map(([k, v]) => [k, v === "true" ? true : v === "false" ? false : v]));
     return { name: m[1], url: m[2], model, ...(query ? { extra } : {}) };
   });
 }

@@ -67,3 +67,15 @@ test("benchmark: stale model is dated, fossils counted, healing measured", async
     assert.equal(s.tokensIn, 60);
   } finally { stale.server.close(); fresh.server.close(); }
 });
+
+test("model client can read an event stream, so splicing proxies are measured as chat clients use them", async () => {
+  const { createServer } = await import("node:http");
+  const srv = createServer((req, res) => { res.writeHead(200, { "content-type": "text/event-stream" }); for (const t of ["The TTL ", "is 15 minutes."]) res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: t } }] })}\n\n`); res.end("data: [DONE]\n\n"); });
+  await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
+  try {
+    const [m] = parseModels(`s=http://127.0.0.1:${srv.address().port}/v1#x?stream=true`);
+    assert.equal(m.extra.stream, true);
+    const { ask } = await import("../bench/models.mjs");
+    assert.equal((await ask(m, "q")).text, "The TTL is 15 minutes.");
+  } finally { srv.close(); }
+});
