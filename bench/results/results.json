@@ -1,57 +1,57 @@
 {
-  "generatedAt": "2026-12-22T23:20:36.596Z",
+  "generatedAt": "2026-12-22T23:44:55.156Z",
   "maxCommits": 400,
   "totals": {
     "repos": 546,
-    "flags": 40,
-    "tp": 35,
-    "fp": 0,
-    "unlabeled": 5,
-    "precision": 1,
+    "flags": 41,
+    "tp": 40,
+    "fp": 1,
+    "unlabeled": 0,
+    "precision": 0.975609756097561,
     "quantitative": 83325,
-    "checked": 7176,
-    "checkable": 0.08612061206120612,
-    "baselineHeadFlags": 10892,
-    "mutationRecall": 0.9940298507462687,
-    "mutationRecallLoud": 0.3805970149253731,
-    "baselineMutationRecall": 0.06716417910447761,
-    "mutationFalseAlarms": 31,
-    "mutations": 386,
+    "checked": 8137,
+    "checkable": 0.09765376537653765,
+    "baselineHeadFlags": 10891,
+    "mutationRecall": 0.9941944847605225,
+    "mutationRecallLoud": 0.38316400580551524,
+    "baselineMutationRecall": 0.06966618287373004,
+    "mutationFalseAlarms": 35,
+    "mutations": 399,
     "docRepairs": 496,
     "repairsBound": 49,
     "repairsFlaggedBefore": 21,
-    "claimsObserved": 6183,
-    "deaths": 131,
+    "claimsObserved": 6648,
+    "deaths": 144,
     "competingRisks": {
-      "edits": 1607,
-      "drifts": 131,
+      "edits": 1676,
+      "drifts": 144,
       "at": {
         "90": {
-          "naiveDrift": 0.0176,
-          "drift": 0.0158,
-          "edit": 0.1961
+          "naiveDrift": 0.0184,
+          "drift": 0.0166,
+          "edit": 0.1903
         },
         "365": {
-          "naiveDrift": 0.0291,
-          "drift": 0.0242,
-          "edit": 0.3244
+          "naiveDrift": 0.0281,
+          "drift": 0.0238,
+          "edit": 0.3028
         },
         "730": {
-          "naiveDrift": 0.0477,
-          "drift": 0.0358,
-          "edit": 0.4145
+          "naiveDrift": 0.0411,
+          "drift": 0.0323,
+          "edit": 0.3705
         }
       }
     },
     "halfLife": {
-      "claims": 6183,
-      "deaths": 131,
+      "claims": 6648,
+      "deaths": 144,
       "medianDays": null,
-      "s365": 0.970942264107603,
+      "s365": 0.9718918260881707,
       "ci365": {
-        "s": 0.970942264107603,
-        "lo": 0.964866641210308,
-        "hi": 0.977017887004898
+        "s": 0.9718918260881707,
+        "lo": 0.9664472391405922,
+        "hi": 0.9773364130357493
       },
       "maxFollowUpDays": 4668,
       "curve": [
@@ -97,7 +97,7 @@
         },
         {
           "t": 1,
-          "s": 0.997
+          "s": 0.998
         },
         {
           "t": 1,
@@ -117,11 +117,11 @@
         },
         {
           "t": 3,
-          "s": 0.996
+          "s": 0.997
         },
         {
           "t": 3,
-          "s": 0.996
+          "s": 0.997
         },
         {
           "t": 4,
@@ -141,11 +141,11 @@
         },
         {
           "t": 13,
-          "s": 0.995
+          "s": 0.996
         },
         {
           "t": 16,
-          "s": 0.995
+          "s": 0.996
         },
         {
           "t": 16,
@@ -153,35 +153,43 @@
         },
         {
           "t": 17,
-          "s": 0.995
+          "s": 0.994
         },
         {
           "t": 17,
-          "s": 0.995
+          "s": 0.994
+        },
+        {
+          "t": 17,
+          "s": 0.994
         },
         {
           "t": 19,
-          "s": 0.994
-        },
-        {
-          "t": 23,
-          "s": 0.994
-        },
-        {
-          "t": 24,
           "s": 0.993
         },
         {
-          "t": 26,
+          "t": 23,
+          "s": 0.993
+        },
+        {
+          "t": 24,
           "s": 0.992
         },
         {
+          "t": 24,
+          "s": 0.992
+        },
+        {
+          "t": 26,
+          "s": 0.991
+        },
+        {
           "t": 27,
-          "s": 0.99
+          "s": 0.989
         },
         {
           "t": 30,
-          "s": 0.99
+          "s": 0.989
         },
         {
           "t": 33,
@@ -189,59 +197,63 @@
         },
         {
           "t": 40,
-          "s": 0.989
-        },
-        {
-          "t": 42,
-          "s": 0.989
-        },
-        {
-          "t": 44,
-          "s": 0.989
-        },
-        {
-          "t": 45,
           "s": 0.988
         },
         {
-          "t": 54,
+          "t": 42,
+          "s": 0.988
+        },
+        {
+          "t": 42,
+          "s": 0.988
+        },
+        {
+          "t": 44,
           "s": 0.987
+        },
+        {
+          "t": 45,
+          "s": 0.987
+        },
+        {
+          "t": 54,
+          "s": 0.986
         },
         {
           "t": 55,
-          "s": 0.987
+          "s": 0.986
         },
         {
           "t": 56,
-          "s": 0.987
+          "s": 0.986
         },
         {
           "t": 57,
-          "s": 0.987
+          "s": 0.985
         },
         {
           "t": 59,
-          "s": 0.984
+          "s": 0.983
         },
         {
           "t": 63,
-          "s": 0.984
+          "s": 0.983
         },
         {
           "t": 65,
-          "s": 0.984
+          "s": 0.983
         },
         {
           "t": 70,
-          "s": 0.983
+          "s": 0.982
         },
         {
           "t": 71,
-          "s": 0.983
+          "s": 0.982
         },
         {
           "t": 74,
-          "s": 0.983
+          "s": 0.982
         },
         {
           "t": 76,
@@ -249,11 +261,11 @@
         },
         {
           "t": 97,
-          "s": 0.982
+          "s": 0.981
         },
         {
           "t": 112,
-          "s": 0.982
+          "s": 0.981
         },
         {
           "t": 115,
@@ -261,11 +273,11 @@
         },
         {
           "t": 128,
-          "s": 0.981
+          "s": 0.98
         },
         {
           "t": 128,
-          "s": 0.981
+          "s": 0.98
         },
         {
           "t": 129,
@@ -273,7 +285,7 @@
         },
         {
           "t": 131,
-          "s": 0.98
+          "s": 0.979
         },
         {
           "t": 134,
@@ -293,7 +305,7 @@
         },
         {
           "t": 170,
-          "s": 0.978
+          "s": 0.977
         },
         {
           "t": 183,
@@ -313,7 +325,7 @@
         },
         {
           "t": 254,
-          "s": 0.974
+          "s": 0.975
         },
         {
           "t": 276,
@@ -321,11 +333,11 @@
         },
         {
           "t": 280,
-          "s": 0.973
+          "s": 0.974
         },
         {
           "t": 283,
-          "s": 0.972
+          "s": 0.973
         },
         {
           "t": 304,
@@ -333,91 +345,95 @@
         },
         {
           "t": 323,
-          "s": 0.971
+          "s": 0.972
         },
         {
           "t": 378,
+          "s": 0.971
+        },
+        {
+          "t": 400,
           "s": 0.97
         },
         {
           "t": 400,
-          "s": 0.969
-        },
-        {
-          "t": 400,
-          "s": 0.968
+          "s": 0.97
         },
         {
           "t": 413,
-          "s": 0.967
+          "s": 0.969
         },
         {
           "t": 474,
-          "s": 0.966
+          "s": 0.968
         },
         {
           "t": 504,
-          "s": 0.965
+          "s": 0.967
         },
         {
           "t": 507,
-          "s": 0.962
+          "s": 0.966
         },
         {
           "t": 519,
-          "s": 0.961
+          "s": 0.965
         },
         {
           "t": 552,
-          "s": 0.96
+          "s": 0.964
         },
         {
           "t": 583,
-          "s": 0.957
+          "s": 0.962
         },
         {
           "t": 605,
-          "s": 0.955
+          "s": 0.961
         },
         {
           "t": 615,
-          "s": 0.954
+          "s": 0.96
         },
         {
           "t": 714,
-          "s": 0.952
+          "s": 0.959
         },
         {
           "t": 859,
-          "s": 0.95
+          "s": 0.957
         },
         {
           "t": 904,
-          "s": 0.948
+          "s": 0.955
         },
         {
           "t": 937,
-          "s": 0.943
+          "s": 0.95
         },
         {
           "t": 1100,
-          "s": 0.94
+          "s": 0.947
         },
         {
           "t": 1184,
-          "s": 0.936
+          "s": 0.943
+        },
+        {
+          "t": 1248,
+          "s": 0.94
         },
         {
           "t": 1354,
-          "s": 0.931
+          "s": 0.935
         },
         {
           "t": 1579,
-          "s": 0.922
+          "s": 0.927
         },
         {
           "t": 1865,
-          "s": 0.9
+          "s": 0.907
         }
       ]
     }
@@ -425,7 +441,7 @@
   "results": [
     {
       "repo": "Agents",
-      "seconds": 3.184,
+      "seconds": 3.145,
       "files": 156,
       "facts": 172,
       "quantitative": 201,
@@ -459,7 +475,7 @@
     },
     {
       "repo": "Amplitude-JavaScript",
-      "seconds": 23.987,
+      "seconds": 23.308,
       "files": 61,
       "facts": 31,
       "quantitative": 22,
@@ -493,7 +509,7 @@
     },
     {
       "repo": "Audnexus.bundle",
-      "seconds": 0.611,
+      "seconds": 0.551,
       "files": 9,
       "facts": 4,
       "quantitative": 8,
@@ -527,7 +543,7 @@
     },
     {
       "repo": "BetterDiscordPanel",
-      "seconds": 0.547,
+      "seconds": 0.641,
       "files": 46,
       "facts": 9,
       "quantitative": 7,
@@ -561,7 +577,7 @@
     },
     {
       "repo": "BetterSoundCloud",
-      "seconds": 16.191,
+      "seconds": 17.666,
       "files": 143,
       "facts": 218,
       "quantitative": 639,
@@ -595,7 +611,7 @@
     },
     {
       "repo": "CUP",
-      "seconds": 9.063,
+      "seconds": 9.049,
       "files": 94,
       "facts": 44,
       "quantitative": 63,
@@ -629,7 +645,7 @@
     },
     {
       "repo": "ChattyPlay-Agent",
-      "seconds": 52.827,
+      "seconds": 51.955,
       "files": 764,
       "facts": 110723,
       "quantitative": 39,
@@ -663,7 +679,7 @@
     },
     {
       "repo": "ComfyJS",
-      "seconds": 0.803,
+      "seconds": 0.794,
       "files": 6,
       "facts": 2,
       "quantitative": 1,
@@ -697,7 +713,7 @@
     },
     {
       "repo": "Duel-Agents",
-      "seconds": 0.236,
+      "seconds": 0.199,
       "files": 36,
       "facts": 11,
       "quantitative": 5,
@@ -731,7 +747,7 @@
     },
     {
       "repo": "Face-Liveness-Detection-SDK-Linux",
-      "seconds": 0.193,
+      "seconds": 0.209,
       "files": 12,
       "facts": 15,
       "quantitative": 13,
@@ -765,7 +781,7 @@
     },
     {
       "repo": "FakeRest",
-      "seconds": 0.872,
+      "seconds": 0.826,
       "files": 19,
       "facts": 3,
       "quantitative": 8,
@@ -785,9 +801,9 @@
       "history": {
         "commits": 216,
         "snapshots": 26,
-        "claims": 2,
+        "claims": 22,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 22,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 3,
@@ -799,7 +815,7 @@
     },
     {
       "repo": "Flask-SocketIO",
-      "seconds": 5.814,
+      "seconds": 5.979,
       "files": 13,
       "facts": 2,
       "quantitative": 22,
@@ -833,12 +849,12 @@
     },
     {
       "repo": "GraphRAG-SDK",
-      "seconds": 27.979,
+      "seconds": 29.677,
       "files": 134,
-      "facts": 282,
+      "facts": 284,
       "quantitative": 740,
-      "checked": 169,
-      "checkable": 0.22837837837837838,
+      "checked": 176,
+      "checkable": 0.23783783783783785,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -849,7 +865,7 @@
       "caught": 32,
       "caughtLoud": 15,
       "baseCaught": 0,
-      "falseAlarms": 3,
+      "falseAlarms": 5,
       "history": {
         "commits": 177,
         "snapshots": 163,
@@ -867,7 +883,7 @@
     },
     {
       "repo": "JLC2KiCad_lib",
-      "seconds": 0.623,
+      "seconds": 0.77,
       "files": 13,
       "facts": 13,
       "quantitative": 5,
@@ -901,7 +917,7 @@
     },
     {
       "repo": "LAP",
-      "seconds": 2.439,
+      "seconds": 2.221,
       "files": 84,
       "facts": 32,
       "quantitative": 118,
@@ -935,7 +951,7 @@
     },
     {
       "repo": "MQTT.js",
-      "seconds": 5.728,
+      "seconds": 6.833,
       "files": 54,
       "facts": 26,
       "quantitative": 48,
@@ -969,7 +985,7 @@
     },
     {
       "repo": "ODrive",
-      "seconds": 0.672,
+      "seconds": 0.823,
       "files": 22,
       "facts": 12,
       "quantitative": 0,
@@ -1003,12 +1019,12 @@
     },
     {
       "repo": "Patter",
-      "seconds": 48.261,
+      "seconds": 51.442,
       "files": 540,
-      "facts": 790,
+      "facts": 792,
       "quantitative": 1939,
-      "checked": 330,
-      "checkable": 0.1701908200103146,
+      "checked": 376,
+      "checkable": 0.19391438886023724,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -1023,11 +1039,11 @@
       "history": {
         "commits": 149,
         "snapshots": 127,
-        "claims": 390,
-        "deaths": 1,
-        "bornWrong": 28,
+        "claims": 416,
+        "deaths": 7,
+        "bornWrong": 42,
         "medianDays": null,
-        "s365": 0.9969135802469136,
+        "s365": 0.97857944092969,
         "maxFollowUpDays": 136,
         "docRepairs": 2,
         "repairsBound": 0,
@@ -1037,7 +1053,7 @@
     },
     {
       "repo": "Playwright-reCAPTCHA",
-      "seconds": 1.052,
+      "seconds": 1.374,
       "files": 18,
       "facts": 14,
       "quantitative": 11,
@@ -1071,7 +1087,7 @@
     },
     {
       "repo": "PowerWeChat",
-      "seconds": 5.398,
+      "seconds": 5.396,
       "files": 1090,
       "facts": 166,
       "quantitative": 28,
@@ -1105,7 +1121,7 @@
     },
     {
       "repo": "PyExcelerate",
-      "seconds": 0.948,
+      "seconds": 0.84,
       "files": 26,
       "facts": 300,
       "quantitative": 4,
@@ -1139,12 +1155,12 @@
     },
     {
       "repo": "PyMySQL",
-      "seconds": 6.451,
+      "seconds": 7.39,
       "files": 37,
       "facts": 493,
       "quantitative": 23,
-      "checked": 1,
-      "checkable": 0.043478260869565216,
+      "checked": 2,
+      "checkable": 0.08695652173913043,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -1173,7 +1189,7 @@
     },
     {
       "repo": "PyPtt",
-      "seconds": 6.064,
+      "seconds": 6.436,
       "files": 101,
       "facts": 40,
       "quantitative": 68,
@@ -1207,7 +1223,7 @@
     },
     {
       "repo": "Pyrlang",
-      "seconds": 3.364,
+      "seconds": 3.415,
       "files": 41,
       "facts": 79,
       "quantitative": 71,
@@ -1241,29 +1257,29 @@
     },
     {
       "repo": "WebSocket-Node",
-      "seconds": 2.437,
+      "seconds": 2.608,
       "files": 25,
       "facts": 15,
       "quantitative": 31,
-      "checked": 1,
-      "checkable": 0.03225806451612903,
+      "checked": 10,
+      "checkable": 0.3225806451612903,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 2,
-      "mutations": 1,
-      "expected": 1,
-      "caught": 1,
-      "caughtLoud": 0,
+      "mutations": 4,
+      "expected": 4,
+      "caught": 4,
+      "caughtLoud": 2,
       "baseCaught": 1,
       "falseAlarms": 0,
       "history": {
         "commits": 400,
         "snapshots": 286,
-        "claims": 2,
+        "claims": 11,
         "deaths": 0,
-        "bornWrong": 2,
+        "bornWrong": 4,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 3889,
@@ -1275,7 +1291,7 @@
     },
     {
       "repo": "a2a-go",
-      "seconds": 5.119,
+      "seconds": 5.978,
       "files": 214,
       "facts": 72,
       "quantitative": 74,
@@ -1309,7 +1325,7 @@
     },
     {
       "repo": "actions-up",
-      "seconds": 2.725,
+      "seconds": 2.835,
       "files": 201,
       "facts": 38,
       "quantitative": 39,
@@ -1343,7 +1359,7 @@
     },
     {
       "repo": "aedes",
-      "seconds": 1.974,
+      "seconds": 1.901,
       "files": 39,
       "facts": 30,
       "quantitative": 58,
@@ -1363,7 +1379,7 @@
       "history": {
         "commits": 400,
         "snapshots": 277,
-        "claims": 1,
+        "claims": 3,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
@@ -1377,7 +1393,7 @@
     },
     {
       "repo": "agenda",
-      "seconds": 6.742,
+      "seconds": 6.11,
       "files": 131,
       "facts": 48,
       "quantitative": 138,
@@ -1411,7 +1427,7 @@
     },
     {
       "repo": "agx",
-      "seconds": 8.823,
+      "seconds": 8.995,
       "files": 26,
       "facts": 116,
       "quantitative": 89,
@@ -1445,7 +1461,7 @@
     },
     {
       "repo": "aio-pika",
-      "seconds": 3.125,
+      "seconds": 3.033,
       "files": 44,
       "facts": 20,
       "quantitative": 61,
@@ -1479,7 +1495,7 @@
     },
     {
       "repo": "aiocache",
-      "seconds": 0.737,
+      "seconds": 0.961,
       "files": 29,
       "facts": 11,
       "quantitative": 16,
@@ -1513,7 +1529,7 @@
     },
     {
       "repo": "aiohttp",
-      "seconds": 5.313,
+      "seconds": 6.868,
       "files": 307,
       "facts": 157,
       "quantitative": 217,
@@ -1547,7 +1563,7 @@
     },
     {
       "repo": "aiokafka",
-      "seconds": 9.892,
+      "seconds": 9.508,
       "files": 84,
       "facts": 77,
       "quantitative": 101,
@@ -1581,7 +1597,7 @@
     },
     {
       "repo": "aiomysql",
-      "seconds": 1.461,
+      "seconds": 1.568,
       "files": 30,
       "facts": 20,
       "quantitative": 14,
@@ -1615,7 +1631,7 @@
     },
     {
       "repo": "aiopg",
-      "seconds": 1.34,
+      "seconds": 1.111,
       "files": 28,
       "facts": 15,
       "quantitative": 6,
@@ -1649,7 +1665,7 @@
     },
     {
       "repo": "aiosmtpd",
-      "seconds": 3.027,
+      "seconds": 3.25,
       "files": 41,
       "facts": 284,
       "quantitative": 37,
@@ -1669,7 +1685,7 @@
       "history": {
         "commits": 400,
         "snapshots": 209,
-        "claims": 10,
+        "claims": 11,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
@@ -1683,7 +1699,7 @@
     },
     {
       "repo": "alertmanager",
-      "seconds": 6.882,
+      "seconds": 7.114,
       "files": 337,
       "facts": 100,
       "quantitative": 100,
@@ -1717,7 +1733,7 @@
     },
     {
       "repo": "aligo",
-      "seconds": 2.654,
+      "seconds": 2.549,
       "files": 203,
       "facts": 38,
       "quantitative": 23,
@@ -1751,7 +1767,7 @@
     },
     {
       "repo": "aliyun-openapi-python-sdk",
-      "seconds": 35.02,
+      "seconds": 33.999,
       "files": 17469,
       "facts": 655,
       "quantitative": 291,
@@ -1785,7 +1801,7 @@
     },
     {
       "repo": "alloy-scenarios",
-      "seconds": 22.627,
+      "seconds": 23.929,
       "files": 503,
       "facts": 2226,
       "quantitative": 679,
@@ -1819,7 +1835,7 @@
     },
     {
       "repo": "amqp091-go",
-      "seconds": 10.362,
+      "seconds": 10.653,
       "files": 31,
       "facts": 38,
       "quantitative": 46,
@@ -1853,7 +1869,7 @@
     },
     {
       "repo": "amqplib",
-      "seconds": 2.293,
+      "seconds": 2.323,
       "files": 33,
       "facts": 106,
       "quantitative": 26,
@@ -1887,7 +1903,7 @@
     },
     {
       "repo": "analytics-next",
-      "seconds": 2.62,
+      "seconds": 2.378,
       "files": 324,
       "facts": 121,
       "quantitative": 63,
@@ -1955,14 +1971,14 @@
     },
     {
       "repo": "ansible-runner",
-      "seconds": 3.731,
+      "seconds": 3.691,
       "files": 55,
       "facts": 18,
       "quantitative": 49,
-      "checked": 16,
-      "checkable": 0.32653061224489793,
-      "flags": 0,
-      "tp": 0,
+      "checked": 17,
+      "checkable": 0.3469387755102041,
+      "flags": 1,
+      "tp": 1,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 6,
@@ -1977,7 +1993,7 @@
         "snapshots": 170,
         "claims": 4,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 5,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 504,
@@ -1989,7 +2005,7 @@
     },
     {
       "repo": "antares",
-      "seconds": 7.194,
+      "seconds": 6.272,
       "files": 413,
       "facts": 213,
       "quantitative": 121,
@@ -2023,7 +2039,7 @@
     },
     {
       "repo": "ants",
-      "seconds": 2.87,
+      "seconds": 2.744,
       "files": 26,
       "facts": 19,
       "quantitative": 2,
@@ -2059,7 +2075,7 @@
     },
     {
       "repo": "anyio",
-      "seconds": 5.838,
+      "seconds": 5.979,
       "files": 212,
       "facts": 44,
       "quantitative": 98,
@@ -2093,7 +2109,7 @@
     },
     {
       "repo": "api",
-      "seconds": 5.033,
+      "seconds": 5.199,
       "files": 652,
       "facts": 77,
       "quantitative": 75,
@@ -2127,7 +2143,7 @@
     },
     {
       "repo": "apscheduler",
-      "seconds": 4.319,
+      "seconds": 4.25,
       "files": 59,
       "facts": 29,
       "quantitative": 14,
@@ -2161,7 +2177,7 @@
     },
     {
       "repo": "ariadne-codegen",
-      "seconds": 3.422,
+      "seconds": 3.706,
       "files": 96,
       "facts": 38,
       "quantitative": 65,
@@ -2195,7 +2211,7 @@
     },
     {
       "repo": "arq",
-      "seconds": 2.701,
+      "seconds": 2.575,
       "files": 17,
       "facts": 23,
       "quantitative": 10,
@@ -2229,7 +2245,7 @@
     },
     {
       "repo": "art",
-      "seconds": 4.138,
+      "seconds": 4.353,
       "files": 25,
       "facts": 20,
       "quantitative": 13,
@@ -2263,7 +2279,7 @@
     },
     {
       "repo": "ascii-magic-art",
-      "seconds": 3.211,
+      "seconds": 3.067,
       "files": 747,
       "facts": 313,
       "quantitative": 125,
@@ -2297,7 +2313,7 @@
     },
     {
       "repo": "asqav-sdk",
-      "seconds": 40.127,
+      "seconds": 38.311,
       "files": 358,
       "facts": 783,
       "quantitative": 351,
@@ -2331,7 +2347,7 @@
     },
     {
       "repo": "asyncpg",
-      "seconds": 9.764,
+      "seconds": 9.19,
       "files": 42,
       "facts": 36,
       "quantitative": 110,
@@ -2365,7 +2381,7 @@
     },
     {
       "repo": "asynq",
-      "seconds": 6.418,
+      "seconds": 6.004,
       "files": 55,
       "facts": 47,
       "quantitative": 46,
@@ -2399,12 +2415,12 @@
     },
     {
       "repo": "auth",
-      "seconds": 8.087,
+      "seconds": 9.316,
       "files": 71,
       "facts": 39,
       "quantitative": 136,
-      "checked": 5,
-      "checkable": 0.03676470588235294,
+      "checked": 7,
+      "checkable": 0.051470588235294115,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -2433,7 +2449,7 @@
     },
     {
       "repo": "auth0.js",
-      "seconds": 1.916,
+      "seconds": 1.602,
       "files": 68,
       "facts": 35,
       "quantitative": 37,
@@ -2467,7 +2483,7 @@
     },
     {
       "repo": "autoNumeric",
-      "seconds": 197.897,
+      "seconds": 227.507,
       "files": 23,
       "facts": 4,
       "quantitative": 109,
@@ -2477,7 +2493,7 @@
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
-      "baselineHeadFlags": 12,
+      "baselineHeadFlags": 11,
       "mutations": 0,
       "expected": 0,
       "caught": 0,
@@ -2487,9 +2503,9 @@
       "history": {
         "commits": 400,
         "snapshots": 307,
-        "claims": 4,
+        "claims": 3,
         "deaths": 0,
-        "bornWrong": 4,
+        "bornWrong": 3,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 1846,
@@ -2501,18 +2517,16 @@
     },
     {
       "repo": "autocannon",
-      "seconds": 2.341,
+      "seconds": 2.155,
       "files": 36,
       "facts": 17,
       "quantitative": 36,
       "checked": 3,
       "checkable": 0.08333333333333333,
       "flags": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
-      "unlabeled": [
-        "README.md:432:contradicted Says 1, but sampleInt is 1000 (autocannon.js:91)."
-      ],
+      "unlabeled": [],
       "baselineHeadFlags": 2,
       "mutations": 1,
       "expected": 1,
@@ -2537,7 +2551,7 @@
     },
     {
       "repo": "ava",
-      "seconds": 5.337,
+      "seconds": 5.635,
       "files": 163,
       "facts": 15,
       "quantitative": 47,
@@ -2571,7 +2585,7 @@
     },
     {
       "repo": "avvio",
-      "seconds": 1.062,
+      "seconds": 0.971,
       "files": 22,
       "facts": 17,
       "quantitative": 11,
@@ -2605,7 +2619,7 @@
     },
     {
       "repo": "awesome-ui-component-library",
-      "seconds": 7.016,
+      "seconds": 8.187,
       "files": 8,
       "facts": 3,
       "quantitative": 32,
@@ -2639,7 +2653,7 @@
     },
     {
       "repo": "axios",
-      "seconds": 9.805,
+      "seconds": 9.663,
       "files": 144,
       "facts": 77,
       "quantitative": 77,
@@ -2659,12 +2673,12 @@
       "history": {
         "commits": 400,
         "snapshots": 197,
-        "claims": 2,
+        "claims": 3,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 10,
+        "maxFollowUpDays": 203,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -2673,7 +2687,7 @@
     },
     {
       "repo": "axios-retry",
-      "seconds": 0.37,
+      "seconds": 0.353,
       "files": 4,
       "facts": 4,
       "quantitative": 5,
@@ -2707,7 +2721,7 @@
     },
     {
       "repo": "axum",
-      "seconds": 4.354,
+      "seconds": 4.355,
       "files": 157,
       "facts": 26,
       "quantitative": 72,
@@ -2741,7 +2755,7 @@
     },
     {
       "repo": "backoff",
-      "seconds": 0.434,
+      "seconds": 0.349,
       "files": 10,
       "facts": 5,
       "quantitative": 3,
@@ -2775,7 +2789,7 @@
     },
     {
       "repo": "beam",
-      "seconds": 1.319,
+      "seconds": 1.259,
       "files": 36,
       "facts": 11,
       "quantitative": 95,
@@ -2809,7 +2823,7 @@
     },
     {
       "repo": "bee-queue",
-      "seconds": 1.015,
+      "seconds": 1.253,
       "files": 17,
       "facts": 21,
       "quantitative": 22,
@@ -2843,7 +2857,7 @@
     },
     {
       "repo": "bigcache",
-      "seconds": 0.607,
+      "seconds": 0.751,
       "files": 26,
       "facts": 24,
       "quantitative": 10,
@@ -2877,12 +2891,12 @@
     },
     {
       "repo": "binance-connector-go",
-      "seconds": 103.512,
+      "seconds": 106.745,
       "files": 4849,
       "facts": 753,
       "quantitative": 1274,
-      "checked": 460,
-      "checkable": 0.36106750392464676,
+      "checked": 466,
+      "checkable": 0.36577708006279436,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -2911,12 +2925,12 @@
     },
     {
       "repo": "binance-connector-js",
-      "seconds": 38.657,
+      "seconds": 39.941,
       "files": 2798,
       "facts": 5,
       "quantitative": 3784,
-      "checked": 229,
-      "checkable": 0.06051797040169133,
+      "checked": 235,
+      "checkable": 0.06210359408033827,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -2945,12 +2959,12 @@
     },
     {
       "repo": "binance-connector-python",
-      "seconds": 42.842,
+      "seconds": 44.623,
       "files": 2686,
       "facts": 51,
       "quantitative": 2025,
-      "checked": 218,
-      "checkable": 0.10765432098765432,
+      "checked": 228,
+      "checkable": 0.11259259259259259,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -2979,12 +2993,12 @@
     },
     {
       "repo": "binance-connector-rust",
-      "seconds": 72.317,
+      "seconds": 74.876,
       "files": 2360,
       "facts": 14,
       "quantitative": 1433,
-      "checked": 125,
-      "checkable": 0.08722958827634333,
+      "checked": 128,
+      "checkable": 0.08932309839497557,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -3013,12 +3027,12 @@
     },
     {
       "repo": "bitcoinlib",
-      "seconds": 31.089,
+      "seconds": 31.091,
       "files": 88,
       "facts": 532,
       "quantitative": 239,
-      "checked": 84,
-      "checkable": 0.3514644351464435,
+      "checked": 85,
+      "checkable": 0.35564853556485354,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -3033,12 +3047,12 @@
       "history": {
         "commits": 400,
         "snapshots": 290,
-        "claims": 2,
+        "claims": 3,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 194,
+        "maxFollowUpDays": 2494,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -3047,7 +3061,7 @@
     },
     {
       "repo": "bittorrent-tracker",
-      "seconds": 1.129,
+      "seconds": 1.176,
       "files": 20,
       "facts": 12,
       "quantitative": 11,
@@ -3081,7 +3095,7 @@
     },
     {
       "repo": "blackbox_exporter",
-      "seconds": 2.234,
+      "seconds": 1.9,
       "files": 35,
       "facts": 127,
       "quantitative": 10,
@@ -3115,7 +3129,7 @@
     },
     {
       "repo": "body-parser",
-      "seconds": 0.871,
+      "seconds": 0.85,
       "files": 15,
       "facts": 17,
       "quantitative": 41,
@@ -3149,7 +3163,7 @@
     },
     {
       "repo": "bottle",
-      "seconds": 41.048,
+      "seconds": 42.759,
       "files": 23,
       "facts": 23,
       "quantitative": 90,
@@ -3183,7 +3197,7 @@
     },
     {
       "repo": "brain.md",
-      "seconds": 0.643,
+      "seconds": 0.766,
       "files": 14,
       "facts": 6,
       "quantitative": 30,
@@ -3217,7 +3231,7 @@
     },
     {
       "repo": "bree",
-      "seconds": 2.022,
+      "seconds": 2.228,
       "files": 13,
       "facts": 5,
       "quantitative": 10,
@@ -3251,7 +3265,7 @@
     },
     {
       "repo": "bttf",
-      "seconds": 1.606,
+      "seconds": 1.541,
       "files": 57,
       "facts": 6,
       "quantitative": 62,
@@ -3285,7 +3299,7 @@
     },
     {
       "repo": "bullmq",
-      "seconds": 9.915,
+      "seconds": 10.16,
       "files": 509,
       "facts": 206,
       "quantitative": 580,
@@ -3319,27 +3333,27 @@
     },
     {
       "repo": "cacheable",
-      "seconds": 3.396,
+      "seconds": 3.495,
       "files": 81,
       "facts": 33,
       "quantitative": 249,
-      "checked": 24,
-      "checkable": 0.0963855421686747,
+      "checked": 26,
+      "checkable": 0.10441767068273092,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 11,
-      "mutations": 0,
-      "expected": 0,
-      "caught": 0,
+      "mutations": 1,
+      "expected": 1,
+      "caught": 1,
       "caughtLoud": 0,
       "baseCaught": 0,
       "falseAlarms": 0,
       "history": {
         "commits": 400,
         "snapshots": 166,
-        "claims": 17,
+        "claims": 19,
         "deaths": 0,
         "bornWrong": 1,
         "medianDays": null,
@@ -3353,7 +3367,7 @@
     },
     {
       "repo": "cachecontrol",
-      "seconds": 0.865,
+      "seconds": 0.879,
       "files": 28,
       "facts": 11,
       "quantitative": 16,
@@ -3387,7 +3401,7 @@
     },
     {
       "repo": "cachetools",
-      "seconds": 1.874,
+      "seconds": 2.29,
       "files": 17,
       "facts": 10,
       "quantitative": 37,
@@ -3421,7 +3435,7 @@
     },
     {
       "repo": "caddy",
-      "seconds": 10.815,
+      "seconds": 10.846,
       "files": 245,
       "facts": 59,
       "quantitative": 186,
@@ -3455,7 +3469,7 @@
     },
     {
       "repo": "calendar-link",
-      "seconds": 0.288,
+      "seconds": 0.315,
       "files": 15,
       "facts": 8,
       "quantitative": 2,
@@ -3489,7 +3503,7 @@
     },
     {
       "repo": "captain",
-      "seconds": 1.113,
+      "seconds": 1.16,
       "files": 14,
       "facts": 6,
       "quantitative": 2,
@@ -3523,7 +3537,7 @@
     },
     {
       "repo": "caspian-sdk",
-      "seconds": 3.967,
+      "seconds": 3.984,
       "files": 363,
       "facts": 193,
       "quantitative": 122,
@@ -3557,7 +3571,7 @@
     },
     {
       "repo": "cassandra-gocql-driver",
-      "seconds": 11.415,
+      "seconds": 12.01,
       "files": 53,
       "facts": 23,
       "quantitative": 85,
@@ -3591,7 +3605,7 @@
     },
     {
       "repo": "cassandra-nodejs-driver",
-      "seconds": 8.346,
+      "seconds": 8.096,
       "files": 173,
       "facts": 109,
       "quantitative": 151,
@@ -3625,7 +3639,7 @@
     },
     {
       "repo": "catbox",
-      "seconds": 1.08,
+      "seconds": 0.982,
       "files": 9,
       "facts": 0,
       "quantitative": 8,
@@ -3659,7 +3673,7 @@
     },
     {
       "repo": "catbus",
-      "seconds": 56.637,
+      "seconds": 55.683,
       "files": 561,
       "facts": 1068,
       "quantitative": 681,
@@ -3693,29 +3707,29 @@
     },
     {
       "repo": "celery",
-      "seconds": 24.883,
+      "seconds": 26.26,
       "files": 444,
       "facts": 572,
       "quantitative": 547,
-      "checked": 26,
-      "checkable": 0.04753199268738574,
+      "checked": 29,
+      "checkable": 0.05301645338208409,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 72,
-      "mutations": 1,
-      "expected": 1,
-      "caught": 1,
+      "mutations": 2,
+      "expected": 4,
+      "caught": 4,
       "caughtLoud": 0,
       "baseCaught": 0,
       "falseAlarms": 0,
       "history": {
         "commits": 400,
         "snapshots": 237,
-        "claims": 14,
+        "claims": 17,
         "deaths": 0,
-        "bornWrong": 2,
+        "bornWrong": 3,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 104,
@@ -3727,7 +3741,7 @@
     },
     {
       "repo": "chatgpt",
-      "seconds": 0.502,
+      "seconds": 0.497,
       "files": 12,
       "facts": 2,
       "quantitative": 0,
@@ -3761,7 +3775,7 @@
     },
     {
       "repo": "cheap-ruler",
-      "seconds": 0.528,
+      "seconds": 0.578,
       "files": 5,
       "facts": 4,
       "quantitative": 9,
@@ -3781,9 +3795,9 @@
       "history": {
         "commits": 128,
         "snapshots": 72,
-        "claims": 0,
+        "claims": 1,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 2,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 0,
@@ -3795,7 +3809,7 @@
     },
     {
       "repo": "chi",
-      "seconds": 2.098,
+      "seconds": 2.067,
       "files": 65,
       "facts": 30,
       "quantitative": 38,
@@ -3829,7 +3843,7 @@
     },
     {
       "repo": "chokidar",
-      "seconds": 3.296,
+      "seconds": 3.129,
       "files": 15,
       "facts": 9,
       "quantitative": 34,
@@ -3863,7 +3877,7 @@
     },
     {
       "repo": "cinecli",
-      "seconds": 0.169,
+      "seconds": 0.201,
       "files": 10,
       "facts": 1,
       "quantitative": 1,
@@ -3897,7 +3911,7 @@
     },
     {
       "repo": "cinny",
-      "seconds": 6.401,
+      "seconds": 6.205,
       "files": 929,
       "facts": 65,
       "quantitative": 24,
@@ -3931,7 +3945,7 @@
     },
     {
       "repo": "claude-code-hooks",
-      "seconds": 5.155,
+      "seconds": 5.594,
       "files": 136,
       "facts": 192,
       "quantitative": 182,
@@ -3965,7 +3979,7 @@
     },
     {
       "repo": "claude-token-optimizer",
-      "seconds": 0.481,
+      "seconds": 0.593,
       "files": 33,
       "facts": 13,
       "quantitative": 83,
@@ -3999,7 +4013,7 @@
     },
     {
       "repo": "cleye",
-      "seconds": 0.514,
+      "seconds": 0.464,
       "files": 18,
       "facts": 1,
       "quantitative": 7,
@@ -4033,7 +4047,7 @@
     },
     {
       "repo": "cli",
-      "seconds": 8.586,
+      "seconds": 7.803,
       "files": 114,
       "facts": 90,
       "quantitative": 75,
@@ -4055,7 +4069,7 @@
         "snapshots": 333,
         "claims": 8,
         "deaths": 0,
-        "bornWrong": 2,
+        "bornWrong": 3,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 122,
@@ -4067,7 +4081,7 @@
     },
     {
       "repo": "click",
-      "seconds": 16.952,
+      "seconds": 18.441,
       "files": 62,
       "facts": 19,
       "quantitative": 225,
@@ -4101,7 +4115,7 @@
     },
     {
       "repo": "client-rust",
-      "seconds": 5.741,
+      "seconds": 5.463,
       "files": 66,
       "facts": 54,
       "quantitative": 35,
@@ -4135,7 +4149,7 @@
     },
     {
       "repo": "client_golang",
-      "seconds": 4.056,
+      "seconds": 3.999,
       "files": 99,
       "facts": 40,
       "quantitative": 86,
@@ -4169,7 +4183,7 @@
     },
     {
       "repo": "cmd2",
-      "seconds": 61.335,
+      "seconds": 61.357,
       "files": 109,
       "facts": 43,
       "quantitative": 141,
@@ -4205,18 +4219,16 @@
     },
     {
       "repo": "codemap",
-      "seconds": 7.983,
+      "seconds": 8.717,
       "files": 173,
       "facts": 143,
       "quantitative": 129,
       "checked": 3,
       "checkable": 0.023255813953488372,
       "flags": 3,
-      "tp": 2,
+      "tp": 3,
       "fp": 0,
-      "unlabeled": [
-        ".github/workflows/release.yml:97:version-below-minimum Uses go 1.21.x, but the declared minimum is 1.24 (go.mod:3)."
-      ],
+      "unlabeled": [],
       "baselineHeadFlags": 51,
       "mutations": 0,
       "expected": 0,
@@ -4227,12 +4239,12 @@
       "history": {
         "commits": 266,
         "snapshots": 195,
-        "claims": 3,
+        "claims": 4,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 9,
+        "maxFollowUpDays": 35,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -4241,12 +4253,12 @@
     },
     {
       "repo": "codeseek",
-      "seconds": 3.345,
+      "seconds": 3.508,
       "files": 108,
       "facts": 810,
       "quantitative": 516,
-      "checked": 58,
-      "checkable": 0.1124031007751938,
+      "checked": 61,
+      "checkable": 0.1182170542635659,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -4261,9 +4273,9 @@
       "history": {
         "commits": 84,
         "snapshots": 66,
-        "claims": 38,
+        "claims": 39,
         "deaths": 0,
-        "bornWrong": 17,
+        "bornWrong": 18,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 5,
@@ -4275,12 +4287,12 @@
     },
     {
       "repo": "cohere-python",
-      "seconds": 45.065,
+      "seconds": 43.869,
       "files": 377,
       "facts": 37,
       "quantitative": 469,
-      "checked": 11,
-      "checkable": 0.023454157782515993,
+      "checked": 14,
+      "checkable": 0.029850746268656716,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -4295,9 +4307,9 @@
       "history": {
         "commits": 400,
         "snapshots": 309,
-        "claims": 9,
+        "claims": 10,
         "deaths": 0,
-        "bornWrong": 4,
+        "bornWrong": 2,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 387,
@@ -4309,7 +4321,7 @@
     },
     {
       "repo": "comet",
-      "seconds": 1.215,
+      "seconds": 1.207,
       "files": 51,
       "facts": 0,
       "quantitative": 7,
@@ -4343,7 +4355,7 @@
     },
     {
       "repo": "commit-and-tag-version",
-      "seconds": 1.112,
+      "seconds": 1.168,
       "files": 40,
       "facts": 11,
       "quantitative": 16,
@@ -4377,7 +4389,7 @@
     },
     {
       "repo": "compression",
-      "seconds": 0.452,
+      "seconds": 0.457,
       "files": 8,
       "facts": 61,
       "quantitative": 13,
@@ -4411,7 +4423,7 @@
     },
     {
       "repo": "conf",
-      "seconds": 1.718,
+      "seconds": 1.523,
       "files": 6,
       "facts": 7,
       "quantitative": 29,
@@ -4445,7 +4457,7 @@
     },
     {
       "repo": "contact",
-      "seconds": 4.719,
+      "seconds": 4.538,
       "files": 42,
       "facts": 25,
       "quantitative": 23,
@@ -4479,7 +4491,7 @@
     },
     {
       "repo": "cookie",
-      "seconds": 0.704,
+      "seconds": 0.73,
       "files": 15,
       "facts": 4,
       "quantitative": 9,
@@ -4513,7 +4525,7 @@
     },
     {
       "repo": "coolshapes-react",
-      "seconds": 0.523,
+      "seconds": 0.402,
       "files": 272,
       "facts": 7,
       "quantitative": 10,
@@ -4547,7 +4559,7 @@
     },
     {
       "repo": "cordova-plugin-device",
-      "seconds": 0.503,
+      "seconds": 0.535,
       "files": 17,
       "facts": 7,
       "quantitative": 2,
@@ -4581,7 +4593,7 @@
     },
     {
       "repo": "cordova-plugin-file",
-      "seconds": 4.861,
+      "seconds": 4.09,
       "files": 57,
       "facts": 20,
       "quantitative": 23,
@@ -4615,7 +4627,7 @@
     },
     {
       "repo": "cordova-plugin-file-transfer",
-      "seconds": 2.049,
+      "seconds": 1.839,
       "files": 20,
       "facts": 9,
       "quantitative": 14,
@@ -4649,7 +4661,7 @@
     },
     {
       "repo": "cordova-plugin-geolocation",
-      "seconds": 0.722,
+      "seconds": 0.724,
       "files": 18,
       "facts": 6,
       "quantitative": 3,
@@ -4683,32 +4695,32 @@
     },
     {
       "repo": "cordova-plugin-splashscreen",
-      "seconds": 0.789,
+      "seconds": 0.73,
       "files": 11,
       "facts": 7,
       "quantitative": 4,
-      "checked": 0,
-      "checkable": 0,
+      "checked": 1,
+      "checkable": 0.25,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 1,
-      "mutations": 0,
-      "expected": 0,
-      "caught": 0,
-      "caughtLoud": 0,
-      "baseCaught": 0,
+      "mutations": 1,
+      "expected": 1,
+      "caught": 1,
+      "caughtLoud": 1,
+      "baseCaught": 1,
       "falseAlarms": 0,
       "history": {
         "commits": 345,
         "snapshots": 117,
-        "claims": 0,
+        "claims": 1,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 0,
+        "maxFollowUpDays": 3741,
         "docRepairs": 1,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -4717,7 +4729,7 @@
     },
     {
       "repo": "cordova-plugman",
-      "seconds": 2.353,
+      "seconds": 2.431,
       "files": 15,
       "facts": 7,
       "quantitative": 3,
@@ -4751,7 +4763,7 @@
     },
     {
       "repo": "cors",
-      "seconds": 0.414,
+      "seconds": 0.403,
       "files": 7,
       "facts": 33,
       "quantitative": 3,
@@ -4785,7 +4797,7 @@
     },
     {
       "repo": "cos-js-sdk-v5",
-      "seconds": 15.222,
+      "seconds": 13.938,
       "files": 30,
       "facts": 28,
       "quantitative": 53,
@@ -4819,7 +4831,7 @@
     },
     {
       "repo": "cron",
-      "seconds": 0.471,
+      "seconds": 0.334,
       "files": 10,
       "facts": 1,
       "quantitative": 11,
@@ -4853,7 +4865,7 @@
     },
     {
       "repo": "csview",
-      "seconds": 0.278,
+      "seconds": 0.267,
       "files": 19,
       "facts": 17,
       "quantitative": 4,
@@ -4887,7 +4899,7 @@
     },
     {
       "repo": "databases",
-      "seconds": 0.998,
+      "seconds": 0.763,
       "files": 26,
       "facts": 10,
       "quantitative": 8,
@@ -4921,7 +4933,7 @@
     },
     {
       "repo": "databento-python",
-      "seconds": 6.609,
+      "seconds": 6.65,
       "files": 41,
       "facts": 46,
       "quantitative": 58,
@@ -4955,7 +4967,7 @@
     },
     {
       "repo": "discordo",
-      "seconds": 4.785,
+      "seconds": 4.789,
       "files": 108,
       "facts": 13,
       "quantitative": 186,
@@ -4989,12 +5001,12 @@
     },
     {
       "repo": "distributed",
-      "seconds": 50.869,
+      "seconds": 51.619,
       "files": 240,
       "facts": 173,
       "quantitative": 332,
-      "checked": 22,
-      "checkable": 0.06626506024096386,
+      "checked": 24,
+      "checkable": 0.07228915662650602,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -5009,7 +5021,7 @@
       "history": {
         "commits": 400,
         "snapshots": 274,
-        "claims": 11,
+        "claims": 12,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
@@ -5023,7 +5035,7 @@
     },
     {
       "repo": "django-axes",
-      "seconds": 1.355,
+      "seconds": 1.163,
       "files": 62,
       "facts": 21,
       "quantitative": 28,
@@ -5057,7 +5069,7 @@
     },
     {
       "repo": "django-compressor",
-      "seconds": 1.721,
+      "seconds": 1.661,
       "files": 58,
       "facts": 13,
       "quantitative": 12,
@@ -5091,7 +5103,7 @@
     },
     {
       "repo": "django-cors-headers",
-      "seconds": 0.55,
+      "seconds": 0.522,
       "files": 11,
       "facts": 8,
       "quantitative": 7,
@@ -5125,18 +5137,16 @@
     },
     {
       "repo": "django-redis",
-      "seconds": 1.687,
+      "seconds": 1.651,
       "files": 39,
       "facts": 13,
       "quantitative": 8,
       "checked": 0,
       "checkable": 0,
       "flags": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
-      "unlabeled": [
-        ".github/workflows/release.yml:21:version-below-minimum Uses python 3.9.x, but the declared minimum is 3.10 (pyproject.toml:39)."
-      ],
+      "unlabeled": [],
       "baselineHeadFlags": 0,
       "mutations": 0,
       "expected": 0,
@@ -5161,7 +5171,7 @@
     },
     {
       "repo": "django-rest-framework",
-      "seconds": 6.471,
+      "seconds": 6.799,
       "files": 143,
       "facts": 99,
       "quantitative": 211,
@@ -5195,7 +5205,7 @@
     },
     {
       "repo": "djangorestframework-simplejwt",
-      "seconds": 0.983,
+      "seconds": 1.06,
       "files": 52,
       "facts": 17,
       "quantitative": 9,
@@ -5229,7 +5239,7 @@
     },
     {
       "repo": "dns",
-      "seconds": 4.529,
+      "seconds": 5.736,
       "files": 54,
       "facts": 22,
       "quantitative": 144,
@@ -5263,7 +5273,7 @@
     },
     {
       "repo": "domain-check",
-      "seconds": 1.938,
+      "seconds": 2.233,
       "files": 38,
       "facts": 22,
       "quantitative": 86,
@@ -5297,7 +5307,7 @@
     },
     {
       "repo": "dotenv",
-      "seconds": 2.853,
+      "seconds": 3.463,
       "files": 15,
       "facts": 10,
       "quantitative": 24,
@@ -5331,7 +5341,7 @@
     },
     {
       "repo": "dramatiq",
-      "seconds": 2.388,
+      "seconds": 2.651,
       "files": 75,
       "facts": 48,
       "quantitative": 47,
@@ -5365,7 +5375,7 @@
     },
     {
       "repo": "dropbox-sdk-js",
-      "seconds": 59.624,
+      "seconds": 66.506,
       "files": 26,
       "facts": 39,
       "quantitative": 97,
@@ -5399,7 +5409,7 @@
     },
     {
       "repo": "dropbox-sdk-python",
-      "seconds": 63.505,
+      "seconds": 69.729,
       "files": 67,
       "facts": 41,
       "quantitative": 88,
@@ -5433,7 +5443,7 @@
     },
     {
       "repo": "dublin-traceroute",
-      "seconds": 1.371,
+      "seconds": 1.626,
       "files": 52,
       "facts": 93,
       "quantitative": 17,
@@ -5467,7 +5477,7 @@
     },
     {
       "repo": "echo",
-      "seconds": 4.491,
+      "seconds": 4.275,
       "files": 60,
       "facts": 57,
       "quantitative": 99,
@@ -5501,7 +5511,7 @@
     },
     {
       "repo": "elastic",
-      "seconds": 9.856,
+      "seconds": 11.543,
       "files": 330,
       "facts": 33,
       "quantitative": 310,
@@ -5535,12 +5545,12 @@
     },
     {
       "repo": "elasticsearch-js",
-      "seconds": 46.233,
+      "seconds": 72.457,
       "files": 3509,
       "facts": 24,
       "quantitative": 1392,
-      "checked": 8,
-      "checkable": 0.005747126436781609,
+      "checked": 677,
+      "checkable": 0.4863505747126437,
       "flags": 2,
       "tp": 2,
       "fp": 0,
@@ -5555,11 +5565,11 @@
       "history": {
         "commits": 400,
         "snapshots": 273,
-        "claims": 6,
-        "deaths": 0,
-        "bornWrong": 13,
+        "claims": 326,
+        "deaths": 3,
+        "bornWrong": 31,
         "medianDays": null,
-        "s365": 1,
+        "s365": 0.9905660377358491,
         "maxFollowUpDays": 746,
         "docRepairs": 0,
         "repairsBound": 0,
@@ -5569,29 +5579,29 @@
     },
     {
       "repo": "elasticsearch-py",
-      "seconds": 205.047,
+      "seconds": 211.147,
       "files": 3641,
       "facts": 54,
       "quantitative": 5446,
-      "checked": 68,
-      "checkable": 0.012486228424531766,
+      "checked": 132,
+      "checkable": 0.024237972824091077,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 2951,
-      "mutations": 0,
-      "expected": 0,
-      "caught": 0,
+      "mutations": 1,
+      "expected": 1,
+      "caught": 1,
       "caughtLoud": 0,
       "baseCaught": 0,
       "falseAlarms": 0,
       "history": {
         "commits": 400,
         "snapshots": 263,
-        "claims": 23,
+        "claims": 37,
         "deaths": 0,
-        "bornWrong": 13,
+        "bornWrong": 89,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 845,
@@ -5603,7 +5613,7 @@
     },
     {
       "repo": "elasticsearch-rs",
-      "seconds": 24.746,
+      "seconds": 27.951,
       "files": 133,
       "facts": 30,
       "quantitative": 7,
@@ -5637,7 +5647,7 @@
     },
     {
       "repo": "engine.io",
-      "seconds": 1.897,
+      "seconds": 2.052,
       "files": 1,
       "facts": 0,
       "quantitative": 0,
@@ -5671,7 +5681,7 @@
     },
     {
       "repo": "etcd",
-      "seconds": 5.086,
+      "seconds": 5.174,
       "files": 632,
       "facts": 314,
       "quantitative": 236,
@@ -5705,7 +5715,7 @@
     },
     {
       "repo": "eventsource",
-      "seconds": 1.263,
+      "seconds": 1.144,
       "files": 18,
       "facts": 16,
       "quantitative": 30,
@@ -5739,7 +5749,7 @@
     },
     {
       "repo": "execa",
-      "seconds": 10.17,
+      "seconds": 10.669,
       "files": 173,
       "facts": 15,
       "quantitative": 94,
@@ -5773,7 +5783,7 @@
     },
     {
       "repo": "express",
-      "seconds": 2.002,
+      "seconds": 2.38,
       "files": 16,
       "facts": 20,
       "quantitative": 13,
@@ -5809,7 +5819,7 @@
     },
     {
       "repo": "express-jwt",
-      "seconds": 0.304,
+      "seconds": 0.329,
       "files": 11,
       "facts": 9,
       "quantitative": 2,
@@ -5843,7 +5853,7 @@
     },
     {
       "repo": "express-rate-limit",
-      "seconds": 2.207,
+      "seconds": 2.105,
       "files": 29,
       "facts": 16,
       "quantitative": 53,
@@ -5877,7 +5887,7 @@
     },
     {
       "repo": "faast.js",
-      "seconds": 1.192,
+      "seconds": 1.097,
       "files": 229,
       "facts": 20,
       "quantitative": 125,
@@ -5889,9 +5899,9 @@
       "unlabeled": [],
       "baselineHeadFlags": 11,
       "mutations": 1,
-      "expected": 1,
-      "caught": 1,
-      "caughtLoud": 1,
+      "expected": 2,
+      "caught": 2,
+      "caughtLoud": 2,
       "baseCaught": 0,
       "falseAlarms": 0,
       "history": {
@@ -5911,7 +5921,7 @@
     },
     {
       "repo": "fabric",
-      "seconds": 2.529,
+      "seconds": 2.525,
       "files": 50,
       "facts": 1,
       "quantitative": 127,
@@ -5945,7 +5955,7 @@
     },
     {
       "repo": "facebook",
-      "seconds": 1.517,
+      "seconds": 1.272,
       "files": 14,
       "facts": 5,
       "quantitative": 7,
@@ -5979,12 +5989,12 @@
     },
     {
       "repo": "falcon",
-      "seconds": 18.326,
+      "seconds": 18.415,
       "files": 181,
       "facts": 64,
       "quantitative": 491,
-      "checked": 47,
-      "checkable": 0.09572301425661914,
+      "checked": 49,
+      "checkable": 0.09979633401221996,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -6013,7 +6023,7 @@
     },
     {
       "repo": "fantoccini",
-      "seconds": 3.968,
+      "seconds": 5.503,
       "files": 19,
       "facts": 14,
       "quantitative": 83,
@@ -6047,27 +6057,27 @@
     },
     {
       "repo": "fastapi-redis-sdk",
-      "seconds": 3.848,
+      "seconds": 3.81,
       "files": 50,
       "facts": 85,
       "quantitative": 387,
-      "checked": 62,
-      "checkable": 0.16020671834625322,
+      "checked": 64,
+      "checkable": 0.165374677002584,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 120,
-      "mutations": 16,
-      "expected": 29,
-      "caught": 29,
+      "mutations": 17,
+      "expected": 31,
+      "caught": 31,
       "caughtLoud": 26,
-      "baseCaught": 8,
+      "baseCaught": 10,
       "falseAlarms": 1,
       "history": {
         "commits": 69,
         "snapshots": 45,
-        "claims": 60,
+        "claims": 62,
         "deaths": 0,
         "bornWrong": 5,
         "medianDays": null,
@@ -6081,7 +6091,7 @@
     },
     {
       "repo": "fastapi-sqla",
-      "seconds": 0.469,
+      "seconds": 0.558,
       "files": 12,
       "facts": 5,
       "quantitative": 13,
@@ -6115,7 +6125,7 @@
     },
     {
       "repo": "fasthttp",
-      "seconds": 31.203,
+      "seconds": 29.926,
       "files": 92,
       "facts": 71,
       "quantitative": 167,
@@ -6149,7 +6159,7 @@
     },
     {
       "repo": "fastify",
-      "seconds": 8.715,
+      "seconds": 10.474,
       "files": 122,
       "facts": 48,
       "quantitative": 182,
@@ -6183,7 +6193,7 @@
     },
     {
       "repo": "fastify-cli",
-      "seconds": 0.922,
+      "seconds": 0.838,
       "files": 69,
       "facts": 29,
       "quantitative": 10,
@@ -6217,7 +6227,7 @@
     },
     {
       "repo": "fastify-cors",
-      "seconds": 0.485,
+      "seconds": 0.452,
       "files": 12,
       "facts": 20,
       "quantitative": 10,
@@ -6236,7 +6246,7 @@
       "falseAlarms": 0,
       "history": {
         "commits": 323,
-        "snapshots": 128,
+        "snapshots": 124,
         "claims": 1,
         "deaths": 0,
         "bornWrong": 1,
@@ -6251,7 +6261,7 @@
     },
     {
       "repo": "fastify-http-proxy",
-      "seconds": 0.937,
+      "seconds": 0.831,
       "files": 11,
       "facts": 25,
       "quantitative": 28,
@@ -6285,7 +6295,7 @@
     },
     {
       "repo": "fastify-multipart",
-      "seconds": 0.915,
+      "seconds": 0.886,
       "files": 14,
       "facts": 21,
       "quantitative": 3,
@@ -6319,7 +6329,7 @@
     },
     {
       "repo": "fastify-rate-limit",
-      "seconds": 1.15,
+      "seconds": 0.799,
       "files": 11,
       "facts": 21,
       "quantitative": 5,
@@ -6353,7 +6363,7 @@
     },
     {
       "repo": "feathers",
-      "seconds": 3.943,
+      "seconds": 3.83,
       "files": 302,
       "facts": 45,
       "quantitative": 131,
@@ -6387,7 +6397,7 @@
     },
     {
       "repo": "fiber",
-      "seconds": 39.488,
+      "seconds": 36.108,
       "files": 383,
       "facts": 198,
       "quantitative": 1132,
@@ -6428,31 +6438,31 @@
     },
     {
       "repo": "files-sdk",
-      "seconds": 34.421,
+      "seconds": 32.333,
       "files": 500,
       "facts": 257,
       "quantitative": 1569,
-      "checked": 189,
-      "checkable": 0.12045889101338432,
+      "checked": 197,
+      "checkable": 0.12555768005098789,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 363,
-      "mutations": 12,
-      "expected": 28,
-      "caught": 28,
+      "mutations": 13,
+      "expected": 30,
+      "caught": 30,
       "caughtLoud": 0,
       "baseCaught": 2,
       "falseAlarms": 1,
       "history": {
         "commits": 400,
         "snapshots": 304,
-        "claims": 184,
+        "claims": 190,
         "deaths": 8,
-        "bornWrong": 105,
+        "bornWrong": 113,
         "medianDays": null,
-        "s365": 0.8665575714236815,
+        "s365": 0.8863263905424901,
         "maxFollowUpDays": 193,
         "docRepairs": 20,
         "repairsBound": 0,
@@ -6462,7 +6472,7 @@
     },
     {
       "repo": "find-my-way",
-      "seconds": 2.35,
+      "seconds": 2.468,
       "files": 19,
       "facts": 21,
       "quantitative": 11,
@@ -6482,12 +6492,12 @@
       "history": {
         "commits": 385,
         "snapshots": 255,
-        "claims": 0,
+        "claims": 2,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 1,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 0,
+        "maxFollowUpDays": 151,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -6496,7 +6506,7 @@
     },
     {
       "repo": "flask",
-      "seconds": 11.345,
+      "seconds": 10.629,
       "files": 108,
       "facts": 8,
       "quantitative": 219,
@@ -6530,12 +6540,12 @@
     },
     {
       "repo": "flask-caching",
-      "seconds": 3.532,
+      "seconds": 3.297,
       "files": 33,
       "facts": 28,
       "quantitative": 31,
-      "checked": 2,
-      "checkable": 0.06451612903225806,
+      "checked": 4,
+      "checkable": 0.12903225806451613,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -6564,7 +6574,7 @@
     },
     {
       "repo": "flask-limiter",
-      "seconds": 3.061,
+      "seconds": 2.539,
       "files": 30,
       "facts": 27,
       "quantitative": 17,
@@ -6598,7 +6608,7 @@
     },
     {
       "repo": "flask-sqlalchemy",
-      "seconds": 2.803,
+      "seconds": 2.613,
       "files": 33,
       "facts": 9,
       "quantitative": 117,
@@ -6632,7 +6642,7 @@
     },
     {
       "repo": "flatkey-cli",
-      "seconds": 0.712,
+      "seconds": 0.752,
       "files": 26,
       "facts": 12,
       "quantitative": 14,
@@ -6666,7 +6676,7 @@
     },
     {
       "repo": "forever",
-      "seconds": 2.111,
+      "seconds": 2.091,
       "files": 7,
       "facts": 2,
       "quantitative": 6,
@@ -6700,7 +6710,7 @@
     },
     {
       "repo": "franz-go",
-      "seconds": 50.282,
+      "seconds": 48.738,
       "files": 223,
       "facts": 45,
       "quantitative": 780,
@@ -6720,12 +6730,12 @@
       "history": {
         "commits": 400,
         "snapshots": 310,
-        "claims": 1,
+        "claims": 3,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 1,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 57,
+        "maxFollowUpDays": 204,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -6734,7 +6744,7 @@
     },
     {
       "repo": "freecache",
-      "seconds": 0.45,
+      "seconds": 0.393,
       "files": 10,
       "facts": 6,
       "quantitative": 10,
@@ -6768,7 +6778,7 @@
     },
     {
       "repo": "friendly-challenge",
-      "seconds": 1.075,
+      "seconds": 1.112,
       "files": 33,
       "facts": 1,
       "quantitative": 18,
@@ -6802,7 +6812,7 @@
     },
     {
       "repo": "furl",
-      "seconds": 5.271,
+      "seconds": 4.957,
       "files": 10,
       "facts": 8,
       "quantitative": 16,
@@ -6836,7 +6846,7 @@
     },
     {
       "repo": "gdoc-js",
-      "seconds": 0.87,
+      "seconds": 0.819,
       "files": 127,
       "facts": 33,
       "quantitative": 43,
@@ -6870,7 +6880,7 @@
     },
     {
       "repo": "ghostty-web",
-      "seconds": 3.467,
+      "seconds": 3.331,
       "files": 45,
       "facts": 50,
       "quantitative": 61,
@@ -6904,7 +6914,7 @@
     },
     {
       "repo": "gin",
-      "seconds": 4.479,
+      "seconds": 3.804,
       "files": 69,
       "facts": 33,
       "quantitative": 51,
@@ -6938,7 +6948,7 @@
     },
     {
       "repo": "globby",
-      "seconds": 1.07,
+      "seconds": 0.97,
       "files": 10,
       "facts": 9,
       "quantitative": 29,
@@ -6972,7 +6982,7 @@
     },
     {
       "repo": "go-binance",
-      "seconds": 7.875,
+      "seconds": 7.358,
       "files": 260,
       "facts": 167,
       "quantitative": 75,
@@ -7006,7 +7016,7 @@
     },
     {
       "repo": "go-cache",
-      "seconds": 0.928,
+      "seconds": 0.69,
       "files": 3,
       "facts": 0,
       "quantitative": 3,
@@ -7040,7 +7050,7 @@
     },
     {
       "repo": "go-imap",
-      "seconds": 2.814,
+      "seconds": 2.813,
       "files": 87,
       "facts": 34,
       "quantitative": 12,
@@ -7074,7 +7084,7 @@
     },
     {
       "repo": "go-novel-dl",
-      "seconds": 12.774,
+      "seconds": 11.525,
       "files": 161,
       "facts": 115,
       "quantitative": 49,
@@ -7108,7 +7118,7 @@
     },
     {
       "repo": "go-nsq",
-      "seconds": 2.583,
+      "seconds": 2.669,
       "files": 17,
       "facts": 22,
       "quantitative": 9,
@@ -7142,7 +7152,7 @@
     },
     {
       "repo": "go-ora",
-      "seconds": 12.912,
+      "seconds": 12.172,
       "files": 323,
       "facts": 418,
       "quantitative": 134,
@@ -7176,7 +7186,7 @@
     },
     {
       "repo": "go-qrcode",
-      "seconds": 1.171,
+      "seconds": 1.574,
       "files": 54,
       "facts": 11,
       "quantitative": 89,
@@ -7210,7 +7220,7 @@
     },
     {
       "repo": "go-redis",
-      "seconds": 52.008,
+      "seconds": 50.275,
       "files": 204,
       "facts": 219,
       "quantitative": 337,
@@ -7244,7 +7254,7 @@
     },
     {
       "repo": "go-retryablehttp",
-      "seconds": 0.807,
+      "seconds": 0.765,
       "files": 10,
       "facts": 14,
       "quantitative": 8,
@@ -7278,7 +7288,7 @@
     },
     {
       "repo": "go-smtp",
-      "seconds": 2.417,
+      "seconds": 2.162,
       "files": 11,
       "facts": 2,
       "quantitative": 6,
@@ -7312,7 +7322,7 @@
     },
     {
       "repo": "go-sqlite3",
-      "seconds": 15.399,
+      "seconds": 13.821,
       "files": 76,
       "facts": 145,
       "quantitative": 109,
@@ -7346,7 +7356,7 @@
     },
     {
       "repo": "gobreaker",
-      "seconds": 0.232,
+      "seconds": 0.193,
       "files": 11,
       "facts": 8,
       "quantitative": 7,
@@ -7380,7 +7390,7 @@
     },
     {
       "repo": "gocb",
-      "seconds": 5.755,
+      "seconds": 5.056,
       "files": 222,
       "facts": 57,
       "quantitative": 22,
@@ -7414,7 +7424,7 @@
     },
     {
       "repo": "gocron",
-      "seconds": 3.86,
+      "seconds": 3.581,
       "files": 18,
       "facts": 14,
       "quantitative": 29,
@@ -7448,7 +7458,7 @@
     },
     {
       "repo": "golang-ical",
-      "seconds": 1.624,
+      "seconds": 1.545,
       "files": 32,
       "facts": 24,
       "quantitative": 18,
@@ -7482,7 +7492,7 @@
     },
     {
       "repo": "golang-lru",
-      "seconds": 0.309,
+      "seconds": 0.304,
       "files": 15,
       "facts": 12,
       "quantitative": 0,
@@ -7516,7 +7526,7 @@
     },
     {
       "repo": "google-trends-for-agent",
-      "seconds": 7.22,
+      "seconds": 6.817,
       "files": 170,
       "facts": 4520,
       "quantitative": 246,
@@ -7550,7 +7560,7 @@
     },
     {
       "repo": "goose",
-      "seconds": 2.116,
+      "seconds": 1.809,
       "files": 102,
       "facts": 42,
       "quantitative": 23,
@@ -7584,7 +7594,7 @@
     },
     {
       "repo": "gophercloud",
-      "seconds": 7.303,
+      "seconds": 6.959,
       "files": 1226,
       "facts": 84,
       "quantitative": 392,
@@ -7618,7 +7628,7 @@
     },
     {
       "repo": "gophertunnel",
-      "seconds": 8.772,
+      "seconds": 7.852,
       "files": 383,
       "facts": 321,
       "quantitative": 99,
@@ -7652,7 +7662,7 @@
     },
     {
       "repo": "gorm",
-      "seconds": 2.758,
+      "seconds": 2.319,
       "files": 78,
       "facts": 22,
       "quantitative": 15,
@@ -7686,12 +7696,12 @@
     },
     {
       "repo": "got",
-      "seconds": 18.27,
+      "seconds": 17.537,
       "files": 51,
       "facts": 10,
       "quantitative": 91,
-      "checked": 1,
-      "checkable": 0.01098901098901099,
+      "checked": 3,
+      "checkable": 0.03296703296703297,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -7706,12 +7716,12 @@
       "history": {
         "commits": 400,
         "snapshots": 326,
-        "claims": 0,
+        "claims": 2,
         "deaths": 0,
         "bornWrong": 4,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 0,
+        "maxFollowUpDays": 1775,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -7720,12 +7730,12 @@
     },
     {
       "repo": "govmomi",
-      "seconds": 143.046,
+      "seconds": 142.053,
       "files": 989,
       "facts": 88,
       "quantitative": 242,
-      "checked": 0,
-      "checkable": 0,
+      "checked": 2,
+      "checkable": 0.008264462809917356,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -7754,7 +7764,7 @@
     },
     {
       "repo": "gowebdav",
-      "seconds": 0.873,
+      "seconds": 0.76,
       "files": 17,
       "facts": 3,
       "quantitative": 8,
@@ -7788,7 +7798,7 @@
     },
     {
       "repo": "gphotos-uploader-cli",
-      "seconds": 1.225,
+      "seconds": 1.191,
       "files": 56,
       "facts": 17,
       "quantitative": 16,
@@ -7824,7 +7834,7 @@
     },
     {
       "repo": "granian",
-      "seconds": 4.235,
+      "seconds": 4.11,
       "files": 100,
       "facts": 34,
       "quantitative": 22,
@@ -7858,7 +7868,7 @@
     },
     {
       "repo": "graphql-client",
-      "seconds": 1.875,
+      "seconds": 1.668,
       "files": 45,
       "facts": 21,
       "quantitative": 2,
@@ -7892,7 +7902,7 @@
     },
     {
       "repo": "graphql-http",
-      "seconds": 3.685,
+      "seconds": 3.289,
       "files": 111,
       "facts": 42,
       "quantitative": 25,
@@ -7926,7 +7936,7 @@
     },
     {
       "repo": "graphql-sse",
-      "seconds": 1.968,
+      "seconds": 1.859,
       "files": 38,
       "facts": 2,
       "quantitative": 16,
@@ -7960,7 +7970,7 @@
     },
     {
       "repo": "graphql-ws",
-      "seconds": 5.719,
+      "seconds": 4.401,
       "files": 40,
       "facts": 4,
       "quantitative": 9,
@@ -7994,7 +8004,7 @@
     },
     {
       "repo": "graphql.js",
-      "seconds": 0.247,
+      "seconds": 0.234,
       "files": 16,
       "facts": 2,
       "quantitative": 0,
@@ -8028,12 +8038,12 @@
     },
     {
       "repo": "graphtage",
-      "seconds": 3.844,
+      "seconds": 3.122,
       "files": 56,
       "facts": 25,
       "quantitative": 62,
-      "checked": 1,
-      "checkable": 0.016129032258064516,
+      "checked": 4,
+      "checkable": 0.06451612903225806,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -8048,12 +8058,12 @@
       "history": {
         "commits": 317,
         "snapshots": 139,
-        "claims": 1,
+        "claims": 3,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 4,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 57,
+        "maxFollowUpDays": 976,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -8062,7 +8072,7 @@
     },
     {
       "repo": "gunicorn",
-      "seconds": 10.366,
+      "seconds": 10.528,
       "files": 113,
       "facts": 91,
       "quantitative": 291,
@@ -8098,7 +8108,7 @@
     },
     {
       "repo": "halp",
-      "seconds": 0.543,
+      "seconds": 0.47,
       "files": 33,
       "facts": 31,
       "quantitative": 1,
@@ -8132,7 +8142,7 @@
     },
     {
       "repo": "hapi",
-      "seconds": 38.824,
+      "seconds": 33.936,
       "files": 44,
       "facts": 3,
       "quantitative": 151,
@@ -8166,7 +8176,7 @@
     },
     {
       "repo": "hayagriva",
-      "seconds": 11.807,
+      "seconds": 11.388,
       "files": 32,
       "facts": 4,
       "quantitative": 30,
@@ -8200,7 +8210,7 @@
     },
     {
       "repo": "headless-tree",
-      "seconds": 1.742,
+      "seconds": 1.517,
       "files": 197,
       "facts": 11,
       "quantitative": 34,
@@ -8234,7 +8244,7 @@
     },
     {
       "repo": "helmet",
-      "seconds": 0.891,
+      "seconds": 0.863,
       "files": 43,
       "facts": 8,
       "quantitative": 11,
@@ -8268,7 +8278,7 @@
     },
     {
       "repo": "hera",
-      "seconds": 7.015,
+      "seconds": 7.548,
       "files": 228,
       "facts": 49,
       "quantitative": 50,
@@ -8302,12 +8312,12 @@
     },
     {
       "repo": "heroui-native",
-      "seconds": 3.58,
+      "seconds": 3.899,
       "files": 482,
       "facts": 117,
       "quantitative": 343,
-      "checked": 193,
-      "checkable": 0.5626822157434402,
+      "checked": 195,
+      "checkable": 0.5685131195335277,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -8336,7 +8346,7 @@
     },
     {
       "repo": "hey",
-      "seconds": 0.574,
+      "seconds": 0.716,
       "files": 10,
       "facts": 8,
       "quantitative": 9,
@@ -8370,7 +8380,7 @@
     },
     {
       "repo": "hh-applicant-tool",
-      "seconds": 15.02,
+      "seconds": 15.341,
       "files": 48,
       "facts": 34,
       "quantitative": 28,
@@ -8404,7 +8414,7 @@
     },
     {
       "repo": "hiredis-py",
-      "seconds": 0.429,
+      "seconds": 0.446,
       "files": 18,
       "facts": 21,
       "quantitative": 16,
@@ -8438,7 +8448,7 @@
     },
     {
       "repo": "html-react-parser",
-      "seconds": 0.277,
+      "seconds": 0.28,
       "files": 31,
       "facts": 9,
       "quantitative": 1,
@@ -8472,7 +8482,7 @@
     },
     {
       "repo": "http-parser",
-      "seconds": 12.042,
+      "seconds": 12.236,
       "files": 14,
       "facts": 24,
       "quantitative": 286,
@@ -8506,7 +8516,7 @@
     },
     {
       "repo": "http-proxy-middleware",
-      "seconds": 1.614,
+      "seconds": 1.351,
       "files": 62,
       "facts": 65,
       "quantitative": 8,
@@ -8540,7 +8550,7 @@
     },
     {
       "repo": "http-server",
-      "seconds": 0.704,
+      "seconds": 0.509,
       "files": 22,
       "facts": 16,
       "quantitative": 7,
@@ -8574,7 +8584,7 @@
     },
     {
       "repo": "httpx",
-      "seconds": 3.33,
+      "seconds": 3.302,
       "files": 51,
       "facts": 14,
       "quantitative": 56,
@@ -8608,7 +8618,7 @@
     },
     {
       "repo": "huey",
-      "seconds": 5.494,
+      "seconds": 5.488,
       "files": 64,
       "facts": 44,
       "quantitative": 99,
@@ -8642,7 +8652,7 @@
     },
     {
       "repo": "hyper",
-      "seconds": 6.906,
+      "seconds": 6.605,
       "files": 98,
       "facts": 37,
       "quantitative": 108,
@@ -8676,7 +8686,7 @@
     },
     {
       "repo": "hypercorn",
-      "seconds": 1.725,
+      "seconds": 1.748,
       "files": 74,
       "facts": 22,
       "quantitative": 24,
@@ -8696,7 +8706,7 @@
       "history": {
         "commits": 400,
         "snapshots": 195,
-        "claims": 8,
+        "claims": 9,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
@@ -8710,27 +8720,27 @@
     },
     {
       "repo": "hyperliquid",
-      "seconds": 15.051,
+      "seconds": 14.669,
       "files": 238,
       "facts": 10,
       "quantitative": 186,
-      "checked": 2,
-      "checkable": 0.010752688172043012,
+      "checked": 3,
+      "checkable": 0.016129032258064516,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 14,
-      "mutations": 0,
-      "expected": 0,
-      "caught": 0,
+      "mutations": 1,
+      "expected": 1,
+      "caught": 1,
       "caughtLoud": 0,
       "baseCaught": 0,
       "falseAlarms": 0,
       "history": {
         "commits": 400,
         "snapshots": 195,
-        "claims": 3,
+        "claims": 4,
         "deaths": 0,
         "bornWrong": 1,
         "medianDays": null,
@@ -8744,7 +8754,7 @@
     },
     {
       "repo": "hyperliquid-sdk",
-      "seconds": 5.096,
+      "seconds": 4.505,
       "files": 964,
       "facts": 7,
       "quantitative": 482,
@@ -8778,7 +8788,7 @@
     },
     {
       "repo": "hystrix-go",
-      "seconds": 0.431,
+      "seconds": 0.405,
       "files": 17,
       "facts": 8,
       "quantitative": 5,
@@ -8812,7 +8822,7 @@
     },
     {
       "repo": "i18next-scanner",
-      "seconds": 2,
+      "seconds": 1.878,
       "files": 18,
       "facts": 14,
       "quantitative": 18,
@@ -8846,7 +8856,7 @@
     },
     {
       "repo": "ifvisible.js",
-      "seconds": 0.254,
+      "seconds": 0.234,
       "files": 14,
       "facts": 14,
       "quantitative": 2,
@@ -8880,7 +8890,7 @@
     },
     {
       "repo": "imap_tools",
-      "seconds": 1.692,
+      "seconds": 1.745,
       "files": 21,
       "facts": 7,
       "quantitative": 22,
@@ -8914,7 +8924,7 @@
     },
     {
       "repo": "inlark",
-      "seconds": 4.751,
+      "seconds": 5.077,
       "files": 187,
       "facts": 53,
       "quantitative": 31,
@@ -8948,7 +8958,7 @@
     },
     {
       "repo": "inscriptis",
-      "seconds": 1.563,
+      "seconds": 1.473,
       "files": 52,
       "facts": 26,
       "quantitative": 23,
@@ -8982,7 +8992,7 @@
     },
     {
       "repo": "ioredis",
-      "seconds": 15.948,
+      "seconds": 15.876,
       "files": 85,
       "facts": 22,
       "quantitative": 75,
@@ -9002,9 +9012,9 @@
       "history": {
         "commits": 400,
         "snapshots": 218,
-        "claims": 13,
+        "claims": 19,
         "deaths": 0,
-        "bornWrong": 4,
+        "bornWrong": 7,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 99,
@@ -9016,7 +9026,7 @@
     },
     {
       "repo": "irc",
-      "seconds": 3.782,
+      "seconds": 3.635,
       "files": 31,
       "facts": 22,
       "quantitative": 26,
@@ -9050,7 +9060,7 @@
     },
     {
       "repo": "jira.js",
-      "seconds": 28.485,
+      "seconds": 28.468,
       "files": 4014,
       "facts": 73,
       "quantitative": 756,
@@ -9084,12 +9094,12 @@
     },
     {
       "repo": "joblib",
-      "seconds": 6.894,
+      "seconds": 7.833,
       "files": 67,
       "facts": 40,
       "quantitative": 121,
-      "checked": 1,
-      "checkable": 0.008264462809917356,
+      "checked": 2,
+      "checkable": 0.01652892561983471,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -9118,7 +9128,7 @@
     },
     {
       "repo": "joi",
-      "seconds": 32.968,
+      "seconds": 35.198,
       "files": 42,
       "facts": 4,
       "quantitative": 94,
@@ -9138,12 +9148,12 @@
       "history": {
         "commits": 400,
         "snapshots": 211,
-        "claims": 0,
+        "claims": 2,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 0,
+        "maxFollowUpDays": 42,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -9152,7 +9162,7 @@
     },
     {
       "repo": "js-yaml",
-      "seconds": 4.473,
+      "seconds": 4.04,
       "files": 70,
       "facts": 48,
       "quantitative": 42,
@@ -9186,7 +9196,7 @@
     },
     {
       "repo": "juniper",
-      "seconds": 1.549,
+      "seconds": 1.689,
       "files": 43,
       "facts": 11,
       "quantitative": 40,
@@ -9220,7 +9230,7 @@
     },
     {
       "repo": "kafka-go",
-      "seconds": 6.282,
+      "seconds": 5.762,
       "files": 166,
       "facts": 97,
       "quantitative": 61,
@@ -9254,18 +9264,16 @@
     },
     {
       "repo": "kafka-python",
-      "seconds": 14.706,
+      "seconds": 15.731,
       "files": 402,
       "facts": 489,
       "quantitative": 220,
-      "checked": 65,
-      "checkable": 0.29545454545454547,
+      "checked": 66,
+      "checkable": 0.3,
       "flags": 1,
-      "tp": 0,
+      "tp": 1,
       "fp": 0,
-      "unlabeled": [
-        "kafka/consumer/group.py:105:contradicted Says 305 s, but request_timeout_ms is 30 s (kafka/admin/client.py:201, kafka/consumer/fetcher.py:95, kafka/consumer/group.py:338)."
-      ],
+      "unlabeled": [],
       "baselineHeadFlags": 4,
       "mutations": 1,
       "expected": 1,
@@ -9290,12 +9298,12 @@
     },
     {
       "repo": "kafkajs",
-      "seconds": 6.104,
+      "seconds": 6.457,
       "files": 540,
       "facts": 426,
       "quantitative": 359,
-      "checked": 179,
-      "checkable": 0.4986072423398329,
+      "checked": 180,
+      "checkable": 0.5013927576601671,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -9324,31 +9332,31 @@
     },
     {
       "repo": "keyv",
-      "seconds": 12.899,
+      "seconds": 14.144,
       "files": 244,
       "facts": 179,
       "quantitative": 578,
-      "checked": 111,
-      "checkable": 0.19204152249134948,
+      "checked": 117,
+      "checkable": 0.20242214532871972,
       "flags": 1,
       "tp": 1,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 65,
-      "mutations": 1,
-      "expected": 1,
-      "caught": 1,
+      "mutations": 2,
+      "expected": 2,
+      "caught": 2,
       "caughtLoud": 1,
       "baseCaught": 0,
-      "falseAlarms": 0,
+      "falseAlarms": 1,
       "history": {
         "commits": 400,
         "snapshots": 363,
-        "claims": 66,
-        "deaths": 3,
-        "bornWrong": 25,
+        "claims": 69,
+        "deaths": 5,
+        "bornWrong": 28,
         "medianDays": null,
-        "s365": 0.9284646348476135,
+        "s365": 0.8956956528629613,
         "maxFollowUpDays": 297,
         "docRepairs": 0,
         "repairsBound": 0,
@@ -9358,7 +9366,7 @@
     },
     {
       "repo": "kinto.js",
-      "seconds": 1.635,
+      "seconds": 1.244,
       "files": 43,
       "facts": 12,
       "quantitative": 59,
@@ -9392,7 +9400,7 @@
     },
     {
       "repo": "knap",
-      "seconds": 1.492,
+      "seconds": 1.556,
       "files": 160,
       "facts": 24,
       "quantitative": 42,
@@ -9426,7 +9434,7 @@
     },
     {
       "repo": "knex",
-      "seconds": 6.248,
+      "seconds": 6.681,
       "files": 211,
       "facts": 109,
       "quantitative": 42,
@@ -9460,7 +9468,7 @@
     },
     {
       "repo": "koa",
-      "seconds": 2.114,
+      "seconds": 2.384,
       "files": 23,
       "facts": 20,
       "quantitative": 111,
@@ -9494,7 +9502,7 @@
     },
     {
       "repo": "kombu",
-      "seconds": 5.128,
+      "seconds": 5.572,
       "files": 196,
       "facts": 90,
       "quantitative": 111,
@@ -9528,7 +9536,7 @@
     },
     {
       "repo": "kooper",
-      "seconds": 0.625,
+      "seconds": 0.585,
       "files": 20,
       "facts": 13,
       "quantitative": 6,
@@ -9562,7 +9570,7 @@
     },
     {
       "repo": "kube",
-      "seconds": 6.086,
+      "seconds": 6.19,
       "files": 131,
       "facts": 59,
       "quantitative": 132,
@@ -9596,7 +9604,7 @@
     },
     {
       "repo": "ky",
-      "seconds": 7.62,
+      "seconds": 8.248,
       "files": 57,
       "facts": 11,
       "quantitative": 65,
@@ -9630,7 +9638,7 @@
     },
     {
       "repo": "lancet",
-      "seconds": 37.597,
+      "seconds": 38.152,
       "files": 171,
       "facts": 11,
       "quantitative": 248,
@@ -9664,7 +9672,7 @@
     },
     {
       "repo": "leetgo",
-      "seconds": 2.428,
+      "seconds": 2.268,
       "files": 61,
       "facts": 14,
       "quantitative": 6,
@@ -9698,12 +9706,12 @@
     },
     {
       "repo": "libopenapi",
-      "seconds": 21.095,
+      "seconds": 22.149,
       "files": 478,
       "facts": 514,
       "quantitative": 283,
-      "checked": 3,
-      "checkable": 0.01060070671378092,
+      "checked": 5,
+      "checkable": 0.0176678445229682,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -9718,9 +9726,9 @@
       "history": {
         "commits": 400,
         "snapshots": 251,
-        "claims": 2,
+        "claims": 4,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 1,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 221,
@@ -9732,7 +9740,7 @@
     },
     {
       "repo": "libsql-client-ts",
-      "seconds": 1.313,
+      "seconds": 1.196,
       "files": 43,
       "facts": 32,
       "quantitative": 11,
@@ -9766,12 +9774,12 @@
     },
     {
       "repo": "libtmux",
-      "seconds": 14.614,
+      "seconds": 16.118,
       "files": 109,
       "facts": 77,
       "quantitative": 371,
-      "checked": 1,
-      "checkable": 0.0026954177897574125,
+      "checked": 3,
+      "checkable": 0.008086253369272238,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -9800,7 +9808,7 @@
     },
     {
       "repo": "light-my-request",
-      "seconds": 0.82,
+      "seconds": 0.754,
       "files": 16,
       "facts": 17,
       "quantitative": 10,
@@ -9834,7 +9842,7 @@
     },
     {
       "repo": "limiter",
-      "seconds": 0.403,
+      "seconds": 0.483,
       "files": 24,
       "facts": 20,
       "quantitative": 8,
@@ -9868,7 +9876,7 @@
     },
     {
       "repo": "limits",
-      "seconds": 2.13,
+      "seconds": 1.999,
       "files": 54,
       "facts": 35,
       "quantitative": 70,
@@ -9902,7 +9910,7 @@
     },
     {
       "repo": "listr2",
-      "seconds": 0.979,
+      "seconds": 0.821,
       "files": 179,
       "facts": 16,
       "quantitative": 71,
@@ -9936,7 +9944,7 @@
     },
     {
       "repo": "locust",
-      "seconds": 4.139,
+      "seconds": 4.682,
       "files": 200,
       "facts": 75,
       "quantitative": 101,
@@ -9970,7 +9978,7 @@
     },
     {
       "repo": "log-process-errors",
-      "seconds": 0.323,
+      "seconds": 0.286,
       "files": 18,
       "facts": 8,
       "quantitative": 6,
@@ -10004,7 +10012,7 @@
     },
     {
       "repo": "logrus",
-      "seconds": 1.44,
+      "seconds": 1.492,
       "files": 31,
       "facts": 9,
       "quantitative": 15,
@@ -10038,12 +10046,12 @@
     },
     {
       "repo": "loki",
-      "seconds": 136.876,
+      "seconds": 134.533,
       "files": 1975,
       "facts": 2334,
       "quantitative": 2228,
-      "checked": 451,
-      "checkable": 0.20242369838420107,
+      "checked": 455,
+      "checkable": 0.20421903052064633,
       "flags": 7,
       "tp": 7,
       "fp": 0,
@@ -10052,17 +10060,17 @@
       "mutations": 40,
       "expected": 53,
       "caught": 53,
-      "caughtLoud": 42,
+      "caughtLoud": 43,
       "baseCaught": 0,
-      "falseAlarms": 0,
+      "falseAlarms": 1,
       "history": {
         "commits": 400,
         "snapshots": 330,
-        "claims": 373,
+        "claims": 376,
         "deaths": 3,
         "bornWrong": 3,
         "medianDays": null,
-        "s365": 0.9919571045576407,
+        "s365": 0.9920212765957447,
         "maxFollowUpDays": 31,
         "docRepairs": 0,
         "repairsBound": 0,
@@ -10072,7 +10080,7 @@
     },
     {
       "repo": "lumberjack",
-      "seconds": 0.315,
+      "seconds": 0.255,
       "files": 5,
       "facts": 2,
       "quantitative": 5,
@@ -10106,7 +10114,7 @@
     },
     {
       "repo": "machinery",
-      "seconds": 3.909,
+      "seconds": 3.938,
       "files": 108,
       "facts": 76,
       "quantitative": 45,
@@ -10140,7 +10148,7 @@
     },
     {
       "repo": "meilisearch-go",
-      "seconds": 3.235,
+      "seconds": 3.4,
       "files": 53,
       "facts": 69,
       "quantitative": 10,
@@ -10174,7 +10182,7 @@
     },
     {
       "repo": "meilisearch-js",
-      "seconds": 3.199,
+      "seconds": 3.154,
       "files": 56,
       "facts": 105,
       "quantitative": 9,
@@ -10208,7 +10216,7 @@
     },
     {
       "repo": "meilisearch-js-plugins",
-      "seconds": 3.749,
+      "seconds": 3.577,
       "files": 118,
       "facts": 111,
       "quantitative": 20,
@@ -10242,7 +10250,7 @@
     },
     {
       "repo": "meilisearch-python",
-      "seconds": 4.69,
+      "seconds": 5.11,
       "files": 40,
       "facts": 140,
       "quantitative": 16,
@@ -10276,12 +10284,12 @@
     },
     {
       "repo": "meilisearch-rust",
-      "seconds": 5.017,
+      "seconds": 5.25,
       "files": 40,
       "facts": 28,
       "quantitative": 54,
-      "checked": 0,
-      "checkable": 0,
+      "checked": 7,
+      "checkable": 0.12962962962962962,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -10310,7 +10318,7 @@
     },
     {
       "repo": "meli",
-      "seconds": 20.144,
+      "seconds": 20.102,
       "files": 304,
       "facts": 161,
       "quantitative": 184,
@@ -10344,7 +10352,7 @@
     },
     {
       "repo": "memberlist",
-      "seconds": 3.943,
+      "seconds": 4.002,
       "files": 31,
       "facts": 49,
       "quantitative": 27,
@@ -10378,7 +10386,7 @@
     },
     {
       "repo": "meza",
-      "seconds": 4.856,
+      "seconds": 5.509,
       "files": 21,
       "facts": 27,
       "quantitative": 173,
@@ -10412,7 +10420,7 @@
     },
     {
       "repo": "midir",
-      "seconds": 2.012,
+      "seconds": 1.812,
       "files": 26,
       "facts": 6,
       "quantitative": 7,
@@ -10446,7 +10454,7 @@
     },
     {
       "repo": "migrate",
-      "seconds": 1.942,
+      "seconds": 2.107,
       "files": 135,
       "facts": 27,
       "quantitative": 56,
@@ -10480,7 +10488,7 @@
     },
     {
       "repo": "minio-py",
-      "seconds": 17.386,
+      "seconds": 16.186,
       "files": 29,
       "facts": 20,
       "quantitative": 32,
@@ -10514,7 +10522,7 @@
     },
     {
       "repo": "mitojs",
-      "seconds": 1.32,
+      "seconds": 1.213,
       "files": 122,
       "facts": 13,
       "quantitative": 22,
@@ -10548,7 +10556,7 @@
     },
     {
       "repo": "mixpanel-node",
-      "seconds": 1.836,
+      "seconds": 1.642,
       "files": 40,
       "facts": 28,
       "quantitative": 14,
@@ -10582,7 +10590,7 @@
     },
     {
       "repo": "mocha",
-      "seconds": 3.497,
+      "seconds": 3.346,
       "files": 182,
       "facts": 23,
       "quantitative": 80,
@@ -10616,7 +10624,7 @@
     },
     {
       "repo": "modbus",
-      "seconds": 0.747,
+      "seconds": 0.811,
       "files": 15,
       "facts": 10,
       "quantitative": 30,
@@ -10650,7 +10658,7 @@
     },
     {
       "repo": "modern-errors",
-      "seconds": 0.694,
+      "seconds": 0.63,
       "files": 69,
       "facts": 7,
       "quantitative": 7,
@@ -10684,7 +10692,7 @@
     },
     {
       "repo": "moleculer",
-      "seconds": 5.469,
+      "seconds": 5.328,
       "files": 350,
       "facts": 64,
       "quantitative": 57,
@@ -10718,12 +10726,12 @@
     },
     {
       "repo": "mongo-python-driver",
-      "seconds": 35.589,
+      "seconds": 35.272,
       "files": 259,
       "facts": 190,
       "quantitative": 1148,
-      "checked": 20,
-      "checkable": 0.017421602787456445,
+      "checked": 23,
+      "checkable": 0.02003484320557491,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -10752,7 +10760,7 @@
     },
     {
       "repo": "mongoose",
-      "seconds": 28.154,
+      "seconds": 27.691,
       "files": 424,
       "facts": 30,
       "quantitative": 367,
@@ -10786,7 +10794,7 @@
     },
     {
       "repo": "morgan",
-      "seconds": 0.765,
+      "seconds": 0.899,
       "files": 8,
       "facts": 65,
       "quantitative": 9,
@@ -10820,7 +10828,7 @@
     },
     {
       "repo": "mqttui",
-      "seconds": 1.309,
+      "seconds": 1.294,
       "files": 37,
       "facts": 8,
       "quantitative": 9,
@@ -10854,7 +10862,7 @@
     },
     {
       "repo": "multer",
-      "seconds": 1.228,
+      "seconds": 1.162,
       "files": 17,
       "facts": 23,
       "quantitative": 20,
@@ -10888,7 +10896,7 @@
     },
     {
       "repo": "mux",
-      "seconds": 1.407,
+      "seconds": 1.411,
       "files": 13,
       "facts": 8,
       "quantitative": 13,
@@ -10922,7 +10930,7 @@
     },
     {
       "repo": "mysql",
-      "seconds": 4.409,
+      "seconds": 4.61,
       "files": 41,
       "facts": 17,
       "quantitative": 96,
@@ -10956,7 +10964,7 @@
     },
     {
       "repo": "nameko",
-      "seconds": 1.985,
+      "seconds": 1.87,
       "files": 64,
       "facts": 40,
       "quantitative": 15,
@@ -10990,7 +10998,7 @@
     },
     {
       "repo": "nats-server",
-      "seconds": 259.632,
+      "seconds": 256.263,
       "files": 151,
       "facts": 463,
       "quantitative": 251,
@@ -11024,7 +11032,7 @@
     },
     {
       "repo": "nats.go",
-      "seconds": 38.891,
+      "seconds": 36.154,
       "files": 57,
       "facts": 70,
       "quantitative": 113,
@@ -11058,7 +11066,7 @@
     },
     {
       "repo": "nats.js",
-      "seconds": 8.496,
+      "seconds": 8.126,
       "files": 249,
       "facts": 60,
       "quantitative": 146,
@@ -11092,7 +11100,7 @@
     },
     {
       "repo": "negroni",
-      "seconds": 0.772,
+      "seconds": 0.706,
       "files": 17,
       "facts": 1,
       "quantitative": 21,
@@ -11126,7 +11134,7 @@
     },
     {
       "repo": "nestia",
-      "seconds": 26.215,
+      "seconds": 24.993,
       "files": 404,
       "facts": 381,
       "quantitative": 188,
@@ -11160,7 +11168,7 @@
     },
     {
       "repo": "netcat",
-      "seconds": 0.708,
+      "seconds": 0.573,
       "files": 16,
       "facts": 3,
       "quantitative": 6,
@@ -11194,12 +11202,12 @@
     },
     {
       "repo": "netsuite-suitecloud-sdk",
-      "seconds": 22.514,
+      "seconds": 20.43,
       "files": 1716,
       "facts": 1705,
       "quantitative": 1652,
-      "checked": 131,
-      "checkable": 0.07929782082324455,
+      "checked": 132,
+      "checkable": 0.07990314769975787,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -11228,7 +11236,7 @@
     },
     {
       "repo": "neurosity-sdk-js",
-      "seconds": 3.728,
+      "seconds": 2.999,
       "files": 122,
       "facts": 44,
       "quantitative": 94,
@@ -11262,7 +11270,7 @@
     },
     {
       "repo": "node-archiver",
-      "seconds": 0.945,
+      "seconds": 0.727,
       "files": 25,
       "facts": 42,
       "quantitative": 5,
@@ -11296,7 +11304,7 @@
     },
     {
       "repo": "node-cache",
-      "seconds": 1.191,
+      "seconds": 1.017,
       "files": 8,
       "facts": 57,
       "quantitative": 19,
@@ -11330,7 +11338,7 @@
     },
     {
       "repo": "node-cron",
-      "seconds": 0.609,
+      "seconds": 0.502,
       "files": 19,
       "facts": 5,
       "quantitative": 20,
@@ -11364,7 +11372,7 @@
     },
     {
       "repo": "node-fetch",
-      "seconds": 2.473,
+      "seconds": 1.975,
       "files": 28,
       "facts": 17,
       "quantitative": 32,
@@ -11398,7 +11406,7 @@
     },
     {
       "repo": "node-gyp",
-      "seconds": 10.821,
+      "seconds": 10.915,
       "files": 112,
       "facts": 110,
       "quantitative": 112,
@@ -11432,7 +11440,7 @@
     },
     {
       "repo": "node-http-proxy",
-      "seconds": 1.757,
+      "seconds": 1.299,
       "files": 9,
       "facts": 1,
       "quantitative": 3,
@@ -11466,7 +11474,7 @@
     },
     {
       "repo": "node-jsonwebtoken",
-      "seconds": 0.868,
+      "seconds": 0.775,
       "files": 21,
       "facts": 9,
       "quantitative": 11,
@@ -11500,7 +11508,7 @@
     },
     {
       "repo": "node-lru-cache",
-      "seconds": 6.57,
+      "seconds": 6.314,
       "files": 16,
       "facts": 8,
       "quantitative": 12,
@@ -11534,7 +11542,7 @@
     },
     {
       "repo": "node-minecraft-protocol",
-      "seconds": 1.407,
+      "seconds": 1.401,
       "files": 52,
       "facts": 23,
       "quantitative": 37,
@@ -11568,7 +11576,7 @@
     },
     {
       "repo": "node-mongodb-native",
-      "seconds": 24.484,
+      "seconds": 23.304,
       "files": 572,
       "facts": 146,
       "quantitative": 731,
@@ -11602,7 +11610,7 @@
     },
     {
       "repo": "node-mssql",
-      "seconds": 8.931,
+      "seconds": 8.306,
       "files": 38,
       "facts": 34,
       "quantitative": 108,
@@ -11636,7 +11644,7 @@
     },
     {
       "repo": "node-postgres",
-      "seconds": 1.545,
+      "seconds": 1.321,
       "files": 104,
       "facts": 11,
       "quantitative": 38,
@@ -11670,7 +11678,7 @@
     },
     {
       "repo": "node-rate-limiter-flexible",
-      "seconds": 1.502,
+      "seconds": 1.504,
       "files": 50,
       "facts": 44,
       "quantitative": 48,
@@ -11704,7 +11712,7 @@
     },
     {
       "repo": "node-rdkafka",
-      "seconds": 5.559,
+      "seconds": 5.636,
       "files": 58,
       "facts": 24,
       "quantitative": 219,
@@ -11738,12 +11746,12 @@
     },
     {
       "repo": "node-redis",
-      "seconds": 16.773,
+      "seconds": 17.147,
       "files": 860,
       "facts": 824,
       "quantitative": 281,
-      "checked": 10,
-      "checkable": 0.03558718861209965,
+      "checked": 12,
+      "checkable": 0.042704626334519574,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -11758,9 +11766,9 @@
       "history": {
         "commits": 400,
         "snapshots": 254,
-        "claims": 6,
+        "claims": 7,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 1,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 225,
@@ -11772,7 +11780,7 @@
     },
     {
       "repo": "node-restify",
-      "seconds": 6.18,
+      "seconds": 6.271,
       "files": 87,
       "facts": 17,
       "quantitative": 1011,
@@ -11806,7 +11814,7 @@
     },
     {
       "repo": "node-schedule",
-      "seconds": 0.723,
+      "seconds": 0.738,
       "files": 15,
       "facts": 17,
       "quantitative": 8,
@@ -11840,7 +11848,7 @@
     },
     {
       "repo": "node-vault",
-      "seconds": 0.733,
+      "seconds": 0.704,
       "files": 16,
       "facts": 15,
       "quantitative": 5,
@@ -11874,7 +11882,7 @@
     },
     {
       "repo": "node_exporter",
-      "seconds": 2.38,
+      "seconds": 2.106,
       "files": 181,
       "facts": 32,
       "quantitative": 32,
@@ -11908,7 +11916,7 @@
     },
     {
       "repo": "nodemailer",
-      "seconds": 9.594,
+      "seconds": 9.466,
       "files": 48,
       "facts": 147,
       "quantitative": 88,
@@ -11942,7 +11950,7 @@
     },
     {
       "repo": "nodemon",
-      "seconds": 4.784,
+      "seconds": 4.164,
       "files": 56,
       "facts": 8,
       "quantitative": 17,
@@ -11976,7 +11984,7 @@
     },
     {
       "repo": "nom",
-      "seconds": 0.684,
+      "seconds": 0.787,
       "files": 23,
       "facts": 31,
       "quantitative": 1,
@@ -12010,7 +12018,7 @@
     },
     {
       "repo": "nonecap-js",
-      "seconds": 0.791,
+      "seconds": 0.618,
       "files": 13,
       "facts": 16,
       "quantitative": 49,
@@ -12044,12 +12052,12 @@
     },
     {
       "repo": "nonecap-py",
-      "seconds": 0.713,
+      "seconds": 0.762,
       "files": 8,
       "facts": 14,
       "quantitative": 36,
-      "checked": 2,
-      "checkable": 0.05555555555555555,
+      "checked": 3,
+      "checkable": 0.08333333333333333,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -12064,7 +12072,7 @@
       "history": {
         "commits": 38,
         "snapshots": 33,
-        "claims": 1,
+        "claims": 2,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
@@ -12078,7 +12086,7 @@
     },
     {
       "repo": "nose2",
-      "seconds": 2.167,
+      "seconds": 2.367,
       "files": 110,
       "facts": 18,
       "quantitative": 21,
@@ -12112,7 +12120,7 @@
     },
     {
       "repo": "nostr",
-      "seconds": 15.406,
+      "seconds": 15.194,
       "files": 302,
       "facts": 196,
       "quantitative": 125,
@@ -12146,12 +12154,12 @@
     },
     {
       "repo": "nport",
-      "seconds": 78.422,
+      "seconds": 77.983,
       "files": 370,
       "facts": 334,
       "quantitative": 1593,
-      "checked": 108,
-      "checkable": 0.06779661016949153,
+      "checked": 111,
+      "checkable": 0.0696798493408663,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -12168,7 +12176,7 @@
         "snapshots": 133,
         "claims": 100,
         "deaths": 2,
-        "bornWrong": 39,
+        "bornWrong": 40,
         "medianDays": null,
         "s365": 0.9796875,
         "maxFollowUpDays": 14,
@@ -12180,7 +12188,7 @@
     },
     {
       "repo": "nsq",
-      "seconds": 3.276,
+      "seconds": 3.515,
       "files": 119,
       "facts": 16,
       "quantitative": 14,
@@ -12214,7 +12222,7 @@
     },
     {
       "repo": "nve",
-      "seconds": 0.37,
+      "seconds": 0.39,
       "files": 25,
       "facts": 7,
       "quantitative": 8,
@@ -12248,7 +12256,7 @@
     },
     {
       "repo": "oauth2-proxy",
-      "seconds": 8.908,
+      "seconds": 8.278,
       "files": 535,
       "facts": 52,
       "quantitative": 790,
@@ -12282,7 +12290,7 @@
     },
     {
       "repo": "oauthlib",
-      "seconds": 5.237,
+      "seconds": 5.871,
       "files": 147,
       "facts": 28,
       "quantitative": 166,
@@ -12316,7 +12324,7 @@
     },
     {
       "repo": "objection.js",
-      "seconds": 5.218,
+      "seconds": 5.482,
       "files": 235,
       "facts": 20,
       "quantitative": 90,
@@ -12350,7 +12358,7 @@
     },
     {
       "repo": "oc",
-      "seconds": 2.396,
+      "seconds": 2.338,
       "files": 71,
       "facts": 57,
       "quantitative": 68,
@@ -12384,7 +12392,7 @@
     },
     {
       "repo": "ocpp",
-      "seconds": 5.23,
+      "seconds": 4.878,
       "files": 429,
       "facts": 1804,
       "quantitative": 34,
@@ -12418,7 +12426,7 @@
     },
     {
       "repo": "oidc",
-      "seconds": 2.493,
+      "seconds": 2.47,
       "files": 105,
       "facts": 64,
       "quantitative": 74,
@@ -12452,7 +12460,7 @@
     },
     {
       "repo": "oidc-react",
-      "seconds": 0.571,
+      "seconds": 0.419,
       "files": 27,
       "facts": 4,
       "quantitative": 46,
@@ -12486,7 +12494,7 @@
     },
     {
       "repo": "open-browser-use",
-      "seconds": 4.163,
+      "seconds": 4.261,
       "files": 209,
       "facts": 91,
       "quantitative": 162,
@@ -12520,7 +12528,7 @@
     },
     {
       "repo": "openapi-core",
-      "seconds": 1.676,
+      "seconds": 1.55,
       "files": 196,
       "facts": 25,
       "quantitative": 29,
@@ -12554,7 +12562,7 @@
     },
     {
       "repo": "openapi-zod-client",
-      "seconds": 0.956,
+      "seconds": 0.995,
       "files": 33,
       "facts": 10,
       "quantitative": 5,
@@ -12588,7 +12596,7 @@
     },
     {
       "repo": "openid-client",
-      "seconds": 9.555,
+      "seconds": 9.415,
       "files": 146,
       "facts": 15,
       "quantitative": 123,
@@ -12622,7 +12630,7 @@
     },
     {
       "repo": "openim-sdk-core",
-      "seconds": 7.779,
+      "seconds": 8.263,
       "files": 214,
       "facts": 63,
       "quantitative": 26,
@@ -12656,7 +12664,7 @@
     },
     {
       "repo": "optique",
-      "seconds": 86.815,
+      "seconds": 85.951,
       "files": 235,
       "facts": 180,
       "quantitative": 406,
@@ -12690,7 +12698,7 @@
     },
     {
       "repo": "ora",
-      "seconds": 0.813,
+      "seconds": 0.729,
       "files": 10,
       "facts": 76,
       "quantitative": 12,
@@ -12724,7 +12732,7 @@
     },
     {
       "repo": "otel-cli",
-      "seconds": 1.081,
+      "seconds": 1.157,
       "files": 38,
       "facts": 21,
       "quantitative": 14,
@@ -12758,7 +12766,7 @@
     },
     {
       "repo": "p-queue",
-      "seconds": 1.764,
+      "seconds": 1.787,
       "files": 10,
       "facts": 12,
       "quantitative": 23,
@@ -12792,7 +12800,7 @@
     },
     {
       "repo": "p-retry",
-      "seconds": 0.973,
+      "seconds": 0.826,
       "files": 9,
       "facts": 9,
       "quantitative": 46,
@@ -12826,7 +12834,7 @@
     },
     {
       "repo": "paho.mqtt.golang",
-      "seconds": 2.968,
+      "seconds": 3.303,
       "files": 65,
       "facts": 29,
       "quantitative": 23,
@@ -12860,7 +12868,7 @@
     },
     {
       "repo": "paho.mqtt.python",
-      "seconds": 19.835,
+      "seconds": 19.587,
       "files": 27,
       "facts": 27,
       "quantitative": 49,
@@ -12894,7 +12902,7 @@
     },
     {
       "repo": "pan-os-python",
-      "seconds": 20.682,
+      "seconds": 20.734,
       "files": 47,
       "facts": 23,
       "quantitative": 78,
@@ -12928,7 +12936,7 @@
     },
     {
       "repo": "parallel-ssh",
-      "seconds": 7.951,
+      "seconds": 7.988,
       "files": 49,
       "facts": 11,
       "quantitative": 88,
@@ -12962,7 +12970,7 @@
     },
     {
       "repo": "paramiko",
-      "seconds": 8.727,
+      "seconds": 8.717,
       "files": 73,
       "facts": 14,
       "quantitative": 204,
@@ -12996,7 +13004,7 @@
     },
     {
       "repo": "passport",
-      "seconds": 1.105,
+      "seconds": 0.976,
       "files": 15,
       "facts": 4,
       "quantitative": 10,
@@ -13030,7 +13038,7 @@
     },
     {
       "repo": "pay-respects",
-      "seconds": 1.677,
+      "seconds": 1.541,
       "files": 106,
       "facts": 20,
       "quantitative": 38,
@@ -13064,7 +13072,7 @@
     },
     {
       "repo": "paykit",
-      "seconds": 3.627,
+      "seconds": 3.583,
       "files": 281,
       "facts": 87,
       "quantitative": 17,
@@ -13098,7 +13106,7 @@
     },
     {
       "repo": "pbf",
-      "seconds": 1.122,
+      "seconds": 1.019,
       "files": 9,
       "facts": 7,
       "quantitative": 9,
@@ -13132,7 +13140,7 @@
     },
     {
       "repo": "pdfium-lib",
-      "seconds": 1.548,
+      "seconds": 1.402,
       "files": 43,
       "facts": 31,
       "quantitative": 12,
@@ -13166,7 +13174,7 @@
     },
     {
       "repo": "peewee",
-      "seconds": 39.294,
+      "seconds": 40.01,
       "files": 69,
       "facts": 50,
       "quantitative": 121,
@@ -13200,7 +13208,7 @@
     },
     {
       "repo": "pg-promise",
-      "seconds": 4.202,
+      "seconds": 4.191,
       "files": 61,
       "facts": 4,
       "quantitative": 47,
@@ -13234,7 +13242,7 @@
     },
     {
       "repo": "pgx",
-      "seconds": 8.107,
+      "seconds": 8.074,
       "files": 194,
       "facts": 73,
       "quantitative": 108,
@@ -13268,7 +13276,7 @@
     },
     {
       "repo": "pick",
-      "seconds": 0.321,
+      "seconds": 0.304,
       "files": 8,
       "facts": 12,
       "quantitative": 0,
@@ -13302,7 +13310,7 @@
     },
     {
       "repo": "pika",
-      "seconds": 24.517,
+      "seconds": 22.876,
       "files": 82,
       "facts": 100,
       "quantitative": 216,
@@ -13336,7 +13344,7 @@
     },
     {
       "repo": "pino",
-      "seconds": 3.786,
+      "seconds": 3.804,
       "files": 43,
       "facts": 11,
       "quantitative": 74,
@@ -13370,7 +13378,7 @@
     },
     {
       "repo": "pino-http",
-      "seconds": 0.507,
+      "seconds": 0.617,
       "files": 9,
       "facts": 3,
       "quantitative": 8,
@@ -13404,7 +13412,7 @@
     },
     {
       "repo": "piscina",
-      "seconds": 1.982,
+      "seconds": 1.894,
       "files": 50,
       "facts": 22,
       "quantitative": 55,
@@ -13438,7 +13446,7 @@
     },
     {
       "repo": "pm2",
-      "seconds": 5.122,
+      "seconds": 5.212,
       "files": 233,
       "facts": 64,
       "quantitative": 218,
@@ -13472,7 +13480,7 @@
     },
     {
       "repo": "pond",
-      "seconds": 0.568,
+      "seconds": 0.548,
       "files": 18,
       "facts": 11,
       "quantitative": 0,
@@ -13506,7 +13514,7 @@
     },
     {
       "repo": "portman",
-      "seconds": 4.309,
+      "seconds": 3.985,
       "files": 111,
       "facts": 154,
       "quantitative": 13,
@@ -13540,7 +13548,7 @@
     },
     {
       "repo": "postgres_exporter",
-      "seconds": 2.781,
+      "seconds": 2.315,
       "files": 83,
       "facts": 24,
       "quantitative": 85,
@@ -13574,7 +13582,7 @@
     },
     {
       "repo": "postman-collection",
-      "seconds": 4.943,
+      "seconds": 4.468,
       "files": 58,
       "facts": 19,
       "quantitative": 29,
@@ -13608,7 +13616,7 @@
     },
     {
       "repo": "pottery",
-      "seconds": 2.628,
+      "seconds": 2.249,
       "files": 23,
       "facts": 12,
       "quantitative": 45,
@@ -13642,7 +13650,7 @@
     },
     {
       "repo": "pq",
-      "seconds": 5.485,
+      "seconds": 5.316,
       "files": 53,
       "facts": 48,
       "quantitative": 30,
@@ -13676,7 +13684,7 @@
     },
     {
       "repo": "primus",
-      "seconds": 7.477,
+      "seconds": 6.641,
       "files": 50,
       "facts": 17,
       "quantitative": 44,
@@ -13710,7 +13718,7 @@
     },
     {
       "repo": "progressbar",
-      "seconds": 1.636,
+      "seconds": 1.691,
       "files": 5,
       "facts": 3,
       "quantitative": 7,
@@ -13744,7 +13752,7 @@
     },
     {
       "repo": "psycopg2",
-      "seconds": 7.537,
+      "seconds": 7.617,
       "files": 123,
       "facts": 182,
       "quantitative": 205,
@@ -13778,7 +13786,7 @@
     },
     {
       "repo": "puddle",
-      "seconds": 0.674,
+      "seconds": 0.635,
       "files": 15,
       "facts": 5,
       "quantitative": 10,
@@ -13814,7 +13822,7 @@
     },
     {
       "repo": "pump",
-      "seconds": 0.096,
+      "seconds": 0.084,
       "files": 6,
       "facts": 0,
       "quantitative": 1,
@@ -13848,7 +13856,7 @@
     },
     {
       "repo": "pup",
-      "seconds": 15.845,
+      "seconds": 15.736,
       "files": 275,
       "facts": 109,
       "quantitative": 397,
@@ -13882,7 +13890,7 @@
     },
     {
       "repo": "pushgateway",
-      "seconds": 1.936,
+      "seconds": 1.712,
       "files": 31,
       "facts": 44,
       "quantitative": 21,
@@ -13916,12 +13924,12 @@
     },
     {
       "repo": "py-stellar-base",
-      "seconds": 12.741,
+      "seconds": 13.185,
       "files": 194,
       "facts": 70,
       "quantitative": 125,
-      "checked": 13,
-      "checkable": 0.104,
+      "checked": 21,
+      "checkable": 0.168,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -13950,12 +13958,12 @@
     },
     {
       "repo": "pyTermTk",
-      "seconds": 10.863,
+      "seconds": 11.438,
       "files": 493,
       "facts": 1418,
       "quantitative": 440,
-      "checked": 19,
-      "checkable": 0.04318181818181818,
+      "checked": 21,
+      "checkable": 0.04772727272727273,
       "flags": 2,
       "tp": 2,
       "fp": 0,
@@ -13984,12 +13992,12 @@
     },
     {
       "repo": "pyairtable",
-      "seconds": 4.24,
+      "seconds": 4.28,
       "files": 49,
       "facts": 13,
       "quantitative": 37,
-      "checked": 1,
-      "checkable": 0.02702702702702703,
+      "checked": 2,
+      "checkable": 0.05405405405405406,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -14018,7 +14026,7 @@
     },
     {
       "repo": "pyftpdlib",
-      "seconds": 12.701,
+      "seconds": 13.326,
       "files": 39,
       "facts": 11,
       "quantitative": 67,
@@ -14052,12 +14060,12 @@
     },
     {
       "repo": "pyrekordbox",
-      "seconds": 8.312,
+      "seconds": 8.669,
       "files": 50,
       "facts": 9,
       "quantitative": 158,
-      "checked": 21,
-      "checkable": 0.13291139240506328,
+      "checked": 38,
+      "checkable": 0.24050632911392406,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -14086,7 +14094,7 @@
     },
     {
       "repo": "pytest-rerunfailures",
-      "seconds": 1.507,
+      "seconds": 1.463,
       "files": 38,
       "facts": 10,
       "quantitative": 26,
@@ -14120,7 +14128,7 @@
     },
     {
       "repo": "pytest-timeout",
-      "seconds": 0.959,
+      "seconds": 1.039,
       "files": 9,
       "facts": 4,
       "quantitative": 17,
@@ -14154,7 +14162,7 @@
     },
     {
       "repo": "python-binance-chain",
-      "seconds": 0.943,
+      "seconds": 1.172,
       "files": 31,
       "facts": 9,
       "quantitative": 15,
@@ -14188,32 +14196,32 @@
     },
     {
       "repo": "python-diskcache",
-      "seconds": 8.543,
+      "seconds": 9.217,
       "files": 21,
       "facts": 30,
       "quantitative": 133,
-      "checked": 32,
-      "checkable": 0.24060150375939848,
+      "checked": 34,
+      "checkable": 0.2556390977443609,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 79,
-      "mutations": 5,
-      "expected": 5,
-      "caught": 5,
-      "caughtLoud": 5,
+      "mutations": 6,
+      "expected": 6,
+      "caught": 6,
+      "caughtLoud": 6,
       "baseCaught": 1,
       "falseAlarms": 2,
       "history": {
         "commits": 400,
         "snapshots": 255,
-        "claims": 13,
-        "deaths": 0,
-        "bornWrong": 8,
+        "claims": 17,
+        "deaths": 1,
+        "bornWrong": 4,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 2827,
+        "maxFollowUpDays": 2723,
         "docRepairs": 2,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -14222,7 +14230,7 @@
     },
     {
       "repo": "python-engineio",
-      "seconds": 2.898,
+      "seconds": 3.243,
       "files": 43,
       "facts": 4,
       "quantitative": 34,
@@ -14256,7 +14264,7 @@
     },
     {
       "repo": "python-progressbar",
-      "seconds": 6.711,
+      "seconds": 7.678,
       "files": 143,
       "facts": 66,
       "quantitative": 164,
@@ -14290,7 +14298,7 @@
     },
     {
       "repo": "python-socketio",
-      "seconds": 4.023,
+      "seconds": 4.226,
       "files": 47,
       "facts": 6,
       "quantitative": 75,
@@ -14324,7 +14332,7 @@
     },
     {
       "repo": "python-zeroconf",
-      "seconds": 3.558,
+      "seconds": 3.352,
       "files": 47,
       "facts": 58,
       "quantitative": 41,
@@ -14358,7 +14366,7 @@
     },
     {
       "repo": "qbittorrent-api",
-      "seconds": 4.048,
+      "seconds": 4.566,
       "files": 47,
       "facts": 11,
       "quantitative": 18,
@@ -14392,7 +14400,7 @@
     },
     {
       "repo": "quantum",
-      "seconds": 6.263,
+      "seconds": 6.434,
       "files": 116,
       "facts": 34,
       "quantitative": 124,
@@ -14426,7 +14434,7 @@
     },
     {
       "repo": "quart",
-      "seconds": 8.358,
+      "seconds": 8.383,
       "files": 97,
       "facts": 15,
       "quantitative": 70,
@@ -14460,7 +14468,7 @@
     },
     {
       "repo": "quic-go",
-      "seconds": 11.206,
+      "seconds": 10.956,
       "files": 215,
       "facts": 116,
       "quantitative": 117,
@@ -14494,7 +14502,7 @@
     },
     {
       "repo": "quickdraw",
-      "seconds": 1.517,
+      "seconds": 1.46,
       "files": 73,
       "facts": 50,
       "quantitative": 54,
@@ -14528,7 +14536,7 @@
     },
     {
       "repo": "quicktest",
-      "seconds": 0.549,
+      "seconds": 0.67,
       "files": 18,
       "facts": 5,
       "quantitative": 25,
@@ -14562,7 +14570,7 @@
     },
     {
       "repo": "raft",
-      "seconds": 8.042,
+      "seconds": 7.512,
       "files": 52,
       "facts": 41,
       "quantitative": 42,
@@ -14596,7 +14604,7 @@
     },
     {
       "repo": "react-native-picker-select",
-      "seconds": 0.773,
+      "seconds": 0.754,
       "files": 16,
       "facts": 13,
       "quantitative": 1,
@@ -14630,7 +14638,7 @@
     },
     {
       "repo": "react-native-runtimes",
-      "seconds": 1.604,
+      "seconds": 1.678,
       "files": 126,
       "facts": 18,
       "quantitative": 44,
@@ -14664,7 +14672,7 @@
     },
     {
       "repo": "reader",
-      "seconds": 8.68,
+      "seconds": 7.831,
       "files": 89,
       "facts": 31,
       "quantitative": 417,
@@ -14698,7 +14706,7 @@
     },
     {
       "repo": "readmeX",
-      "seconds": 1.476,
+      "seconds": 1.939,
       "files": 63,
       "facts": 172,
       "quantitative": 43,
@@ -14732,12 +14740,12 @@
     },
     {
       "repo": "realtime-tex",
-      "seconds": 6.501,
+      "seconds": 6.739,
       "files": 115,
       "facts": 12,
       "quantitative": 157,
-      "checked": 9,
-      "checkable": 0.05732484076433121,
+      "checked": 12,
+      "checkable": 0.07643312101910828,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -14752,12 +14760,12 @@
       "history": {
         "commits": 168,
         "snapshots": 131,
-        "claims": 14,
+        "claims": 15,
         "deaths": 0,
-        "bornWrong": 0,
+        "bornWrong": 2,
         "medianDays": null,
         "s365": 1,
-        "maxFollowUpDays": 45,
+        "maxFollowUpDays": 75,
         "docRepairs": 29,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -14766,7 +14774,7 @@
     },
     {
       "repo": "reconnecting-websocket",
-      "seconds": 0.401,
+      "seconds": 0.478,
       "files": 7,
       "facts": 1,
       "quantitative": 0,
@@ -14800,7 +14808,7 @@
     },
     {
       "repo": "redigo",
-      "seconds": 1.171,
+      "seconds": 1.08,
       "files": 22,
       "facts": 3,
       "quantitative": 11,
@@ -14834,12 +14842,12 @@
     },
     {
       "repo": "redis-py",
-      "seconds": 117.117,
+      "seconds": 116.108,
       "files": 202,
       "facts": 293,
       "quantitative": 367,
-      "checked": 17,
-      "checkable": 0.04632152588555858,
+      "checked": 18,
+      "checkable": 0.04904632152588556,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -14856,7 +14864,7 @@
         "snapshots": 300,
         "claims": 10,
         "deaths": 0,
-        "bornWrong": 6,
+        "bornWrong": 7,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 168,
@@ -14868,7 +14876,7 @@
     },
     {
       "repo": "redis_exporter",
-      "seconds": 2.494,
+      "seconds": 2.496,
       "files": 40,
       "facts": 42,
       "quantitative": 20,
@@ -14902,7 +14910,7 @@
     },
     {
       "repo": "req",
-      "seconds": 13,
+      "seconds": 13.223,
       "files": 87,
       "facts": 16,
       "quantitative": 83,
@@ -14936,7 +14944,7 @@
     },
     {
       "repo": "request-promise",
-      "seconds": 1.076,
+      "seconds": 1.32,
       "files": 7,
       "facts": 9,
       "quantitative": 3,
@@ -14970,7 +14978,7 @@
     },
     {
       "repo": "requests",
-      "seconds": 4.208,
+      "seconds": 3.648,
       "files": 49,
       "facts": 30,
       "quantitative": 73,
@@ -15006,7 +15014,7 @@
     },
     {
       "repo": "requests-cache",
-      "seconds": 2.768,
+      "seconds": 2.855,
       "files": 67,
       "facts": 40,
       "quantitative": 39,
@@ -15040,7 +15048,7 @@
     },
     {
       "repo": "reqwest",
-      "seconds": 10.706,
+      "seconds": 9.781,
       "files": 44,
       "facts": 6,
       "quantitative": 53,
@@ -15074,7 +15082,7 @@
     },
     {
       "repo": "resty",
-      "seconds": 12.072,
+      "seconds": 11.81,
       "files": 26,
       "facts": 6,
       "quantitative": 75,
@@ -15108,7 +15116,7 @@
     },
     {
       "repo": "retry",
-      "seconds": 1.513,
+      "seconds": 1.436,
       "files": 188,
       "facts": 2,
       "quantitative": 31,
@@ -15142,7 +15150,7 @@
     },
     {
       "repo": "retry-go",
-      "seconds": 0.538,
+      "seconds": 0.547,
       "files": 10,
       "facts": 21,
       "quantitative": 20,
@@ -15176,12 +15184,12 @@
     },
     {
       "repo": "riko",
-      "seconds": 14.918,
+      "seconds": 14.517,
       "files": 244,
       "facts": 782,
       "quantitative": 657,
-      "checked": 216,
-      "checkable": 0.3287671232876712,
+      "checked": 218,
+      "checkable": 0.3318112633181126,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -15196,11 +15204,11 @@
       "history": {
         "commits": 340,
         "snapshots": 161,
-        "claims": 19,
-        "deaths": 1,
-        "bornWrong": 11,
+        "claims": 23,
+        "deaths": 2,
+        "bornWrong": 15,
         "medianDays": null,
-        "s365": 0.9444444444444444,
+        "s365": 0.9,
         "maxFollowUpDays": 64,
         "docRepairs": 0,
         "repairsBound": 0,
@@ -15210,7 +15218,7 @@
     },
     {
       "repo": "ripdrag",
-      "seconds": 0.251,
+      "seconds": 0.204,
       "files": 9,
       "facts": 6,
       "quantitative": 0,
@@ -15244,7 +15252,7 @@
     },
     {
       "repo": "ristretto",
-      "seconds": 2.293,
+      "seconds": 2.159,
       "files": 50,
       "facts": 4,
       "quantitative": 35,
@@ -15278,27 +15286,27 @@
     },
     {
       "repo": "rq",
-      "seconds": 14.063,
+      "seconds": 14.003,
       "files": 80,
       "facts": 46,
       "quantitative": 118,
-      "checked": 19,
-      "checkable": 0.16101694915254236,
+      "checked": 20,
+      "checkable": 0.1694915254237288,
       "flags": 0,
       "tp": 0,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 17,
       "mutations": 5,
-      "expected": 6,
-      "caught": 6,
-      "caughtLoud": 2,
+      "expected": 7,
+      "caught": 7,
+      "caughtLoud": 3,
       "baseCaught": 1,
       "falseAlarms": 0,
       "history": {
         "commits": 400,
         "snapshots": 323,
-        "claims": 10,
+        "claims": 11,
         "deaths": 0,
         "bornWrong": 3,
         "medianDays": null,
@@ -15314,7 +15322,7 @@
     },
     {
       "repo": "rrule",
-      "seconds": 2.872,
+      "seconds": 2.666,
       "files": 34,
       "facts": 16,
       "quantitative": 9,
@@ -15348,7 +15356,7 @@
     },
     {
       "repo": "rsc-harness",
-      "seconds": 70.378,
+      "seconds": 68.528,
       "files": 1600,
       "facts": 1640,
       "quantitative": 5283,
@@ -15368,11 +15376,11 @@
       "history": {
         "commits": 400,
         "snapshots": 373,
-        "claims": 308,
+        "claims": 310,
         "deaths": 36,
         "bornWrong": 75,
         "medianDays": null,
-        "s365": 0.8585681030352028,
+        "s365": 0.8593567023317101,
         "maxFollowUpDays": 192,
         "docRepairs": 0,
         "repairsBound": 0,
@@ -15382,7 +15390,7 @@
     },
     {
       "repo": "rslib",
-      "seconds": 4.901,
+      "seconds": 4.232,
       "files": 258,
       "facts": 39,
       "quantitative": 182,
@@ -15416,7 +15424,7 @@
     },
     {
       "repo": "rspotify",
-      "seconds": 7.384,
+      "seconds": 7.508,
       "files": 56,
       "facts": 21,
       "quantitative": 27,
@@ -15450,7 +15458,7 @@
     },
     {
       "repo": "rsync",
-      "seconds": 2.935,
+      "seconds": 3.227,
       "files": 79,
       "facts": 14,
       "quantitative": 43,
@@ -15484,7 +15492,7 @@
     },
     {
       "repo": "ruma",
-      "seconds": 9.739,
+      "seconds": 9.134,
       "files": 812,
       "facts": 28,
       "quantitative": 270,
@@ -15518,7 +15526,7 @@
     },
     {
       "repo": "rust-csv",
-      "seconds": 7.119,
+      "seconds": 6.812,
       "files": 27,
       "facts": 6,
       "quantitative": 58,
@@ -15552,7 +15560,7 @@
     },
     {
       "repo": "rust-imap",
-      "seconds": 4.645,
+      "seconds": 3.971,
       "files": 33,
       "facts": 8,
       "quantitative": 25,
@@ -15586,7 +15594,7 @@
     },
     {
       "repo": "sake",
-      "seconds": 2.673,
+      "seconds": 2.361,
       "files": 126,
       "facts": 14,
       "quantitative": 55,
@@ -15620,7 +15628,7 @@
     },
     {
       "repo": "sanic",
-      "seconds": 11.878,
+      "seconds": 10.263,
       "files": 300,
       "facts": 142,
       "quantitative": 521,
@@ -15654,7 +15662,7 @@
     },
     {
       "repo": "sarama",
-      "seconds": 6.352,
+      "seconds": 6.277,
       "files": 201,
       "facts": 169,
       "quantitative": 67,
@@ -15688,7 +15696,7 @@
     },
     {
       "repo": "scope-tui",
-      "seconds": 0.63,
+      "seconds": 0.46,
       "files": 21,
       "facts": 7,
       "quantitative": 1,
@@ -15722,7 +15730,7 @@
     },
     {
       "repo": "scrapy",
-      "seconds": 16.35,
+      "seconds": 15.769,
       "files": 286,
       "facts": 154,
       "quantitative": 406,
@@ -15756,7 +15764,7 @@
     },
     {
       "repo": "scrollbooster",
-      "seconds": 0.336,
+      "seconds": 0.403,
       "files": 23,
       "facts": 20,
       "quantitative": 30,
@@ -15790,7 +15798,7 @@
     },
     {
       "repo": "scs",
-      "seconds": 1.571,
+      "seconds": 1.466,
       "files": 65,
       "facts": 20,
       "quantitative": 32,
@@ -15827,7 +15835,7 @@
     },
     {
       "repo": "sdk",
-      "seconds": 5.071,
+      "seconds": 4.651,
       "files": 742,
       "facts": 173,
       "quantitative": 86,
@@ -15861,7 +15869,7 @@
     },
     {
       "repo": "sdk-nodejs",
-      "seconds": 1.786,
+      "seconds": 1.604,
       "files": 218,
       "facts": 44,
       "quantitative": 29,
@@ -15895,7 +15903,7 @@
     },
     {
       "repo": "sdk-sm",
-      "seconds": 2.829,
+      "seconds": 2.814,
       "files": 206,
       "facts": 64,
       "quantitative": 14,
@@ -15929,7 +15937,7 @@
     },
     {
       "repo": "send",
-      "seconds": 1.252,
+      "seconds": 1.072,
       "files": 8,
       "facts": 16,
       "quantitative": 7,
@@ -15963,7 +15971,7 @@
     },
     {
       "repo": "sentry-go",
-      "seconds": 5.278,
+      "seconds": 5.381,
       "files": 177,
       "facts": 79,
       "quantitative": 40,
@@ -15997,7 +16005,7 @@
     },
     {
       "repo": "sentry-rust",
-      "seconds": 5.597,
+      "seconds": 5.991,
       "files": 150,
       "facts": 17,
       "quantitative": 72,
@@ -16031,7 +16039,7 @@
     },
     {
       "repo": "serf",
-      "seconds": 5.586,
+      "seconds": 5.427,
       "files": 116,
       "facts": 45,
       "quantitative": 87,
@@ -16065,7 +16073,7 @@
     },
     {
       "repo": "serve",
-      "seconds": 0.628,
+      "seconds": 0.638,
       "files": 15,
       "facts": 6,
       "quantitative": 6,
@@ -16099,7 +16107,7 @@
     },
     {
       "repo": "serve-static",
-      "seconds": 0.374,
+      "seconds": 0.41,
       "files": 8,
       "facts": 14,
       "quantitative": 8,
@@ -16133,7 +16141,7 @@
     },
     {
       "repo": "session",
-      "seconds": 1.607,
+      "seconds": 1.589,
       "files": 14,
       "facts": 37,
       "quantitative": 14,
@@ -16167,7 +16175,7 @@
     },
     {
       "repo": "sessions",
-      "seconds": 0.344,
+      "seconds": 0.422,
       "files": 13,
       "facts": 9,
       "quantitative": 4,
@@ -16201,7 +16209,7 @@
     },
     {
       "repo": "setec",
-      "seconds": 1.199,
+      "seconds": 1.567,
       "files": 27,
       "facts": 4,
       "quantitative": 27,
@@ -16235,7 +16243,7 @@
     },
     {
       "repo": "shotgun",
-      "seconds": 17.329,
+      "seconds": 16.068,
       "files": 328,
       "facts": 129,
       "quantitative": 264,
@@ -16269,7 +16277,7 @@
     },
     {
       "repo": "simpleeval",
-      "seconds": 1.027,
+      "seconds": 0.827,
       "files": 4,
       "facts": 6,
       "quantitative": 17,
@@ -16303,7 +16311,7 @@
     },
     {
       "repo": "smux",
-      "seconds": 2.06,
+      "seconds": 1.818,
       "files": 12,
       "facts": 14,
       "quantitative": 15,
@@ -16337,12 +16345,12 @@
     },
     {
       "repo": "social-sdk",
-      "seconds": 58.662,
+      "seconds": 58.697,
       "files": 325,
       "facts": 295,
       "quantitative": 1268,
-      "checked": 173,
-      "checkable": 0.13643533123028392,
+      "checked": 175,
+      "checkable": 0.13801261829652997,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -16357,9 +16365,9 @@
       "history": {
         "commits": 397,
         "snapshots": 297,
-        "claims": 298,
+        "claims": 300,
         "deaths": 0,
-        "bornWrong": 58,
+        "bornWrong": 60,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 113,
@@ -16371,12 +16379,12 @@
     },
     {
       "repo": "socket.io",
-      "seconds": 3.983,
+      "seconds": 3.524,
       "files": 173,
       "facts": 53,
       "quantitative": 126,
-      "checked": 27,
-      "checkable": 0.21428571428571427,
+      "checked": 29,
+      "checkable": 0.23015873015873015,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -16391,7 +16399,7 @@
       "history": {
         "commits": 400,
         "snapshots": 235,
-        "claims": 11,
+        "claims": 12,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
@@ -16405,7 +16413,7 @@
     },
     {
       "repo": "sockjs-node",
-      "seconds": 0.898,
+      "seconds": 0.75,
       "files": 28,
       "facts": 9,
       "quantitative": 12,
@@ -16439,7 +16447,7 @@
     },
     {
       "repo": "socks",
-      "seconds": 1.092,
+      "seconds": 0.923,
       "files": 18,
       "facts": 6,
       "quantitative": 16,
@@ -16473,7 +16481,7 @@
     },
     {
       "repo": "solana-go",
-      "seconds": 20.745,
+      "seconds": 20.872,
       "files": 479,
       "facts": 168,
       "quantitative": 314,
@@ -16511,7 +16519,7 @@
     },
     {
       "repo": "solana-py",
-      "seconds": 7.92,
+      "seconds": 7.941,
       "files": 91,
       "facts": 21,
       "quantitative": 67,
@@ -16545,7 +16553,7 @@
     },
     {
       "repo": "solid-start",
-      "seconds": 2.366,
+      "seconds": 2.376,
       "files": 190,
       "facts": 45,
       "quantitative": 18,
@@ -16579,7 +16587,7 @@
     },
     {
       "repo": "solidstate-solidity",
-      "seconds": 1.225,
+      "seconds": 1.105,
       "files": 29,
       "facts": 7,
       "quantitative": 1,
@@ -16613,7 +16621,7 @@
     },
     {
       "repo": "sqlx",
-      "seconds": 5.971,
+      "seconds": 5.842,
       "files": 398,
       "facts": 169,
       "quantitative": 227,
@@ -16647,12 +16655,12 @@
     },
     {
       "repo": "squid-sdk",
-      "seconds": 10.542,
+      "seconds": 10.934,
       "files": 1405,
       "facts": 304,
       "quantitative": 185,
-      "checked": 17,
-      "checkable": 0.0918918918918919,
+      "checked": 20,
+      "checkable": 0.10810810810810811,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -16669,7 +16677,7 @@
         "snapshots": 196,
         "claims": 5,
         "deaths": 0,
-        "bornWrong": 2,
+        "bornWrong": 8,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 176,
@@ -16681,7 +16689,7 @@
     },
     {
       "repo": "sslyze",
-      "seconds": 7.29,
+      "seconds": 7.343,
       "files": 108,
       "facts": 388,
       "quantitative": 111,
@@ -16715,12 +16723,12 @@
     },
     {
       "repo": "starlette",
-      "seconds": 3.128,
+      "seconds": 3.165,
       "files": 73,
       "facts": 101,
       "quantitative": 65,
-      "checked": 3,
-      "checkable": 0.046153846153846156,
+      "checked": 6,
+      "checkable": 0.09230769230769231,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -16735,7 +16743,7 @@
       "history": {
         "commits": 400,
         "snapshots": 270,
-        "claims": 3,
+        "claims": 6,
         "deaths": 0,
         "bornWrong": 0,
         "medianDays": null,
@@ -16749,7 +16757,7 @@
     },
     {
       "repo": "static-web-apps-cli",
-      "seconds": 2.286,
+      "seconds": 2.414,
       "files": 130,
       "facts": 124,
       "quantitative": 70,
@@ -16783,7 +16791,7 @@
     },
     {
       "repo": "statsd_exporter",
-      "seconds": 1.231,
+      "seconds": 1.138,
       "files": 42,
       "facts": 21,
       "quantitative": 9,
@@ -16817,7 +16825,7 @@
     },
     {
       "repo": "stellarterm",
-      "seconds": 4.811,
+      "seconds": 4.919,
       "files": 287,
       "facts": 99,
       "quantitative": 32,
@@ -16851,7 +16859,7 @@
     },
     {
       "repo": "stock-sdk",
-      "seconds": 5.306,
+      "seconds": 5.339,
       "files": 316,
       "facts": 191,
       "quantitative": 417,
@@ -16873,7 +16881,7 @@
         "snapshots": 84,
         "claims": 115,
         "deaths": 0,
-        "bornWrong": 112,
+        "bornWrong": 113,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 184,
@@ -16885,7 +16893,7 @@
     },
     {
       "repo": "stormy",
-      "seconds": 0.348,
+      "seconds": 0.324,
       "files": 8,
       "facts": 2,
       "quantitative": 0,
@@ -16919,7 +16927,7 @@
     },
     {
       "repo": "strapi-docs",
-      "seconds": 0.777,
+      "seconds": 0.787,
       "files": 25,
       "facts": 22,
       "quantitative": 102,
@@ -16953,7 +16961,7 @@
     },
     {
       "repo": "surf-cli",
-      "seconds": 29.269,
+      "seconds": 29.67,
       "files": 148,
       "facts": 190,
       "quantitative": 225,
@@ -16973,12 +16981,12 @@
       "history": {
         "commits": 400,
         "snapshots": 249,
-        "claims": 37,
+        "claims": 38,
         "deaths": 2,
         "bornWrong": 37,
         "medianDays": null,
-        "s365": 0.9393939393939394,
-        "maxFollowUpDays": 170,
+        "s365": 0.9411764705882353,
+        "maxFollowUpDays": 178,
         "docRepairs": 0,
         "repairsBound": 0,
         "repairsFlaggedBefore": 0,
@@ -16987,31 +16995,31 @@
     },
     {
       "repo": "synckit",
-      "seconds": 7.276,
+      "seconds": 7.713,
       "files": 426,
       "facts": 219,
       "quantitative": 711,
-      "checked": 54,
-      "checkable": 0.0759493670886076,
+      "checked": 56,
+      "checkable": 0.07876230661040788,
       "flags": 1,
       "tp": 1,
       "fp": 0,
       "unlabeled": [],
       "baselineHeadFlags": 67,
-      "mutations": 5,
-      "expected": 6,
-      "caught": 6,
-      "caughtLoud": 6,
+      "mutations": 6,
+      "expected": 7,
+      "caught": 7,
+      "caughtLoud": 7,
       "baseCaught": 0,
       "falseAlarms": 1,
       "history": {
         "commits": 188,
         "snapshots": 125,
-        "claims": 31,
+        "claims": 32,
         "deaths": 4,
         "bornWrong": 6,
         "medianDays": null,
-        "s365": 0.84,
+        "s365": 0.8461538461538461,
         "maxFollowUpDays": 353,
         "docRepairs": 86,
         "repairsBound": 0,
@@ -17021,7 +17029,7 @@
     },
     {
       "repo": "tach",
-      "seconds": 4.236,
+      "seconds": 3.937,
       "files": 168,
       "facts": 72,
       "quantitative": 27,
@@ -17055,7 +17063,7 @@
     },
     {
       "repo": "tedious",
-      "seconds": 13.218,
+      "seconds": 12.44,
       "files": 126,
       "facts": 64,
       "quantitative": 97,
@@ -17089,7 +17097,7 @@
     },
     {
       "repo": "tempfile",
-      "seconds": 1.587,
+      "seconds": 1.719,
       "files": 23,
       "facts": 16,
       "quantitative": 7,
@@ -17123,12 +17131,12 @@
     },
     {
       "repo": "tempo",
-      "seconds": 31.899,
+      "seconds": 31.219,
       "files": 937,
       "facts": 949,
       "quantitative": 816,
-      "checked": 80,
-      "checkable": 0.09803921568627451,
+      "checked": 83,
+      "checkable": 0.1017156862745098,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -17143,7 +17151,7 @@
       "history": {
         "commits": 400,
         "snapshots": 287,
-        "claims": 64,
+        "claims": 65,
         "deaths": 0,
         "bornWrong": 5,
         "medianDays": null,
@@ -17157,7 +17165,7 @@
     },
     {
       "repo": "tenacity",
-      "seconds": 1.908,
+      "seconds": 1.95,
       "files": 84,
       "facts": 15,
       "quantitative": 9,
@@ -17191,7 +17199,7 @@
     },
     {
       "repo": "terraform-plugin-sdk",
-      "seconds": 4.001,
+      "seconds": 3.479,
       "files": 159,
       "facts": 25,
       "quantitative": 27,
@@ -17225,7 +17233,7 @@
     },
     {
       "repo": "tg",
-      "seconds": 6.541,
+      "seconds": 5.925,
       "files": 32,
       "facts": 108,
       "quantitative": 7,
@@ -17259,7 +17267,7 @@
     },
     {
       "repo": "thread-stream",
-      "seconds": 0.412,
+      "seconds": 0.497,
       "files": 10,
       "facts": 7,
       "quantitative": 5,
@@ -17293,7 +17301,7 @@
     },
     {
       "repo": "tiddl",
-      "seconds": 1.177,
+      "seconds": 1.164,
       "files": 55,
       "facts": 9,
       "quantitative": 2,
@@ -17327,7 +17335,7 @@
     },
     {
       "repo": "timeout",
-      "seconds": 0.231,
+      "seconds": 0.263,
       "files": 20,
       "facts": 10,
       "quantitative": 17,
@@ -17361,7 +17369,7 @@
     },
     {
       "repo": "tokio-modbus",
-      "seconds": 2.413,
+      "seconds": 2.318,
       "files": 33,
       "facts": 10,
       "quantitative": 39,
@@ -17395,7 +17403,7 @@
     },
     {
       "repo": "tollbooth",
-      "seconds": 0.74,
+      "seconds": 0.638,
       "files": 9,
       "facts": 3,
       "quantitative": 4,
@@ -17429,12 +17437,12 @@
     },
     {
       "repo": "tornado",
-      "seconds": 24.315,
+      "seconds": 23.948,
       "files": 188,
       "facts": 61,
       "quantitative": 844,
-      "checked": 12,
-      "checkable": 0.014218009478672985,
+      "checked": 13,
+      "checkable": 0.015402843601895734,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -17463,18 +17471,16 @@
     },
     {
       "repo": "tqdm",
-      "seconds": 7.714,
+      "seconds": 6.983,
       "files": 41,
-      "facts": 7,
+      "facts": 5,
       "quantitative": 60,
-      "checked": 4,
-      "checkable": 0.06666666666666667,
-      "flags": 1,
+      "checked": 3,
+      "checkable": 0.05,
+      "flags": 0,
       "tp": 0,
       "fp": 0,
-      "unlabeled": [
-        "README.rst:496:contradicted Says 1024, but unit_divisor is 1000 (tqdm/rich.py:23, tqdm/rich.py:51)."
-      ],
+      "unlabeled": [],
       "baselineHeadFlags": 6,
       "mutations": 1,
       "expected": 1,
@@ -17487,7 +17493,7 @@
         "snapshots": 300,
         "claims": 6,
         "deaths": 0,
-        "bornWrong": 1,
+        "bornWrong": 0,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 3867,
@@ -17499,12 +17505,12 @@
     },
     {
       "repo": "traefik",
-      "seconds": 51.023,
+      "seconds": 50.416,
       "files": 747,
       "facts": 70,
       "quantitative": 729,
-      "checked": 156,
-      "checkable": 0.2139917695473251,
+      "checked": 159,
+      "checkable": 0.21810699588477367,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -17519,9 +17525,9 @@
       "history": {
         "commits": 400,
         "snapshots": 346,
-        "claims": 186,
+        "claims": 187,
         "deaths": 0,
-        "bornWrong": 41,
+        "bornWrong": 47,
         "medianDays": null,
         "s365": 1,
         "maxFollowUpDays": 1290,
@@ -17533,15 +17539,15 @@
     },
     {
       "repo": "trawl",
-      "seconds": 16.579,
+      "seconds": 17.068,
       "files": 431,
       "facts": 887,
       "quantitative": 455,
-      "checked": 114,
-      "checkable": 0.25054945054945055,
-      "flags": 0,
+      "checked": 117,
+      "checkable": 0.2571428571428571,
+      "flags": 1,
       "tp": 0,
-      "fp": 0,
+      "fp": 1,
       "unlabeled": [],
       "baselineHeadFlags": 59,
       "mutations": 40,
@@ -17553,11 +17559,11 @@
       "history": {
         "commits": 308,
         "snapshots": 200,
-        "claims": 169,
+        "claims": 171,
         "deaths": 3,
-        "bornWrong": 29,
+        "bornWrong": 30,
         "medianDays": null,
-        "s365": 0.6570245057087164,
+        "s365": 0.6571631493506495,
         "maxFollowUpDays": 169,
         "docRepairs": 2,
         "repairsBound": 1,
@@ -17567,7 +17573,7 @@
     },
     {
       "repo": "treemd",
-      "seconds": 26.865,
+      "seconds": 26.273,
       "files": 87,
       "facts": 65,
       "quantitative": 169,
@@ -17601,7 +17607,7 @@
     },
     {
       "repo": "tsdown",
-      "seconds": 21.014,
+      "seconds": 18.392,
       "files": 219,
       "facts": 664,
       "quantitative": 106,
@@ -17635,7 +17641,7 @@
     },
     {
       "repo": "tunnel-client",
-      "seconds": 12.528,
+      "seconds": 12.767,
       "files": 314,
       "facts": 220,
       "quantitative": 190,
@@ -17669,7 +17675,7 @@
     },
     {
       "repo": "twitch-dl",
-      "seconds": 1.862,
+      "seconds": 1.622,
       "files": 49,
       "facts": 15,
       "quantitative": 11,
@@ -17703,7 +17709,7 @@
     },
     {
       "repo": "txeh",
-      "seconds": 0.46,
+      "seconds": 0.453,
       "files": 39,
       "facts": 15,
       "quantitative": 23,
@@ -17737,7 +17743,7 @@
     },
     {
       "repo": "typeorm",
-      "seconds": 41.592,
+      "seconds": 41.17,
       "files": 693,
       "facts": 151,
       "quantitative": 358,
@@ -17771,7 +17777,7 @@
     },
     {
       "repo": "ui-neumorphism",
-      "seconds": 0.522,
+      "seconds": 0.485,
       "files": 81,
       "facts": 13,
       "quantitative": 2,
@@ -17805,7 +17811,7 @@
     },
     {
       "repo": "under-pressure",
-      "seconds": 0.408,
+      "seconds": 0.318,
       "files": 9,
       "facts": 29,
       "quantitative": 4,
@@ -17839,12 +17845,12 @@
     },
     {
       "repo": "undici",
-      "seconds": 10.807,
+      "seconds": 10.54,
       "files": 262,
       "facts": 87,
       "quantitative": 572,
-      "checked": 23,
-      "checkable": 0.04020979020979021,
+      "checked": 25,
+      "checkable": 0.043706293706293704,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -17873,7 +17879,7 @@
     },
     {
       "repo": "urllib3",
-      "seconds": 4.752,
+      "seconds": 4.723,
       "files": 79,
       "facts": 54,
       "quantitative": 74,
@@ -17907,7 +17913,7 @@
     },
     {
       "repo": "usbtree",
-      "seconds": 1.067,
+      "seconds": 1.167,
       "files": 26,
       "facts": 24,
       "quantitative": 12,
@@ -17941,7 +17947,7 @@
     },
     {
       "repo": "uvicorn",
-      "seconds": 2.904,
+      "seconds": 2.89,
       "files": 68,
       "facts": 49,
       "quantitative": 61,
@@ -17975,7 +17981,7 @@
     },
     {
       "repo": "vegeta",
-      "seconds": 2.201,
+      "seconds": 2.425,
       "files": 45,
       "facts": 110,
       "quantitative": 23,
@@ -18009,7 +18015,7 @@
     },
     {
       "repo": "vfox",
-      "seconds": 6.858,
+      "seconds": 7.136,
       "files": 200,
       "facts": 97,
       "quantitative": 101,
@@ -18043,7 +18049,7 @@
     },
     {
       "repo": "viper",
-      "seconds": 3.591,
+      "seconds": 3.425,
       "files": 34,
       "facts": 34,
       "quantitative": 9,
@@ -18077,7 +18083,7 @@
     },
     {
       "repo": "vocechat-server-rust",
-      "seconds": 0.602,
+      "seconds": 0.647,
       "files": 70,
       "facts": 7,
       "quantitative": 6,
@@ -18111,12 +18117,12 @@
     },
     {
       "repo": "vugu",
-      "seconds": 5.93,
+      "seconds": 6.118,
       "files": 459,
       "facts": 93,
       "quantitative": 86,
-      "checked": 6,
-      "checkable": 0.06976744186046512,
+      "checked": 8,
+      "checkable": 0.09302325581395349,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -18145,7 +18151,7 @@
     },
     {
       "repo": "waitress",
-      "seconds": 2.724,
+      "seconds": 2.568,
       "files": 34,
       "facts": 11,
       "quantitative": 101,
@@ -18179,7 +18185,7 @@
     },
     {
       "repo": "watchpack",
-      "seconds": 3.817,
+      "seconds": 3.931,
       "files": 25,
       "facts": 62,
       "quantitative": 22,
@@ -18213,7 +18219,7 @@
     },
     {
       "repo": "websocket",
-      "seconds": 1.92,
+      "seconds": 1.902,
       "files": 35,
       "facts": 14,
       "quantitative": 56,
@@ -18247,7 +18253,7 @@
     },
     {
       "repo": "websocket-client",
-      "seconds": 3.205,
+      "seconds": 3.548,
       "files": 41,
       "facts": 14,
       "quantitative": 43,
@@ -18281,7 +18287,7 @@
     },
     {
       "repo": "wechatpayv3",
-      "seconds": 2.138,
+      "seconds": 2.577,
       "files": 48,
       "facts": 1,
       "quantitative": 107,
@@ -18315,7 +18321,7 @@
     },
     {
       "repo": "weread-omni",
-      "seconds": 0.931,
+      "seconds": 1.088,
       "files": 77,
       "facts": 44,
       "quantitative": 75,
@@ -18349,7 +18355,7 @@
     },
     {
       "repo": "whisper",
-      "seconds": 1.397,
+      "seconds": 1.672,
       "files": 24,
       "facts": 13,
       "quantitative": 6,
@@ -18383,7 +18389,7 @@
     },
     {
       "repo": "whitenoise",
-      "seconds": 0.881,
+      "seconds": 0.84,
       "files": 22,
       "facts": 9,
       "quantitative": 16,
@@ -18419,7 +18425,7 @@
     },
     {
       "repo": "wik",
-      "seconds": 0.183,
+      "seconds": 0.178,
       "files": 6,
       "facts": 3,
       "quantitative": 1,
@@ -18453,7 +18459,7 @@
     },
     {
       "repo": "wild-wild-path",
-      "seconds": 0.699,
+      "seconds": 0.671,
       "files": 34,
       "facts": 6,
       "quantitative": 2,
@@ -18487,12 +18493,12 @@
     },
     {
       "repo": "winston",
-      "seconds": 3.485,
+      "seconds": 3.016,
       "files": 32,
       "facts": 11,
       "quantitative": 92,
-      "checked": 7,
-      "checkable": 0.07608695652173914,
+      "checked": 9,
+      "checkable": 0.09782608695652174,
       "flags": 0,
       "tp": 0,
       "fp": 0,
@@ -18501,13 +18507,13 @@
       "mutations": 1,
       "expected": 1,
       "caught": 1,
-      "caughtLoud": 0,
+      "caughtLoud": 1,
       "baseCaught": 0,
       "falseAlarms": 0,
       "history": {
         "commits": 400,
         "snapshots": 249,
-        "claims": 7,
+        "claims": 8,
         "deaths": 0,
         "bornWrong": 2,
         "medianDays": null,
@@ -18523,7 +18529,7 @@
     },
     {
       "repo": "wireguard-rs",
-      "seconds": 1.89,
+      "seconds": 1.938,
       "files": 37,
       "facts": 51,
       "quantitative": 7,
@@ -18557,7 +18563,7 @@
     },
     {
       "repo": "wreq",
-      "seconds": 6.541,
+      "seconds": 6.435,
       "files": 87,
       "facts": 91,
       "quantitative": 57,
@@ -18591,7 +18597,7 @@
     },
     {
       "repo": "ws",
-      "seconds": 3.836,
+      "seconds": 4.44,
       "files": 22,
       "facts": 15,
       "quantitative": 58,
@@ -18625,7 +18631,7 @@
     },
     {
       "repo": "wtransport",
-      "seconds": 3.941,
+      "seconds": 3.989,
       "files": 38,
       "facts": 13,
       "quantitative": 15,
@@ -18659,7 +18665,7 @@
     },
     {
       "repo": "xdg",
-      "seconds": 0.46,
+      "seconds": 0.631,
       "files": 20,
       "facts": 7,
       "quantitative": 0,
@@ -18693,7 +18699,7 @@
     },
     {
       "repo": "xhs-cli",
-      "seconds": 0.794,
+      "seconds": 1.001,
       "files": 11,
       "facts": 8,
       "quantitative": 9,
@@ -18727,7 +18733,7 @@
     },
     {
       "repo": "xmpp.js",
-      "seconds": 2.443,
+      "seconds": 2.117,
       "files": 148,
       "facts": 60,
       "quantitative": 7,
@@ -18761,7 +18767,7 @@
     },
     {
       "repo": "xvideos",
-      "seconds": 0.287,
+      "seconds": 0.346,
       "files": 16,
       "facts": 14,
       "quantitative": 10,
@@ -18795,7 +18801,7 @@
     },
     {
       "repo": "yamux",
-      "seconds": 0.688,
+      "seconds": 0.993,
       "files": 13,
       "facts": 17,
       "quantitative": 8,
@@ -18829,7 +18835,7 @@
     },
     {
       "repo": "yandex-music-api",
-      "seconds": 9.384,
+      "seconds": 9.451,
       "files": 703,
       "facts": 89,
       "quantitative": 33,
@@ -18863,7 +18869,7 @@
     },
     {
       "repo": "yutu",
-      "seconds": 4.691,
+      "seconds": 4.26,
       "files": 210,
       "facts": 61,
       "quantitative": 39,
@@ -18897,7 +18903,7 @@
     },
     {
       "repo": "zap",
-      "seconds": 1.586,
+      "seconds": 1.589,
       "files": 73,
       "facts": 29,
       "quantitative": 19,
@@ -18931,7 +18937,7 @@
     },
     {
       "repo": "zenpy",
-      "seconds": 17.387,
+      "seconds": 18.383,
       "files": 167,
       "facts": 713,
       "quantitative": 30,
@@ -18965,7 +18971,7 @@
     },
     {
       "repo": "zerolog",
-      "seconds": 2.9,
+      "seconds": 2.952,
       "files": 53,
       "facts": 29,
       "quantitative": 47,
@@ -18999,7 +19005,7 @@
     },
     {
       "repo": "zev",
-      "seconds": 0.456,
+      "seconds": 0.351,
       "files": 39,
       "facts": 12,
       "quantitative": 4,

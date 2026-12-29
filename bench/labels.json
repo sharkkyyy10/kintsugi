@@ -66,7 +66,8 @@
   },
   "codemap": {
     ".github/workflows/ci.yml:122:version-below-minimum": "tp",
-    ".github/workflows/ci.yml:204:version-below-minimum": "tp"
+    ".github/workflows/ci.yml:204:version-below-minimum": "tp",
+    ".github/workflows/release.yml:97:version-below-minimum": "tp"
   },
   "meilisearch-go": {
     "Dockerfile:1:version-below-minimum": "tp"
@@ -76,5 +77,20 @@
   },
   "synckit": {
     "server/typescript/DEPLOYMENT.md:92:contradicted": "tp"
+  },
+  "ansible-runner": {
+    "docs/intro.rst:139:contradicted": "tp"
+  },
+  "autocannon": {
+    "README.md:432:contradicted": "tp"
+  },
+  "django-redis": {
+    ".github/workflows/release.yml:21:version-below-minimum": "tp"
+  },
+  "kafka-python": {
+    "kafka/consumer/group.py:105:contradicted": "tp"
+  },
+  "trawl": {
+    "packages/runtime/README.md:22:contradicted": "fp"
   }
 }

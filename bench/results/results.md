@@ -1,16 +1,16 @@
 # Kintsugi benchmark
 
-546 repositories · 40 errors/warnings at HEAD · precision 100% (35 true, 0 false, 5 unlabelled)
+546 repositories · 41 errors/warnings at HEAD · precision 97.6% (40 true, 1 false, 0 unlabelled)
 
-Coverage: 7176/83325 quantitative sentences checked (8.6%).
+Coverage: 8137/83325 quantitative sentences checked (9.8%).
 
-Raw-number baseline would flag 10892 doc figures at HEAD (no literal twin in code or config).
+Raw-number baseline would flag 10891 doc figures at HEAD (no literal twin in code or config).
 
-Mutation recall: 99.4% vs baseline 6.7% over 386 mutations (38.1% as errors or warnings); 31 collateral flags.
+Mutation recall: 99.4% vs baseline 7% over 399 mutations (38.3% as errors or warnings); 35 collateral flags.
 
-Competing risks (Aalen–Johansen): of 6183 claims, 1607 were edited or removed before anything else happened. Real chance a claim has gone false within a year: 2.4% (naive 1 − KM says 2.9%); within two years 3.6% vs 4.8%.
+Competing risks (Aalen–Johansen): of 6648 claims, 1676 were edited or removed before anything else happened. Real chance a claim has gone false within a year: 2.4% (naive 1 − KM says 2.8%); within two years 3.2% vs 4.1%.
 
-Truth half-life (pooled): 6183 prose claims followed, 131 turned false with their text unchanged; median not reached in 4668 days; still true after a year: 97.1%.
+Truth half-life (pooled): 6648 prose claims followed, 144 turned false with their text unchanged; median not reached in 4668 days; still true after a year: 97.2%.
 
 History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi binds; 21 were flagged before the fix.
 
@@ -26,24 +26,24 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | ComfyJS | 2 | 0/1 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | Duel-Agents | 11 | 2/5 | 0 (0/0) | 1 | 1/1 (base 1) | 2, 0, — |
 | Face-Liveness-Detection-SDK-Linux | 15 | 4/13 | 0 (0/0) | 0 | 1/1 (base 0) | 4, 0, — |
-| FakeRest | 3 | 0/8 | 0 (0/0) | 0 | 0/0 (base 0) | 2, 0, — |
+| FakeRest | 3 | 0/8 | 0 (0/0) | 0 | 0/0 (base 0) | 22, 0, — |
 | Flask-SocketIO | 2 | 2/22 | 0 (0/0) | 3 | 0/0 (base 0) | 4, 0, — |
-| GraphRAG-SDK | 282 | 169/740 | 0 (0/0) | 198 | 32/32 (base 0) | 184, 2, — |
+| GraphRAG-SDK | 284 | 176/740 | 0 (0/0) | 198 | 32/32 (base 0) | 184, 2, — |
 | JLC2KiCad_lib | 13 | 1/5 | 0 (0/0) | 1 | 0/0 (base 0) | 1, 0, — |
 | LAP | 32 | 0/118 | 0 (0/0) | 34 | 0/0 (base 0) | 27, 0, — |
 | MQTT.js | 26 | 2/48 | 0 (0/0) | 8 | 0/0 (base 0) | 2, 0, — |
 | ODrive | 12 | 0/0 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| Patter | 790 | 330/1939 | 0 (0/0) | 66 | 0/0 (base 0) | 390, 1, — |
+| Patter | 792 | 376/1939 | 0 (0/0) | 66 | 0/0 (base 0) | 416, 7, — |
 | Playwright-reCAPTCHA | 14 | 1/11 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | PowerWeChat | 166 | 0/28 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | PyExcelerate | 300 | 0/4 | 0 (0/0) | 4 | 0/0 (base 0) | 5, 0, — |
-| PyMySQL | 493 | 1/23 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
+| PyMySQL | 493 | 2/23 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | PyPtt | 40 | 1/68 | 0 (0/0) | 3 | 0/0 (base 0) | 1, 0, — |
 | Pyrlang | 79 | 16/71 | 0 (0/0) | 13 | 5/5 (base 1) | 26, 0, — |
-| WebSocket-Node | 15 | 1/31 | 0 (0/0) | 2 | 1/1 (base 1) | 2, 0, — |
+| WebSocket-Node | 15 | 10/31 | 0 (0/0) | 2 | 4/4 (base 1) | 11, 0, — |
 | a2a-go | 72 | 6/74 | 0 (0/0) | 6 | 4/4 (base 0) | 4, 0, — |
 | actions-up | 38 | 1/39 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| aedes | 30 | 5/58 | 0 (0/0) | 5 | 0/0 (base 0) | 1, 0, — |
+| aedes | 30 | 5/58 | 0 (0/0) | 5 | 0/0 (base 0) | 3, 0, — |
 | agenda | 48 | 20/138 | 0 (0/0) | 2 | 3/3 (base 0) | 19, 0, — |
 | agx | 116 | 0/89 | 0 (0/0) | 0 | 0/0 (base 0) | 3, 0, — |
 | aio-pika | 20 | 12/61 | 0 (0/0) | 28 | 0/0 (base 0) | 22, 2, — |
@@ -52,7 +52,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | aiokafka | 77 | 27/101 | 0 (0/0) | 3 | 0/0 (base 0) | 1, 0, — |
 | aiomysql | 20 | 1/14 | 0 (0/0) | 1 | 0/0 (base 0) | 6, 0, — |
 | aiopg | 15 | 0/6 | 0 (0/0) | 0 | 0/0 (base 0) | 3, 0, — |
-| aiosmtpd | 284 | 2/37 | 0 (0/0) | 4 | 0/0 (base 0) | 10, 0, — |
+| aiosmtpd | 284 | 2/37 | 0 (0/0) | 4 | 0/0 (base 0) | 11, 0, — |
 | alertmanager | 100 | 5/100 | 0 (0/0) | 17 | 2/2 (base 0) | 3, 0, — |
 | aligo | 38 | 1/23 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | aliyun-openapi-python-sdk | 655 | 3/291 | 0 (0/0) | 0 | 0/0 (base 0) | 8, 0, — |
@@ -61,7 +61,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | amqplib | 106 | 0/26 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | analytics-next | 121 | 9/63 | 0 (0/0) | 0 | 0/0 (base 0) | 3, 0, — |
 | annotate-snippets-rs | 25 | 0/28 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| ansible-runner | 18 | 16/49 | 0 (0/0) | 6 | 0/0 (base 0) | 4, 0, — |
+| ansible-runner | 18 | 17/49 | 1 (1/0) | 6 | 0/0 (base 0) | 4, 0, — |
 | antares | 213 | 1/121 | 0 (0/0) | 12 | 0/0 (base 0) | 0, 0, — |
 | ants | 19 | 0/2 | 0 (0/0) | 2 | 0/0 (base 0) | 1, 0, — |
 | anyio | 44 | 8/98 | 0 (0/0) | 13 | 0/0 (base 0) | 0, 0, — |
@@ -74,25 +74,25 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | asqav-sdk | 783 | 5/351 | 0 (0/0) | 41 | 0/0 (base 0) | 23, 0, — |
 | asyncpg | 36 | 3/110 | 0 (0/0) | 0 | 0/0 (base 0) | 10, 0, — |
 | asynq | 47 | 4/46 | 3 (3/0) | 3 | 0/0 (base 0) | 0, 0, — |
-| auth | 39 | 5/136 | 0 (0/0) | 31 | 0/0 (base 0) | 5, 0, — |
+| auth | 39 | 7/136 | 0 (0/0) | 31 | 0/0 (base 0) | 5, 0, — |
 | auth0.js | 35 | 9/37 | 0 (0/0) | 1 | 0/0 (base 0) | 1, 0, — |
-| autoNumeric | 4 | 0/109 | 0 (0/0) | 12 | 0/0 (base 0) | 4, 0, — |
-| autocannon | 17 | 3/36 | 1 (0/0) | 2 | 1/1 (base 0) | 3, 0, — |
+| autoNumeric | 4 | 0/109 | 0 (0/0) | 11 | 0/0 (base 0) | 3, 0, — |
+| autocannon | 17 | 3/36 | 1 (1/0) | 2 | 1/1 (base 0) | 3, 0, — |
 | ava | 15 | 0/47 | 0 (0/0) | 6 | 0/0 (base 0) | 0, 0, — |
 | avvio | 17 | 0/11 | 0 (0/0) | 4 | 0/0 (base 0) | 0, 0, — |
 | awesome-ui-component-library | 3 | 0/32 | 0 (0/0) | 33 | 0/0 (base 0) | 0, 0, — |
-| axios | 77 | 1/77 | 0 (0/0) | 9 | 0/0 (base 0) | 2, 0, — |
+| axios | 77 | 1/77 | 0 (0/0) | 9 | 0/0 (base 0) | 3, 0, — |
 | axios-retry | 4 | 1/5 | 0 (0/0) | 0 | 1/1 (base 0) | 4, 0, — |
 | axum | 26 | 2/72 | 0 (0/0) | 10 | 0/0 (base 0) | 0, 0, — |
 | backoff | 5 | 1/3 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | beam | 11 | 8/95 | 0 (0/0) | 49 | 3/3 (base 0) | 6, 0, — |
 | bee-queue | 21 | 0/22 | 0 (0/0) | 7 | 0/0 (base 0) | 0, 0, — |
 | bigcache | 24 | 1/10 | 1 (1/0) | 2 | 0/0 (base 0) | 1, 1, 605 |
-| binance-connector-go | 753 | 460/1274 | 0 (0/0) | 0 | 40/40 (base 0) | 460, 0, — |
-| binance-connector-js | 5 | 229/3784 | 0 (0/0) | 1 | 0/0 (base 0) | 136, 0, — |
-| binance-connector-python | 51 | 218/2025 | 0 (0/0) | 2 | 92/92 (base 0) | 155, 0, — |
-| binance-connector-rust | 14 | 125/1433 | 0 (0/0) | 14 | 0/0 (base 0) | 111, 0, — |
-| bitcoinlib | 532 | 84/239 | 0 (0/0) | 2 | 0/0 (base 0) | 2, 0, — |
+| binance-connector-go | 753 | 466/1274 | 0 (0/0) | 0 | 40/40 (base 0) | 460, 0, — |
+| binance-connector-js | 5 | 235/3784 | 0 (0/0) | 1 | 0/0 (base 0) | 136, 0, — |
+| binance-connector-python | 51 | 228/2025 | 0 (0/0) | 2 | 92/92 (base 0) | 155, 0, — |
+| binance-connector-rust | 14 | 128/1433 | 0 (0/0) | 14 | 0/0 (base 0) | 111, 0, — |
+| bitcoinlib | 532 | 85/239 | 0 (0/0) | 2 | 0/0 (base 0) | 3, 0, — |
 | bittorrent-tracker | 12 | 0/11 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | blackbox_exporter | 127 | 0/10 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
 | body-parser | 17 | 0/41 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
@@ -101,7 +101,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | bree | 5 | 0/10 | 0 (0/0) | 1 | 0/0 (base 0) | 1, 0, — |
 | bttf | 6 | 0/62 | 0 (0/0) | 4 | 0/0 (base 0) | 0, 0, — |
 | bullmq | 206 | 82/580 | 0 (0/0) | 45 | 23/23 (base 1) | 70, 0, — |
-| cacheable | 33 | 24/249 | 0 (0/0) | 11 | 0/0 (base 0) | 17, 0, — |
+| cacheable | 33 | 26/249 | 0 (0/0) | 11 | 1/1 (base 0) | 19, 0, — |
 | cachecontrol | 11 | 0/16 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | cachetools | 10 | 2/37 | 0 (0/0) | 3 | 0/0 (base 0) | 8, 0, — |
 | caddy | 59 | 2/186 | 0 (0/0) | 1 | 0/0 (base 0) | 2, 1, 76 |
@@ -112,9 +112,9 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | cassandra-nodejs-driver | 109 | 1/151 | 0 (0/0) | 15 | 0/0 (base 0) | 8, 1, — |
 | catbox | 0 | 0/8 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | catbus | 1068 | 48/681 | 0 (0/0) | 15 | 0/0 (base 0) | 49, 0, — |
-| celery | 572 | 26/547 | 0 (0/0) | 72 | 1/1 (base 0) | 14, 0, — |
+| celery | 572 | 29/547 | 0 (0/0) | 72 | 4/4 (base 0) | 17, 0, — |
 | chatgpt | 2 | 0/0 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| cheap-ruler | 4 | 2/9 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
+| cheap-ruler | 4 | 2/9 | 0 (0/0) | 3 | 0/0 (base 0) | 1, 0, — |
 | chi | 30 | 0/38 | 0 (0/0) | 5 | 0/0 (base 0) | 2, 0, — |
 | chokidar | 9 | 5/34 | 0 (0/0) | 3 | 0/0 (base 0) | 7, 0, — |
 | cinecli | 1 | 1/1 | 1 (1/0) | 0 | 0/0 (base 0) | 1, 0, — |
@@ -127,9 +127,9 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | client-rust | 54 | 4/35 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | client_golang | 40 | 1/86 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | cmd2 | 43 | 14/141 | 0 (0/0) | 26 | 4/4 (base 0) | 8, 0, — |
-| codemap | 143 | 3/129 | 3 (2/0) | 51 | 0/0 (base 0) | 3, 0, — |
-| codeseek | 810 | 58/516 | 0 (0/0) | 138 | 0/1 (base 0) | 38, 0, — |
-| cohere-python | 37 | 11/469 | 0 (0/0) | 2 | 0/0 (base 0) | 9, 0, — |
+| codemap | 143 | 3/129 | 3 (3/0) | 51 | 0/0 (base 0) | 4, 0, — |
+| codeseek | 810 | 61/516 | 0 (0/0) | 138 | 0/1 (base 0) | 39, 0, — |
+| cohere-python | 37 | 14/469 | 0 (0/0) | 2 | 0/0 (base 0) | 10, 0, — |
 | comet | 0 | 0/7 | 0 (0/0) | 2 | 0/0 (base 0) | 2, 0, — |
 | commit-and-tag-version | 11 | 0/16 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | compression | 61 | 0/13 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
@@ -141,7 +141,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | cordova-plugin-file | 20 | 0/23 | 0 (0/0) | 5 | 0/0 (base 0) | 0, 0, — |
 | cordova-plugin-file-transfer | 9 | 0/14 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | cordova-plugin-geolocation | 6 | 0/3 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| cordova-plugin-splashscreen | 7 | 0/4 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
+| cordova-plugin-splashscreen | 7 | 1/4 | 0 (0/0) | 1 | 1/1 (base 1) | 1, 0, — |
 | cordova-plugman | 7 | 0/3 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | cors | 33 | 0/3 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | cos-js-sdk-v5 | 28 | 3/53 | 0 (0/0) | 0 | 0/0 (base 0) | 3, 0, — |
@@ -150,11 +150,11 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | databases | 10 | 2/8 | 0 (0/0) | 3 | 0/0 (base 0) | 8, 0, — |
 | databento-python | 46 | 40/58 | 0 (0/0) | 0 | 0/0 (base 0) | 2, 0, — |
 | discordo | 13 | 0/186 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
-| distributed | 173 | 22/332 | 0 (0/0) | 42 | 2/2 (base 0) | 11, 0, — |
+| distributed | 173 | 24/332 | 0 (0/0) | 42 | 2/2 (base 0) | 12, 0, — |
 | django-axes | 21 | 0/28 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | django-compressor | 13 | 0/12 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | django-cors-headers | 8 | 1/7 | 0 (0/0) | 2 | 0/0 (base 0) | 6, 0, — |
-| django-redis | 13 | 0/8 | 1 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
+| django-redis | 13 | 0/8 | 1 (1/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | django-rest-framework | 99 | 10/211 | 0 (0/0) | 25 | 9/9 (base 0) | 13, 0, — |
 | djangorestframework-simplejwt | 17 | 0/9 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
 | dns | 22 | 2/144 | 0 (0/0) | 14 | 0/0 (base 0) | 0, 0, — |
@@ -166,8 +166,8 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | dublin-traceroute | 93 | 0/17 | 0 (0/0) | 5 | 0/0 (base 0) | 0, 0, — |
 | echo | 57 | 0/99 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | elastic | 33 | 2/310 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| elasticsearch-js | 24 | 8/1392 | 2 (2/0) | 770 | 0/0 (base 0) | 6, 0, — |
-| elasticsearch-py | 54 | 68/5446 | 0 (0/0) | 2951 | 0/0 (base 0) | 23, 0, — |
+| elasticsearch-js | 24 | 677/1392 | 2 (2/0) | 770 | 0/0 (base 0) | 326, 3, — |
+| elasticsearch-py | 54 | 132/5446 | 0 (0/0) | 2951 | 1/1 (base 0) | 37, 0, — |
 | elasticsearch-rs | 30 | 0/7 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | engine.io | 0 | 0/0 | 0 (0/0) | 0 | 0/0 (base 0) | 2, 0, — |
 | etcd | 314 | 5/236 | 0 (0/0) | 33 | 0/0 (base 0) | 2, 0, — |
@@ -176,12 +176,12 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | express | 20 | 1/13 | 0 (0/0) | 0 | 0/0 (base 0) | 3, 2, 1579 |
 | express-jwt | 9 | 0/2 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | express-rate-limit | 16 | 2/53 | 0 (0/0) | 5 | 1/1 (base 0) | 3, 0, — |
-| faast.js | 20 | 6/125 | 0 (0/0) | 11 | 1/1 (base 0) | 4, 0, — |
+| faast.js | 20 | 6/125 | 0 (0/0) | 11 | 2/2 (base 0) | 4, 0, — |
 | fabric | 1 | 0/127 | 0 (0/0) | 12 | 0/0 (base 0) | 0, 0, — |
 | facebook | 5 | 0/7 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| falcon | 64 | 47/491 | 0 (0/0) | 26 | 0/0 (base 0) | 0, 0, — |
+| falcon | 64 | 49/491 | 0 (0/0) | 26 | 0/0 (base 0) | 0, 0, — |
 | fantoccini | 14 | 0/83 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
-| fastapi-redis-sdk | 85 | 62/387 | 0 (0/0) | 120 | 29/29 (base 8) | 60, 0, — |
+| fastapi-redis-sdk | 85 | 64/387 | 0 (0/0) | 120 | 31/31 (base 10) | 62, 0, — |
 | fastapi-sqla | 5 | 0/13 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | fasthttp | 71 | 4/167 | 0 (0/0) | 0 | 0/0 (base 0) | 4, 0, — |
 | fastify | 48 | 4/182 | 0 (0/0) | 34 | 0/0 (base 0) | 3, 0, — |
@@ -192,15 +192,15 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | fastify-rate-limit | 21 | 0/5 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | feathers | 45 | 7/131 | 0 (0/0) | 29 | 0/0 (base 0) | 6, 0, — |
 | fiber | 198 | 80/1132 | 0 (0/0) | 175 | 9/9 (base 1) | 82, 0, — |
-| files-sdk | 257 | 189/1569 | 0 (0/0) | 363 | 28/28 (base 2) | 184, 8, — |
-| find-my-way | 21 | 0/11 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
+| files-sdk | 257 | 197/1569 | 0 (0/0) | 363 | 30/30 (base 2) | 190, 8, — |
+| find-my-way | 21 | 0/11 | 0 (0/0) | 3 | 0/0 (base 0) | 2, 0, — |
 | flask | 8 | 1/219 | 0 (0/0) | 43 | 0/0 (base 0) | 7, 0, — |
-| flask-caching | 28 | 2/31 | 0 (0/0) | 1 | 0/0 (base 0) | 5, 2, — |
+| flask-caching | 28 | 4/31 | 0 (0/0) | 1 | 0/0 (base 0) | 5, 2, — |
 | flask-limiter | 27 | 0/17 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | flask-sqlalchemy | 9 | 8/117 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | flatkey-cli | 12 | 1/14 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | forever | 2 | 1/6 | 0 (0/0) | 2 | 1/1 (base 1) | 1, 0, — |
-| franz-go | 45 | 3/780 | 0 (0/0) | 11 | 0/0 (base 0) | 1, 0, — |
+| franz-go | 45 | 3/780 | 0 (0/0) | 11 | 0/0 (base 0) | 3, 0, — |
 | freecache | 6 | 0/10 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | friendly-challenge | 1 | 0/18 | 0 (0/0) | 5 | 0/0 (base 0) | 0, 0, — |
 | furl | 8 | 0/16 | 0 (0/0) | 1 | 0/0 (base 0) | 9, 0, — |
@@ -229,8 +229,8 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | gophercloud | 84 | 0/392 | 0 (0/0) | 4 | 0/0 (base 0) | 0, 0, — |
 | gophertunnel | 321 | 2/99 | 0 (0/0) | 0 | 0/0 (base 0) | 4, 2, 323 |
 | gorm | 22 | 0/15 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| got | 10 | 1/91 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
-| govmomi | 88 | 0/242 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
+| got | 10 | 3/91 | 0 (0/0) | 3 | 0/0 (base 0) | 2, 0, — |
+| govmomi | 88 | 2/242 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
 | gowebdav | 3 | 0/8 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | gphotos-uploader-cli | 17 | 0/16 | 0 (0/0) | 1 | 0/0 (base 0) | 1, 0, — |
 | granian | 34 | 1/22 | 0 (0/0) | 2 | 0/0 (base 0) | 4, 0, — |
@@ -239,7 +239,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | graphql-sse | 2 | 0/16 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | graphql-ws | 4 | 3/9 | 0 (0/0) | 0 | 0/0 (base 0) | 7, 0, — |
 | graphql.js | 2 | 0/0 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| graphtage | 25 | 1/62 | 0 (0/0) | 37 | 0/0 (base 0) | 1, 0, — |
+| graphtage | 25 | 4/62 | 0 (0/0) | 37 | 0/0 (base 0) | 3, 0, — |
 | gunicorn | 91 | 7/291 | 1 (1/0) | 21 | 2/2 (base 0) | 6, 0, — |
 | halp | 31 | 0/1 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | hapi | 3 | 5/151 | 0 (0/0) | 6 | 0/0 (base 0) | 3, 0, — |
@@ -247,7 +247,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | headless-tree | 11 | 0/34 | 0 (0/0) | 7 | 0/0 (base 0) | 0, 0, — |
 | helmet | 8 | 0/11 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
 | hera | 49 | 0/50 | 0 (0/0) | 11 | 0/0 (base 0) | 2, 0, — |
-| heroui-native | 117 | 193/343 | 0 (0/0) | 3 | 16/16 (base 0) | 86, 3, — |
+| heroui-native | 117 | 195/343 | 0 (0/0) | 3 | 16/16 (base 0) | 86, 3, — |
 | hey | 8 | 0/9 | 2 (2/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | hh-applicant-tool | 34 | 0/28 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
 | hiredis-py | 21 | 0/16 | 0 (0/0) | 10 | 0/0 (base 0) | 8, 0, — |
@@ -258,8 +258,8 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | httpx | 14 | 2/56 | 2 (2/0) | 12 | 0/0 (base 0) | 10, 2, 507 |
 | huey | 44 | 5/99 | 0 (0/0) | 16 | 2/2 (base 0) | 11, 0, — |
 | hyper | 37 | 5/108 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| hypercorn | 22 | 1/24 | 0 (0/0) | 4 | 0/0 (base 0) | 8, 0, — |
-| hyperliquid | 10 | 2/186 | 0 (0/0) | 14 | 0/0 (base 0) | 3, 0, — |
+| hypercorn | 22 | 1/24 | 0 (0/0) | 4 | 0/0 (base 0) | 9, 0, — |
+| hyperliquid | 10 | 3/186 | 0 (0/0) | 14 | 1/1 (base 0) | 4, 0, — |
 | hyperliquid-sdk | 7 | 10/482 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | hystrix-go | 8 | 0/5 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | i18next-scanner | 14 | 0/18 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
@@ -267,17 +267,17 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | imap_tools | 7 | 5/22 | 0 (0/0) | 2 | 0/0 (base 0) | 8, 0, — |
 | inlark | 53 | 2/31 | 0 (0/0) | 3 | 0/0 (base 0) | 3, 0, — |
 | inscriptis | 26 | 4/23 | 0 (0/0) | 1 | 0/0 (base 0) | 5, 0, — |
-| ioredis | 22 | 3/75 | 0 (0/0) | 12 | 1/1 (base 0) | 13, 0, — |
+| ioredis | 22 | 3/75 | 0 (0/0) | 12 | 1/1 (base 0) | 19, 0, — |
 | irc | 22 | 0/26 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | jira.js | 73 | 6/756 | 0 (0/0) | 17 | 0/0 (base 0) | 14, 0, — |
-| joblib | 40 | 1/121 | 0 (0/0) | 9 | 0/0 (base 0) | 2, 0, — |
-| joi | 4 | 4/94 | 0 (0/0) | 9 | 0/0 (base 0) | 0, 0, — |
+| joblib | 40 | 2/121 | 0 (0/0) | 9 | 0/0 (base 0) | 2, 0, — |
+| joi | 4 | 4/94 | 0 (0/0) | 9 | 0/0 (base 0) | 2, 0, — |
 | js-yaml | 48 | 0/42 | 0 (0/0) | 9 | 0/0 (base 0) | 2, 0, — |
 | juniper | 11 | 1/40 | 0 (0/0) | 0 | 0/0 (base 0) | 3, 0, — |
 | kafka-go | 97 | 4/61 | 1 (1/0) | 0 | 0/0 (base 0) | 1, 1, 1184 |
-| kafka-python | 489 | 65/220 | 1 (0/0) | 4 | 1/1 (base 0) | 3, 0, — |
-| kafkajs | 426 | 179/359 | 0 (0/0) | 15 | 9/9 (base 9) | 155, 0, — |
-| keyv | 179 | 111/578 | 1 (1/0) | 65 | 1/1 (base 0) | 66, 3, — |
+| kafka-python | 489 | 66/220 | 1 (1/0) | 4 | 1/1 (base 0) | 3, 0, — |
+| kafkajs | 426 | 180/359 | 0 (0/0) | 15 | 9/9 (base 9) | 155, 0, — |
+| keyv | 179 | 117/578 | 1 (1/0) | 65 | 2/2 (base 0) | 69, 5, — |
 | kinto.js | 12 | 7/59 | 0 (0/0) | 3 | 0/0 (base 0) | 2, 0, — |
 | knap | 24 | 1/42 | 0 (0/0) | 6 | 0/0 (base 0) | 8, 0, — |
 | knex | 109 | 3/42 | 0 (0/0) | 9 | 0/0 (base 0) | 3, 0, — |
@@ -288,9 +288,9 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | ky | 11 | 6/65 | 0 (0/0) | 2 | 0/0 (base 0) | 7, 1, 904 |
 | lancet | 11 | 1/248 | 0 (0/0) | 39 | 1/1 (base 0) | 3, 0, — |
 | leetgo | 14 | 0/6 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| libopenapi | 514 | 3/283 | 0 (0/0) | 7 | 1/1 (base 0) | 2, 0, — |
+| libopenapi | 514 | 5/283 | 0 (0/0) | 7 | 1/1 (base 0) | 4, 0, — |
 | libsql-client-ts | 32 | 0/11 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| libtmux | 77 | 1/371 | 0 (0/0) | 51 | 0/0 (base 0) | 0, 0, — |
+| libtmux | 77 | 3/371 | 0 (0/0) | 51 | 0/0 (base 0) | 0, 0, — |
 | light-my-request | 17 | 0/10 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | limiter | 20 | 0/8 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
 | limits | 35 | 22/70 | 0 (0/0) | 30 | 0/0 (base 0) | 6, 0, — |
@@ -298,14 +298,14 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | locust | 75 | 5/101 | 0 (0/0) | 12 | 1/1 (base 0) | 1, 0, — |
 | log-process-errors | 8 | 0/6 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | logrus | 9 | 0/15 | 0 (0/0) | 4 | 0/0 (base 0) | 0, 0, — |
-| loki | 2334 | 451/2228 | 7 (7/0) | 213 | 53/53 (base 0) | 373, 3, — |
+| loki | 2334 | 455/2228 | 7 (7/0) | 213 | 53/53 (base 0) | 376, 3, — |
 | lumberjack | 2 | 0/5 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | machinery | 76 | 4/45 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
 | meilisearch-go | 69 | 0/10 | 1 (1/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | meilisearch-js | 105 | 0/9 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | meilisearch-js-plugins | 111 | 0/20 | 0 (0/0) | 7 | 0/0 (base 0) | 2, 0, — |
 | meilisearch-python | 140 | 3/16 | 0 (0/0) | 0 | 0/0 (base 0) | 4, 1, 519 |
-| meilisearch-rust | 28 | 0/54 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
+| meilisearch-rust | 28 | 7/54 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
 | meli | 161 | 0/184 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
 | memberlist | 49 | 4/27 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | meza | 27 | 22/173 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
@@ -318,7 +318,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | modbus | 10 | 1/30 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | modern-errors | 7 | 0/7 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
 | moleculer | 64 | 3/57 | 0 (0/0) | 4 | 0/0 (base 0) | 0, 0, — |
-| mongo-python-driver | 190 | 20/1148 | 0 (0/0) | 5 | 0/0 (base 0) | 3, 0, — |
+| mongo-python-driver | 190 | 23/1148 | 0 (0/0) | 5 | 0/0 (base 0) | 3, 0, — |
 | mongoose | 30 | 17/367 | 0 (0/0) | 20 | 0/0 (base 0) | 2, 0, — |
 | morgan | 65 | 0/9 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
 | mqttui | 8 | 0/9 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
@@ -332,7 +332,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | negroni | 1 | 0/21 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | nestia | 381 | 6/188 | 0 (0/0) | 39 | 0/0 (base 0) | 15, 1, 131 |
 | netcat | 3 | 1/6 | 0 (0/0) | 1 | 0/0 (base 0) | 1, 0, — |
-| netsuite-suitecloud-sdk | 1705 | 131/1652 | 0 (0/0) | 9 | 1/1 (base 0) | 92, 0, — |
+| netsuite-suitecloud-sdk | 1705 | 132/1652 | 0 (0/0) | 9 | 1/1 (base 0) | 92, 0, — |
 | neurosity-sdk-js | 44 | 12/94 | 0 (0/0) | 17 | 0/0 (base 0) | 6, 0, — |
 | node-archiver | 42 | 0/5 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | node-cache | 57 | 0/19 | 0 (0/0) | 4 | 0/0 (base 0) | 0, 0, — |
@@ -348,7 +348,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | node-postgres | 11 | 0/38 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | node-rate-limiter-flexible | 44 | 15/48 | 0 (0/0) | 4 | 0/0 (base 0) | 17, 0, — |
 | node-rdkafka | 24 | 0/219 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
-| node-redis | 824 | 10/281 | 0 (0/0) | 5 | 3/3 (base 0) | 6, 0, — |
+| node-redis | 824 | 12/281 | 0 (0/0) | 5 | 3/3 (base 0) | 7, 0, — |
 | node-restify | 17 | 20/1011 | 0 (0/0) | 436 | 0/0 (base 0) | 26, 1, — |
 | node-schedule | 17 | 1/8 | 0 (0/0) | 0 | 0/0 (base 0) | 1, 0, — |
 | node-vault | 15 | 2/5 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
@@ -357,10 +357,10 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | nodemon | 8 | 0/17 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | nom | 31 | 0/1 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | nonecap-js | 16 | 3/49 | 0 (0/0) | 0 | 0/0 (base 0) | 1, 0, — |
-| nonecap-py | 14 | 2/36 | 0 (0/0) | 0 | 0/0 (base 0) | 1, 0, — |
+| nonecap-py | 14 | 3/36 | 0 (0/0) | 0 | 0/0 (base 0) | 2, 0, — |
 | nose2 | 18 | 2/21 | 0 (0/0) | 4 | 0/0 (base 0) | 5, 1, — |
 | nostr | 196 | 5/125 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| nport | 334 | 108/1593 | 0 (0/0) | 499 | 4/4 (base 1) | 100, 2, — |
+| nport | 334 | 111/1593 | 0 (0/0) | 499 | 4/4 (base 1) | 100, 2, — |
 | nsq | 16 | 0/14 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
 | nve | 7 | 0/8 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
 | oauth2-proxy | 52 | 280/790 | 0 (0/0) | 192 | 78/78 (base 0) | 360, 0, — |
@@ -412,15 +412,15 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | pump | 0 | 0/1 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | pup | 109 | 12/397 | 0 (0/0) | 12 | 4/4 (base 2) | 8, 0, — |
 | pushgateway | 44 | 0/21 | 0 (0/0) | 5 | 0/0 (base 0) | 0, 0, — |
-| py-stellar-base | 70 | 13/125 | 0 (0/0) | 2 | 0/0 (base 0) | 11, 1, 552 |
-| pyTermTk | 1418 | 19/440 | 2 (2/0) | 2 | 0/0 (base 0) | 3, 1, 128 |
-| pyairtable | 13 | 1/37 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
+| py-stellar-base | 70 | 21/125 | 0 (0/0) | 2 | 0/0 (base 0) | 11, 1, 552 |
+| pyTermTk | 1418 | 21/440 | 2 (2/0) | 2 | 0/0 (base 0) | 3, 1, 128 |
+| pyairtable | 13 | 2/37 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | pyftpdlib | 11 | 2/67 | 0 (0/0) | 12 | 1/1 (base 0) | 2, 0, — |
-| pyrekordbox | 9 | 21/158 | 0 (0/0) | 25 | 0/0 (base 0) | 11, 0, — |
+| pyrekordbox | 9 | 38/158 | 0 (0/0) | 25 | 0/0 (base 0) | 11, 0, — |
 | pytest-rerunfailures | 10 | 1/26 | 0 (0/0) | 5 | 0/0 (base 0) | 19, 0, — |
 | pytest-timeout | 4 | 2/17 | 0 (0/0) | 12 | 0/0 (base 0) | 1, 0, — |
 | python-binance-chain | 9 | 0/15 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| python-diskcache | 30 | 32/133 | 0 (0/0) | 79 | 5/5 (base 1) | 13, 0, — |
+| python-diskcache | 30 | 34/133 | 0 (0/0) | 79 | 6/6 (base 1) | 17, 1, — |
 | python-engineio | 4 | 8/34 | 0 (0/0) | 7 | 0/0 (base 0) | 0, 0, — |
 | python-progressbar | 66 | 7/164 | 0 (0/0) | 45 | 0/0 (base 0) | 8, 0, — |
 | python-socketio | 6 | 35/75 | 0 (0/0) | 11 | 0/0 (base 0) | 0, 0, — |
@@ -436,10 +436,10 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | react-native-runtimes | 18 | 1/44 | 0 (0/0) | 15 | 0/0 (base 0) | 1, 0, — |
 | reader | 31 | 0/417 | 0 (0/0) | 66 | 0/0 (base 0) | 0, 0, — |
 | readmeX | 172 | 3/43 | 0 (0/0) | 0 | 0/0 (base 0) | 6, 0, — |
-| realtime-tex | 12 | 9/157 | 0 (0/0) | 74 | 0/0 (base 0) | 14, 0, — |
+| realtime-tex | 12 | 12/157 | 0 (0/0) | 74 | 0/0 (base 0) | 15, 0, — |
 | reconnecting-websocket | 1 | 0/0 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | redigo | 3 | 0/11 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| redis-py | 293 | 17/367 | 0 (0/0) | 23 | 3/3 (base 2) | 10, 0, — |
+| redis-py | 293 | 18/367 | 0 (0/0) | 23 | 3/3 (base 2) | 10, 0, — |
 | redis_exporter | 42 | 0/20 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
 | req | 16 | 0/83 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | request-promise | 9 | 0/3 | 0 (0/0) | 1 | 0/0 (base 0) | 1, 0, — |
@@ -449,12 +449,12 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | resty | 6 | 0/75 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | retry | 2 | 0/31 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | retry-go | 21 | 1/20 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| riko | 782 | 216/657 | 0 (0/0) | 19 | 0/0 (base 0) | 19, 1, — |
+| riko | 782 | 218/657 | 0 (0/0) | 19 | 0/0 (base 0) | 23, 2, — |
 | ripdrag | 6 | 0/0 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | ristretto | 4 | 1/35 | 1 (1/0) | 5 | 0/0 (base 0) | 1, 1, 40 |
-| rq | 46 | 19/118 | 0 (0/0) | 17 | 6/6 (base 1) | 10, 0, — |
+| rq | 46 | 20/118 | 0 (0/0) | 17 | 7/7 (base 1) | 11, 0, — |
 | rrule | 16 | 0/9 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
-| rsc-harness | 1640 | 311/5283 | 0 (0/0) | 94 | 2/4 (base 0) | 308, 36, — |
+| rsc-harness | 1640 | 311/5283 | 0 (0/0) | 94 | 2/4 (base 0) | 310, 36, — |
 | rslib | 39 | 2/182 | 0 (0/0) | 15 | 0/0 (base 0) | 1, 0, — |
 | rspotify | 21 | 0/27 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | rsync | 14 | 0/43 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
@@ -483,8 +483,8 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | shotgun | 129 | 12/264 | 0 (0/0) | 7 | 0/0 (base 0) | 5, 0, — |
 | simpleeval | 6 | 2/17 | 0 (0/0) | 4 | 1/1 (base 1) | 6, 0, — |
 | smux | 14 | 1/15 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
-| social-sdk | 295 | 173/1268 | 0 (0/0) | 180 | 16/16 (base 0) | 298, 0, — |
-| socket.io | 53 | 27/126 | 0 (0/0) | 4 | 0/0 (base 0) | 11, 0, — |
+| social-sdk | 295 | 175/1268 | 0 (0/0) | 180 | 16/16 (base 0) | 300, 0, — |
+| socket.io | 53 | 29/126 | 0 (0/0) | 4 | 0/0 (base 0) | 12, 0, — |
 | sockjs-node | 9 | 0/12 | 0 (0/0) | 7 | 0/0 (base 0) | 0, 0, — |
 | socks | 6 | 0/16 | 0 (0/0) | 3 | 0/0 (base 0) | 0, 0, — |
 | solana-go | 168 | 10/314 | 0 (0/0) | 5 | 0/0 (base 0) | 8, 3, 504 |
@@ -492,21 +492,21 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | solid-start | 45 | 0/18 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | solidstate-solidity | 7 | 0/1 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | sqlx | 169 | 2/227 | 0 (0/0) | 3 | 0/0 (base 0) | 2, 0, — |
-| squid-sdk | 304 | 17/185 | 0 (0/0) | 14 | 2/2 (base 0) | 5, 0, — |
+| squid-sdk | 304 | 20/185 | 0 (0/0) | 14 | 2/2 (base 0) | 5, 0, — |
 | sslyze | 388 | 0/111 | 0 (0/0) | 0 | 0/0 (base 0) | 1, 0, — |
-| starlette | 101 | 3/65 | 0 (0/0) | 8 | 1/1 (base 0) | 3, 0, — |
+| starlette | 101 | 6/65 | 0 (0/0) | 8 | 1/1 (base 0) | 6, 0, — |
 | static-web-apps-cli | 124 | 3/70 | 0 (0/0) | 4 | 0/0 (base 0) | 3, 0, — |
 | statsd_exporter | 21 | 0/9 | 0 (0/0) | 4 | 0/0 (base 0) | 1, 0, — |
 | stellarterm | 99 | 2/32 | 0 (0/0) | 6 | 0/0 (base 0) | 3, 2, 280 |
 | stock-sdk | 191 | 102/417 | 0 (0/0) | 18 | 10/10 (base 0) | 115, 0, — |
 | stormy | 2 | 0/0 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | strapi-docs | 22 | 0/102 | 0 (0/0) | 9 | 0/0 (base 0) | 0, 0, — |
-| surf-cli | 190 | 64/225 | 0 (0/0) | 81 | 1/1 (base 0) | 37, 2, — |
-| synckit | 219 | 54/711 | 1 (1/0) | 67 | 6/6 (base 0) | 31, 4, — |
+| surf-cli | 190 | 64/225 | 0 (0/0) | 81 | 1/1 (base 0) | 38, 2, — |
+| synckit | 219 | 56/711 | 1 (1/0) | 67 | 7/7 (base 0) | 32, 4, — |
 | tach | 72 | 0/27 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
 | tedious | 64 | 3/97 | 0 (0/0) | 0 | 0/0 (base 0) | 1, 0, — |
 | tempfile | 16 | 0/7 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| tempo | 949 | 80/816 | 0 (0/0) | 139 | 19/19 (base 0) | 64, 0, — |
+| tempo | 949 | 83/816 | 0 (0/0) | 139 | 19/19 (base 0) | 65, 0, — |
 | tenacity | 15 | 4/9 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | terraform-plugin-sdk | 25 | 4/27 | 0 (0/0) | 3 | 0/0 (base 0) | 11, 1, — |
 | tg | 108 | 1/7 | 0 (0/0) | 0 | 1/1 (base 1) | 2, 0, — |
@@ -515,10 +515,10 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | timeout | 10 | 1/17 | 0 (0/0) | 2 | 0/0 (base 0) | 1, 0, — |
 | tokio-modbus | 10 | 0/39 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | tollbooth | 3 | 0/4 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| tornado | 61 | 12/844 | 0 (0/0) | 24 | 2/2 (base 0) | 9, 0, — |
-| tqdm | 7 | 4/60 | 1 (0/0) | 6 | 1/1 (base 0) | 6, 0, — |
-| traefik | 70 | 156/729 | 0 (0/0) | 85 | 1/1 (base 0) | 186, 0, — |
-| trawl | 887 | 114/455 | 0 (0/0) | 59 | 48/48 (base 2) | 169, 3, — |
+| tornado | 61 | 13/844 | 0 (0/0) | 24 | 2/2 (base 0) | 9, 0, — |
+| tqdm | 5 | 3/60 | 0 (0/0) | 6 | 1/1 (base 0) | 6, 0, — |
+| traefik | 70 | 159/729 | 0 (0/0) | 85 | 1/1 (base 0) | 187, 0, — |
+| trawl | 887 | 117/455 | 1 (0/1) | 59 | 48/48 (base 2) | 171, 3, — |
 | treemd | 65 | 15/169 | 0 (0/0) | 9 | 2/2 (base 0) | 11, 0, — |
 | tsdown | 664 | 24/106 | 0 (0/0) | 5 | 0/0 (base 0) | 17, 2, — |
 | tunnel-client | 220 | 14/190 | 0 (0/0) | 49 | 1/1 (base 0) | 15, 0, — |
@@ -527,7 +527,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | typeorm | 151 | 12/358 | 0 (0/0) | 19 | 0/0 (base 0) | 5, 0, — |
 | ui-neumorphism | 13 | 0/2 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | under-pressure | 29 | 0/4 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
-| undici | 87 | 23/572 | 0 (0/0) | 26 | 1/1 (base 0) | 10, 0, — |
+| undici | 87 | 25/572 | 0 (0/0) | 26 | 1/1 (base 0) | 10, 0, — |
 | urllib3 | 54 | 3/74 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | usbtree | 24 | 0/12 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | uvicorn | 49 | 0/61 | 0 (0/0) | 7 | 0/0 (base 0) | 1, 0, — |
@@ -535,7 +535,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | vfox | 97 | 1/101 | 0 (0/0) | 28 | 0/0 (base 0) | 0, 0, — |
 | viper | 34 | 0/9 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | vocechat-server-rust | 7 | 0/6 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
-| vugu | 93 | 6/86 | 0 (0/0) | 4 | 0/0 (base 0) | 8, 2, — |
+| vugu | 93 | 8/86 | 0 (0/0) | 4 | 0/0 (base 0) | 8, 2, — |
 | waitress | 11 | 3/101 | 0 (0/0) | 3 | 0/0 (base 0) | 25, 0, — |
 | watchpack | 62 | 3/22 | 0 (0/0) | 5 | 0/0 (base 0) | 0, 0, — |
 | websocket | 14 | 0/56 | 0 (0/0) | 4 | 0/0 (base 0) | 4, 2, 128 |
@@ -546,7 +546,7 @@ History: 496 doc-only numeric fixes by humans; 49 were on sentences Kintsugi bin
 | whitenoise | 9 | 1/16 | 0 (0/0) | 4 | 0/0 (base 0) | 2, 1, 400 |
 | wik | 3 | 0/1 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | wild-wild-path | 6 | 0/2 | 0 (0/0) | 2 | 0/0 (base 0) | 0, 0, — |
-| winston | 11 | 7/92 | 0 (0/0) | 43 | 1/1 (base 0) | 7, 0, — |
+| winston | 11 | 9/92 | 0 (0/0) | 43 | 1/1 (base 0) | 8, 0, — |
 | wireguard-rs | 51 | 0/7 | 0 (0/0) | 0 | 0/0 (base 0) | 0, 0, — |
 | wreq | 91 | 0/57 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
 | ws | 15 | 10/58 | 0 (0/0) | 1 | 0/0 (base 0) | 0, 0, — |
