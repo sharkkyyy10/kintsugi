@@ -98,3 +98,11 @@ test("demand: phantom names and expectation debt from a model benchmark report",
   assert.equal(j.debt.length, 1);
   assert.equal(run(["demand", join(dir, "missing.json")]).status, 2);
 });
+
+test("regressions stays behind --experimental until it is shown to work", () => {
+  const dir = repoWithHistory([{ date: "2024-01-01T00:00:00Z", message: "init", files: { "a.py": "MAX_RETRIES = 3\n", "README.md": "We retry at most 3 times.\n" } }]); dirs.push(dir);
+  const no = run(["regressions", dir]);
+  assert.equal(no.status, 2);
+  assert.match(no.stderr + no.stdout, /experimental/);
+  assert.equal(run(["regressions", dir, "--experimental"]).status, 0);
+});

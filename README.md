@@ -44,7 +44,7 @@ The session TTL is ~~30 minutes~~ **15 minutes**.
 
 `kintsugi heal --upstream <url> --protocol chat|messages` runs a local proxy in front of any model. It speaks the two wire shapes nearly every model server uses: chat completions (OpenAI-compatible servers such as vLLM, Ollama, llama.cpp, LM Studio, OpenRouter, Groq, Mistral, DeepSeek) and messages (Anthropic). Vendor names work as aliases: `--protocol openai`, `--protocol anthropic`, `--protocol ollama`. Each sentence is mended as it streams. When the upstream can continue a partial answer, the stream is cut at the crack and the model resumes from the repaired text, so the rest of the answer builds on the truth. Facts a model has broken before are given to it, one line each, the next time a prompt touches them. Keys pass through and are never stored.
 
-`kintsugi knows <answers…>` dates a model's picture of the project from its own answers. `kintsugi regressions` flags values that probably changed by accident: long-stable, changed in a commit that never mentions them, while the docs still say the old value.
+`kintsugi knows <answers…>` dates a model's picture of the project from its own answers. `kintsugi regressions --experimental` looks for values that probably changed by accident: long-stable, changed in a commit that never mentions them, while the docs still say the old value. It is experimental: on the 42-repository extended corpus it found no candidates, so it is unproven.
 
 The proxy also measures snowballing, where one wrong fact drags more after it. `/kintsugi/stats` reports P(crack after a clean sentence), P(crack after a crack), P(crack after a spliced repair) and the expected cascade size, live.
 
@@ -66,7 +66,7 @@ Agents get the same healing over MCP: `kintsugi_mend` checks a draft before it i
 | `kintsugi mend <file\|->` | Repair an AI answer in gold, with the anatomy of each crack |
 | `kintsugi heal` | Healing proxy for any model (chat or messages protocol) |
 | `kintsugi knows <answers…>` | When a model's picture of the project was taken |
-| `kintsugi regressions` | Values that probably changed by accident |
+| `kintsugi regressions --experimental` | Values that probably changed by accident (unproven) |
 | `kintsugi lsp` / `kintsugi mcp` | Language server / MCP server on stdio |
 
 ## Editors and agents

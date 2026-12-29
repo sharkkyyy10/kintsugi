@@ -33,7 +33,7 @@ usage: kintsugi <command> [path] [options]
   hook install [path]    pre-commit hook: block commits that add new cracks
   mend <answer|-> [path] repair an AI answer in gold, with the anatomy of each crack   --json --clean
   knows <answers…> [--repo path]  when a model's picture of the project was taken (effective date)
-  regressions [path]     values that probably changed by accident (the docs and history disagree)
+  regressions [path] --experimental   values that probably changed by accident (unproven: see kintsugi.EVAL.md)
   demand <models.json>   names models invent (phantom demand) and values they all get wrong (expectation debt)
   heal [path]            healing proxy for any model   --upstream URL --protocol chat|messages|openai|anthropic|ollama|vllm … --prefill none|messages|vllm --port N
   lsp | mcp              language server / MCP server on stdio
@@ -47,7 +47,7 @@ function parseArgs(argv) {
     if (a.startsWith("--")) {
       const [k, v] = a.slice(2).split("=");
       if (v !== undefined) args.flags[k] = v;
-      else if (["write", "staged", "json", "no-color", "quiet", "clean", "no-history"].includes(k)) args.flags[k] = true;
+      else if (["write", "staged", "json", "no-color", "quiet", "clean", "no-history", "experimental"].includes(k)) args.flags[k] = true;
       else args.flags[k] = argv[++i];
     } else args._.push(a);
   }
@@ -338,6 +338,8 @@ export async function main(argv, io = { out: (s) => process.stdout.write(s + "\n
         return 0;
       }
       case "regressions": {
+        // P14 kill test: no candidates on the 42-repository extended corpus, so the command is experimental
+        if (!args.flags.experimental) throw usage("regressions is experimental: it found no candidates on the benchmark corpus (see kintsugi.EVAL.md). Run it with --experimental.");
         const root = resolve(args._[1] || ".");
         if (!isRepo(root)) throw usage("regressions needs a git repository");
         const top = repoTop(root);
