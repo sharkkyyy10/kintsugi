@@ -227,6 +227,7 @@ test("proxy (messages protocol, prefill): splice and resume stops the snowball; 
     assert.equal(h.server.kintsugi.splicedResponses, 1);
     assert.equal(h.up.seen[1].messages.at(-1).role, "assistant");
     assert.match(h.up.seen[1].messages.at(-1).content, /Sessions expire after 15 minutes\.$/);
+    assert.match(h.up.seen[1].system || "", /Verified facts about this project \(from its source\):\n.*= 15 minutes/, "the resumed request also states the repaired fact, so it is not said again");
     assert.equal(h.ledger.fracturesFor("m2").length, 1, "the crack is remembered for this model");
     await readStream(await ask("Remind me: what is the session lifetime?"), "messages");
     assert.match(h.up.seen[2].system, /SESSION_TTL_MS = 15 minutes \(src\/auth\.ts:2\)/, "inoculated with exactly one verified fact");

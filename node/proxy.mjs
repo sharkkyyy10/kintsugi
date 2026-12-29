@@ -130,10 +130,18 @@ export function createHealer(opts) {
     return o.fetchImpl(new URL(path, o.upstream.endsWith("/") ? o.upstream : o.upstream + "/").href.replace(/\/v1\/v1\//, "/v1/"), { method: "POST", headers: h, body: JSON.stringify(body) });
   }
 
-  function withPrefill(body, partial) {
+  function withPrefill(body, partial, mended = []) {
     const b = JSON.parse(JSON.stringify(body));
     const text = partial.replace(/\s+$/, "");
     b.messages = [...b.messages, { role: "assistant", content: text }];
+    // the repaired text alone does not stop a model from saying the old value again later: state the facts too
+    const facts = [...new Set(mended.filter((s) => s.truth !== null).map((s) => `${s.quantity} = ${s.truth}${s.evidence && s.evidence[0] ? ` (${s.evidence[0].path}:${s.evidence[0].line})` : ""}`))];
+    if (facts.length) {
+      const note = `Verified facts about this project (from its source):\n${facts.join("\n")}`;
+      stats.injectedTokens += approxTokens(note);
+      if (o.provider === "messages") b.system = b.system ? `${typeof b.system === "string" ? b.system : ""}\n\n${note}` : note;
+      else b.messages = [{ role: "system", content: note }, ...b.messages];
+    }
     if (o.prefill === "vllm") { b.continue_final_message = true; b.add_generation_prompt = false; }
     return b;
   }
@@ -227,7 +235,7 @@ export function createHealer(opts) {
         }
         if (spliced) break;
       }
-      if (spliced) { current = withPrefill(body, emitted); continue; }
+      if (spliced) { current = withPrefill(body, emitted, allSeams); continue; } // rebuilt from the original request: one assistant turn, every fact mended so far
       if (pending) {
         stats.sentences++;
         const r = maybeCheckable(pending) ? heal(pending, model) : { seams: [] };
