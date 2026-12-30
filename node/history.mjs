@@ -1,11 +1,13 @@
 // Chronofold: one pass over first-parent history, extraction cached per (path, blob).
 // For every claim it records when it was true, when it turned false, and why.
 import { extractFile, classify } from "../core/extract.mjs";
-import { analyze, show } from "../core/engine.mjs";
+import { analyze, show, supports } from "../core/engine.mjs";
 import { kaplanMeier, aalenJohansen } from "../core/survival.mjs";
 import { firstParentLog, treeEntries, readBlobs } from "./git.mjs";
+import { Homes, linkBetween, lives, pathsNamed, documentDisputes } from "./follow.mjs";
 
 const DAY = 86400000;
+const ANCHORS = new Set(["code", "config", "data", "manifest"]);
 
 /** Identity that survives edits to the figures: path + sentence with numbers masked + ordinal. */
 function identities(claims, canonical = new Map()) {
@@ -26,7 +28,8 @@ export function chronofold(root, { max = 400, onProgress } = {}) {
   const { base, commits } = firstParentLog(root, { max });
   if (!commits.length) return { commits: [], events: new Map(), snapshots: 0, facts: new Map() };
   const state = new Map(); // path → blob
-  if (base) for (const [p, b] of treeEntries(root, base)) if (classify(p).type !== "skip") state.set(p, b);
+  const homes = new Homes();
+  if (base) for (const [p, b] of treeEntries(root, base)) { homes.add(p); if (classify(p).type !== "skip") state.set(p, b); }
   // collect every blob we will need, then read them in a few processes
   const needed = new Set(state.values());
   for (const c of commits) for (const ch of c.changes) if (ch.status !== "D" && classify(ch.path).type !== "skip") needed.add(ch.blob);
@@ -47,6 +50,14 @@ export function chronofold(root, { max = 400, onProgress } = {}) {
   const facts = new Map(); // qkey → [{names, values:[{kind, lo, hi, value, show, raw, key, path, line}], from, to}]
   const openFacts = new Map(); // qkey → {sig, entry}
   const canonical = new Map(); // renamed path → the path its claims were first seen under
+  const tracked = new Map(); // claim id → the code values that have supported it
+  const namedIn = new Map(); // doc path + blob → files it mentions
+  const named = (path) => {
+    const key = `${path}\u0000${state.get(path)}`;
+    if (!namedIn.has(key)) namedIn.set(key, pathsNamed(blobs.get(state.get(path))?.toString("utf8") || ""));
+    return namedIn.get(key);
+  };
+  const settingOf = (f) => `${canonical.get(f.path) || f.path}\u0000${f.key}`;
   let prev = new Map();
   let snapshots = 0;
   const snapshot = (i) => {
@@ -55,15 +66,25 @@ export function chronofold(root, { max = 400, onProgress } = {}) {
     snapshots++;
     const ids = identities(r.claims, canonical);
     const cur = new Map();
+    const byId = new Map(r.facts.map((f) => [f.id, f])), bySetting = new Map();
+    for (const f of r.facts) if (ANCHORS.has(f.cls) && f.versionRole !== "used") { const k = settingOf(f); if (bySetting.has(k)) bySetting.get(k).push(f); else bySetting.set(k, [f]); }
     r.claims.forEach((c, k) => {
       const q = c.qkey ? r._Q.get(c.qkey) : null;
       const st = !c.qkey ? "unchecked" : c.status === "ok" ? (q && (q.facts.length || q.claims.length > 1) ? "ok" : "unchecked") : "flagged";
       const facts = q ? q.facts.filter((f) => f.versionRole !== "used").map((f) => `${f.key}=${show(f)}@${f.path}`).sort().join("; ") : "";
-      cur.set(ids[k], { state: st, raw: String(c.raw), qkey: c.qkey || null, facts, path: c.path, line: c.line, sentence: c.sentence, cls: c.cls });
+      for (const s of c.support || []) { const f = byId.get(s); if (f && ANCHORS.has(f.cls) && f.versionRole !== "used") { if (!tracked.has(ids[k])) tracked.set(ids[k], new Set()); tracked.get(ids[k]).add(settingOf(f)); } }
+      const anchors = [...(tracked.get(ids[k]) || [])].flatMap((key) => {
+        const all = bySetting.get(key) || [], f = all.find((x) => supports(x, c)) || all[0];
+        if (!f) return [];
+        const ok = supports(f, c);
+        return [{ k: key, path: f.path, line: f.line, key: f.key, raw: String(f.raw), show: show(f), n: all.length, ok, any: ok || (f.scales || []).some((s) => supports({ ...f, scaleChosen: s }, c)), link: linkBetween(c.path, f.path, homes, named(c.path)) }];
+      });
+      const others = st === "flagged" && q ? q.claims.filter((o) => o.path !== c.path && o.cls !== "comment" && String(o.raw) !== String(c.raw)).slice(0, 3).map((o) => ({ path: o.path, line: o.line, raw: String(o.raw) })) : [];
+      cur.set(ids[k], { kind: c.kind, anchors, others, sig: anchors.map((a) => `${a.k}|${a.raw}|${a.n}|${a.ok}|${a.any}|${a.link}`).sort().join(";"), state: st, raw: String(c.raw), qkey: c.qkey || null, facts, path: c.path, line: c.line, sentence: c.sentence, cls: c.cls });
     });
     for (const [id, v] of cur) {
       const p = prev.get(id);
-      if (!p || p.state !== v.state || p.raw !== v.raw || p.facts !== v.facts) push(id, { i, ...v });
+      if (!p || p.state !== v.state || p.raw !== v.raw || p.facts !== v.facts || p.sig !== v.sig) push(id, { i, ...v });
     }
     for (const [id] of prev) if (!cur.has(id)) push(id, { i, state: "absent" });
     prev = cur;
@@ -93,6 +114,8 @@ export function chronofold(root, { max = 400, onProgress } = {}) {
   commits.forEach((c, i) => {
     let touched = false;
     for (const ch of c.changes) {
+      if (ch.status === "R") homes.add(ch.from, -1);
+      if (ch.status === "D") homes.add(ch.path, -1); else if (ch.status !== "M" && ch.status !== "T") homes.add(ch.path);
       if (ch.status === "R" && state.has(ch.from)) {
         touched = touched || meaningful(ch.from, state.get(ch.from));
         state.delete(ch.from);
@@ -160,37 +183,20 @@ export function dateFlags(tl) {
 }
 
 /**
- * Truth half-life of prose claims: birth = first seen and true; death = turned false with its own
- * figures unchanged; censored = edited, deleted, or still true at the end.
+ * Truth half-life of prose claims. Birth: a linked value in code, config, data or a manifest supports the
+ * sentence. Death: that same value changed and the sentence did not. Editing or removing the sentence is a
+ * competing event; a removed setting, a unit reading and an unclear name are censored and counted apart.
  */
 export function halfLife(tl) {
-  const subjects = [];
+  const all = lives(tl);
+  const subjects = all.map((l) => ({ duration: l.days, event: l.cause === "drift", cause: l.cause === "drift" || l.cause === "edit" ? l.cause : null }));
   let bornWrong = 0;
-  const end = tl.commits.length ? tl.commits[tl.commits.length - 1].time : 0;
-  const tOf = (i) => (i < 0 ? (tl.commits[0] ? tl.commits[0].time : 0) : tl.commits[i].time);
-  for (const [, evs] of tl.events) {
-    if (evs[0].cls === "comment" || evs[0].cls === "frontmatter" || evs[0].cls === "field") continue;
-    let born = null, raw = null;
-    for (const e of evs) {
-      if (born === null) {
-        if (e.state === "ok") { born = tOf(e.i); raw = e.raw; }
-        else if (e.state === "flagged" && e.i >= 0) bornWrong++;
-        continue;
-      }
-      if (e.state === "absent" || e.raw !== raw || e.state === "unchecked") {
-        // edited or removed is a competing event (maintenance); losing the binding is plain censoring
-        subjects.push({ duration: (tOf(e.i) - born) / DAY, event: false, cause: e.state === "unchecked" && e.raw === raw ? null : "edit" });
-        born = null;
-        if (e.state === "ok") { born = tOf(e.i); raw = e.raw; }
-        continue;
-      }
-      if (e.state === "flagged") { subjects.push({ duration: (tOf(e.i) - born) / DAY, event: true, cause: "drift" }); born = null; continue; }
-    }
-    if (born !== null) subjects.push({ duration: (end - born) / DAY, event: false, cause: null });
-  }
+  for (const [, evs] of tl.events) if (evs[0].cls && !["comment", "frontmatter", "field"].includes(evs[0].cls) && evs[0].state === "flagged" && evs[0].i >= 0) bornWrong++;
   const aj = aalenJohansen(subjects);
   const risk = Object.fromEntries([30, 90, 365, 730].map((t) => [t, { drift: aj.at("drift", t), edit: aj.at("edit", t), naiveDrift: aj.naive(t) }]));
-  return { ...kaplanMeier(subjects), bornWrong, subjects, risk };
+  const outcomes = {};
+  for (const l of all) outcomes[l.cause || "still true"] = (outcomes[l.cause || "still true"] || 0) + 1;
+  return { ...kaplanMeier(subjects), bornWrong, subjects, risk, outcomes, disputes: documentDisputes(tl, all) };
 }
 
 /**

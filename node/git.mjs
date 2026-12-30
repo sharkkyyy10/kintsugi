@@ -82,7 +82,7 @@ export function treeEntries(root, rev) {
  * Returns {base: sha|null, commits:[{sha, time, author, subject, changes:[{status, path, from?, blob}]}]}
  */
 export function firstParentLog(root, { max = 400 } = {}) {
-  const fmt = "%x1e%H%x1f%at%x1f%an%x1f%s%x1f%b%x1d";
+  const fmt = "%x1e%H%x1f%at%x1f%an%x1f%s%x1f%ct%x1f%b%x1d";
   const out = gitText(root, ["log", "--first-parent", "--diff-merges=first-parent", "--reverse", `--max-count=${max}`, `--format=${fmt}`, "--raw", "--no-abbrev", "-M", "-z", "HEAD"], { allowFail: true });
   if (!out) return { base: null, commits: [] };
   const commits = [];
@@ -104,7 +104,7 @@ export function firstParentLog(root, { max = 400 } = {}) {
         i += 1;
       }
     }
-    commits.push({ sha: head[0], time: Number(head[1]) * 1000, author: head[2], subject: (head[3] || "").replace(/\0[\s\S]*$/, ""), body: (head[4] || "").replace(/\0/g, "").trim(), changes });
+    commits.push({ sha: head[0], time: Number(head[1]) * 1000, author: head[2], subject: (head[3] || "").replace(/\0[\s\S]*$/, ""), landed: Number(head[4]) * 1000, body: (head[5] || "").replace(/\0/g, "").trim(), changes });
   }
   let base = null;
   if (commits.length) base = gitText(root, ["rev-parse", `${commits[0].sha}^`], { allowFail: true })?.trim() || null;

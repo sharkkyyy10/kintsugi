@@ -272,3 +272,24 @@ test("adversarial: 'The `MAX_RETRIES` constant is set to 5' names its subject pa
   assert.deepEqual(loud({ "src/lib/utils.ts": "export const MAX_RETRIES = 3;\n", "docs/api.md": "# API Reference\n\nThe `MAX_RETRIES` constant is set to 5 to ensure robustness for long-running tasks.\n" }), ["contradicted@docs/api.md:3"]);
   quiet({ "src/lib/utils.ts": "export const MAX_RETRIES = 5;\n", "docs/api.md": "The `MAX_RETRIES` constant is set to 5 to ensure robustness.\n" });
 });
+
+// False drift events found by hand in the 546-repository history (the sentence stays true after the change).
+test("drift: sentences tied to a release, a moment or another feature are not claims about now", async () => {
+  const { statesPresent } = await import("../node/follow.mjs");
+  for (const s of [
+    "As of v10.0.0, Mocha requires Node.js v14.0.0 or newer.",
+    "(Mocha _will_ load ESM even in Node v10, but this is not officially supported.",
+    "From 0.6.7 onward, Go 1.13+ is required.",
+    "As of version v1.38.0, Gophertunnel requires at least Go 1.22.",
+    "redis-py 5.1 will support Python 3.8+.",
+    "redis-py 6.2.0 will support Python 3.9+.",
+    "Flask-Caching 2.5.0 supports Python 3.11+.",
+    "Piscina supports broadcast communication via BroadcastChannel(Node v18+).",
+    "We require the for loop changes that were introduced in Go v1.22, and v1.22.3 was the lastest at the time writing.",
+  ]) assert.equal(statesPresent(s), false, s);
+  for (const s of [
+    "HTTPX requires Python 3.9+.", "All Node.js versions are supported starting Node.js 12.X.", "Python 3.8 to 3.12 supported.",
+    "This means pgx supports Go 1.18 and higher and PostgreSQL 10 and higher.", "python-zeroconf works with CPython 3.8+ and PyPy 3 implementing Python 3.8+.",
+    "Node 18+ and a POSIX shell with `awk` must be available to the hook (macOS/Linux; native Windows shells are not supported).", "The session TTL is 15 minutes.",
+  ]) assert.equal(statesPresent(s), true, s);
+});
