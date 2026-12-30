@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Cohen's kappa for two label sheets. usage: node bench/drift/kappa.mjs a.csv b.csv [--first N | --after N]
+// Cohen's kappa for two label sheets. usage: node bench/drift/kappa.mjs events.csv [second-copy.csv] [--first N | --after N]
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -29,9 +29,10 @@ export function kappa(pairs) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), flag = (k) => { const i = args.indexOf(`--${k}`); return i >= 0 ? Number(args[i + 1]) : null; };
-  const [A, B] = args.slice(0, 2).map((f) => parseCsv(readFileSync(f, "utf8"))), other = new Map(B.map((r) => [r.id, r]));
-  const rows = A.slice(flag("after") ?? 0, flag("first") ?? undefined).filter((r) => r.label && other.get(r.id)?.label), clean = (s) => s.trim().toLowerCase();
-  const k = kappa(rows.map((r) => [clean(r.label), clean(other.get(r.id).label)]));
+  const files = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--")).map((f) => parseCsv(readFileSync(f, "utf8"))), clean = (s) => (s || "").trim().toLowerCase();
+  const second = files[1] && new Map(files[1].map((r) => [r.id, r])); // two copies, or one sheet that already holds both columns
+  const all = files[0].map((r) => ({ id: r.id, a: clean(r.rater_1), b: clean((second ? second.get(r.id) : r)?.rater_2) }));
+  const rows = all.slice(flag("after") ?? 0, flag("first") ?? undefined).filter((r) => r.a && r.b), k = kappa(rows.map((r) => [r.a, r.b]));
   console.log(`${k.n} rows labelled by both · agreement ${(k.agree * 100).toFixed(1)}% · kappa ${k.kappa === null ? "n/a" : k.kappa.toFixed(3)}`);
-  for (const r of rows) if (clean(r.label) !== clean(other.get(r.id).label)) console.log(`  ${r.id}: ${r.label} / ${other.get(r.id).label}`);
+  for (const r of rows) if (r.a !== r.b) console.log(`  row ${r.id}: ${r.a} / ${r.b}`);
 }

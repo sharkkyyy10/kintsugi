@@ -6,8 +6,8 @@
   "unlabeled": 0,
   "precision": 0.975609756097561,
   "quantitative": 83325,
-  "checked": 8137,
-  "checkable": 0.09765376537653765,
+  "checked": 8150,
+  "checkable": 0.09780978097809781,
   "baselineHeadFlags": 10891,
   "mutationRecall": 0.9941944847605225,
   "mutationRecallLoud": 0.38316400580551524,
@@ -17,38 +17,38 @@
   "docRepairs": 496,
   "repairsBound": 49,
   "repairsFlaggedBefore": 21,
-  "claimsObserved": 6648,
-  "deaths": 144,
+  "claimsObserved": 1373,
+  "deaths": 36,
   "competingRisks": {
-    "edits": 1676,
-    "drifts": 144,
+    "edits": 351,
+    "drifts": 36,
     "at": {
       "90": {
-        "naiveDrift": 0.0184,
-        "drift": 0.0166,
-        "edit": 0.1903
+        "naiveDrift": 0.0142,
+        "drift": 0.0131,
+        "edit": 0.161
       },
       "365": {
-        "naiveDrift": 0.0281,
-        "drift": 0.0238,
-        "edit": 0.3028
+        "naiveDrift": 0.0271,
+        "drift": 0.0228,
+        "edit": 0.3007
       },
       "730": {
-        "naiveDrift": 0.0411,
-        "drift": 0.0323,
-        "edit": 0.3705
+        "naiveDrift": 0.095,
+        "drift": 0.065,
+        "edit": 0.4433
       }
     }
   },
   "halfLife": {
-    "claims": 6648,
-    "deaths": 144,
+    "claims": 1373,
+    "deaths": 36,
     "medianDays": null,
-    "s365": 0.9718918260881707,
+    "s365": 0.9728628467769056,
     "ci365": {
-      "s": 0.9718918260881707,
-      "lo": 0.9664472391405922,
-      "hi": 0.9773364130357493
+      "s": 0.9728628467769056,
+      "lo": 0.9608449252433375,
+      "hi": 0.9848807683104737
     },
     "maxFollowUpDays": 4668
   }

@@ -42,7 +42,7 @@ export function benchTable(data) {
 
 export function benchLede(data) {
   const t = data.totals;
-  const prec = t.precision === null ? "no labelled cracks yet" : `${t.tp} of ${t.tp + t.fp} cracks were real when checked against the cited files`;
+  const prec = t.precision === null ? "no labelled cracks yet" : `${t.tp} of ${t.tp + t.fp} cracks were real when checked against the cited files, on repositories used while the rules were written`;
   return `${t.repos} open-source projects. ${prec}. A raw-number checker would have raised ${t.baselineHeadFlags} alarms on the same docs. Kintsugi checked ${t.checked} of ${t.quantitative} sentences with figures; the other ${t.quantitative - t.checked} it could not pin to a value, and leaves alone.`;
 }
 
@@ -106,7 +106,7 @@ export function oddsHtml({ bench, memory, calibration }) {
   const pct = (x, d = 1) => (x == null ? "n/a" : `${(x * 100).toFixed(d)}%`);
   const parts = [];
   const cr = bench && bench.totals && bench.totals.competingRisks;
-  if (cr && cr.at && cr.at["730"]) parts.push(`<p>Docs rot slower than naive survival analysis says. Of ${bench.totals.halfLife ? bench.totals.halfLife.claims : "the"} prose claims followed, ${cr.edits} were edited before anything else happened. Counting editing as a competing way out, ${pct(cr.at["365"].drift)} went false within a year and ${pct(cr.at["730"].drift)} within two; naive 1 − Kaplan–Meier says ${pct(cr.at["365"].naiveDrift)} and ${pct(cr.at["730"].naiveDrift)}.</p>`);
+  if (cr && cr.at && cr.at["730"]) parts.push(`<p>Docs rot slower than naive survival analysis says. Of ${bench.totals.halfLife ? bench.totals.halfLife.claims : "the"} prose claims with a code value behind them, ${cr.edits} were edited before anything else happened. Counting editing as a competing way out, ${pct(cr.at["365"].drift)} went false within a year and ${pct(cr.at["730"].drift)} within two; naive 1 − Kaplan–Meier says ${pct(cr.at["365"].naiveDrift)} and ${pct(cr.at["730"].naiveDrift)}.</p>`);
   if (memory && memory.budgets) {
     const rows = Object.entries(memory.budgets).map(([b, t]) => `<tr><td>${pct(Number(b), 0)}</td><td class="num">${t.world}</td><td class="num">${t.decay}</td><td class="num">${t.ttl}</td><td class="num">${t.bayes}</td><td class="num">${t.oracle}</td></tr>`).join("");
     parts.push(`<p>Which memories to re-check, on ${Object.values(memory.budgets)[0].asks} replayed lookups: stale facts served at each re-check budget.</p><div class="tablewrap"><table><thead><tr><th>Budget</th><th class="num">World-speed</th><th class="num">Age decay</th><th class="num">Fixed TTL</th><th class="num">Posterior</th><th class="num">Oracle floor</th></tr></thead><tbody>${rows}</tbody></table></div>`);
